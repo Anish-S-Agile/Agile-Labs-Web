@@ -1,0 +1,884 @@
+<html>
+    <body>
+<h1>Axpert Utility</h1>
+<ol><h2>Contents</h2>
+<li>Application Variables</li>
+<li>API Plugins</li>
+<li>Arrange Menu</li>
+<li>Axpert Data Sources</li>
+<li>Axpert Jobs</li>
+<li>Custom Datatype</li>
+<li>Custom Pages</li>
+<li>Custom Plugins</li>
+<li>DB Explorer</li>
+<li>Developer Options</li>
+<li>Email Definitions</li>
+<li>Languages</li>
+<li>Mem DB Console</li>
+<li>Publish Listing</li>
+<li>Queue Listing</li>
+<li>Table Descriptor</li>
+</ol>
+<h2>Application Variables</h2>
+<p>
+Application Variables are configurable values that are available throughout the Axpert application. 
+These variables can be used to store common values, application settings, configuration details, or dynamically fetched data that can be reused across forms, reports, pages, and scripts.
+</p>
+
+<p>
+Application variables are created by defining a Variable Name and assigning a Variable Value. The value can either be a constant value or a dynamically fetched value from the database.
+</p>
+<p>
+To learn more about creating and using Application Variables in detail,navigate to Application Variables page
+</p>
+
+<h2>API Plugin</h2>
+<h2>Arrange Menu</h2>
+
+<p>
+The Arrange Menu option in Axpert is used to organize and manage the display of menus, forms, and Tstructs on the run site. 
+This feature is useful when multiple forms, reports, scripts, or Tstructs are available in the same workspace and need to be displayed in a structured and user-friendly manner.
+</p>
+
+<p>
+Using Arrange Menu, developers can reorder items, group related items into folders, and hide unnecessary menu options so that end users can view only the required items on the run site.
+</p>
+
+<p><b>Accessing Arrange Menu</b></p>
+
+<ol>
+    <li>Navigate to <b>Axpert Developer Studio</b>.</li>
+    <li>Click on <b>Arrange Menu</b>.</li>
+    <li>The Arrange Menu screen will display the list of all available Tstructs, Reports,Pages created in the workspace.</li>
+    <li>Select the required menu item from the list.</li>
+    <li>Drag and drop the item to the desired position.</li>
+    <li>Arrange items in the preferred order for display on the run site.</li>
+    <li>Click on <b>Save</b> to apply the changes.</li>
+</ol>
+<img src="/assets/developer-guide/images/axpert-utility/arrange-menu.png"><br>
+<p><b>Creating Folders</b></p>
+<p>
+To improve menu organization, folders can be created to group related forms and reports together.
+</p>
+<ul>
+    <li>Click on the <b>Add Folder</b> option available at the top-right corner.</li>
+    <li>Enter the folder name.</li>
+    <li>Drag and drop the required menu items into the folder.</li>
+    <li>Click on <b>Save</b> after completing the arrangement.</li>
+</ul>
+<p><b>Hiding Menu Items</b></p>
+<p>
+Arrange Menu also provides an option to hide menu items that should not be displayed on the run site.
+</p>
+<ul>
+    <li>Select the required item.</li>
+    <li>Click on the <b>Hide</b> option available near the checkbox.</li>
+    <li>Hidden items will not be displayed to users on the run site.</li>
+</ul>
+<p><b>Changing Icons</b></p>
+
+<p>
+Axpert allows users to customize the icons displayed for menu items and folders in the Arrange Menu screen.
+</p>
+
+<ul>
+    <li>Select one or more menu items or folders.</li>
+    <li>Click on the <b>Change Icon</b> button available at the top-right corner.</li>
+    <li>A list of available icons from the icon library will be displayed.</li>
+    <li>Users can select an icon from the library or browse and upload icons from their local system.</li>
+    <li>Icons can also be changed directly by clicking the existing icon displayed beside each structure in the Arrange Menu list.</li>
+    <li>Click on <b>Save</b> to apply the updated icons.</li>
+</ul>
+<p><b>Benefits of Arrange Menu</b></p>
+<ul>
+    <li>Provides a clean and organized menu structure.</li>
+    <li>Improves navigation experience for end users.</li>
+    <li>Allows grouping of related items into folders.</li>
+    <li>Helps hide unused or unnecessary menu options.</li>
+    <li>Ensures better visibility and accessibility of important forms and reports.</li>
+</ul>
+
+
+
+<h2>Axpert Data Source</h2>
+
+<p>The Data Source section is used to create reusable SQL-based data providers for the application.
+A data source contains one or more SQL queries that fetch data from the database, 
+and these queries can then be reused throughout the application in components such as:</p>
+<ul>
+<li>Cards</li>
+<li>HTML Pages</li>
+<li>Reports</li>
+<li>Charts</li>
+<li>Smartlists</li>
+<li>APIs</li>
+</ul>
+<p><b>Purpose of a Data Source</b></p>
+
+<p>A Data Source acts as a centralized query layer between the application UI and the database.</p>
+
+<p><b>Benefits</b></p>
+<ul>
+<li>Reusable SQL logic</li>
+<li>Easier maintenance</li>
+<li>Better consistency across pages</li>
+<li>Dynamic parameter support</li>
+<li>Improved security and control</li>
+<li>Faster development</li>
+</ul>
+<p>Consider a sample data source  called "Customer Summary".</p>
+<img src="/assets/developer-guide/images/axpert-utility/data-source-1.png">
+<p>Fields in the Data Source</p>
+<p><b>1. Name</b></p>
+This is the unique name of the data source.
+<p><b>2. Category</b></p>
+Defines the type or grouping of the data source.<br>
+Example Categories<br>
+1. Application<br>
+2. Internal<br>
+3. Metaspeed<br>
+
+This helps organize data sources within the system.<br>
+
+<p><b>3. SQL Text</b></p>
+
+Here we write the SQL query that retrieves data from the database.<br>
+<p><b>4. Parameters</b></p>
+
+Parameters make the query dynamic.Instead of hardcoding values, we pass values at runtime.
+At runtime, the application sends the value dynamically.
+
+<p><b>5. Query Columns</b></p>
+
+This section displays or defines the columns returned by the SQL query.These columns become available for binding in UI components.
+
+<p><b>6. Encrypted Fields</b></p>
+
+Used for sensitive data that should be protected.Encrypted fields ensure sensitive information is handled securely.
+
+<p><b>7.Smartlist Conditions</b></p>
+Defines filters,grouping, Sorting, Pagination for smart lists or dynamic selections.
+Used to create dynamic filtering behavior.
+
+<p><b>8.Cache Data</b></p>
+
+When enabled, query results are temporarily stored in memory as per the refresh interval.
+<h2>Axpert Jobs</h2>
+<h2>Custom Data Type</h2>
+
+<p>
+Custom Data Types in Axpert are used to define reusable data formats with predefined width and decimal values. 
+This helps maintain consistency across fields in different forms and reduces repetitive manual configuration.
+</p>
+
+<p>
+To create a Custom Data Type, navigate to:
+</p>
+
+<p>
+Axpert Developer Studio → Custom Datatype
+</p>
+
+<img src="/assets/developer-guide/images/axpert-utility/customer-data-type.png">
+
+<p><b>Creating a Custom Data Type</b></p>
+
+<ol>
+    <li>Click on the <b>New</b> button available on the top right corner.</li>
+    
+    <li>Enter the Custom Data Type Name.</li>
+    
+    <li>Select the required datatype from the dropdown list.</li>
+    
+    <li>Enable or disable the Active option based on the requirement.</li>
+    
+    <li>
+        Specify the Width and Decimal values for the datatype.
+        <br><br>
+        Example:
+        <ul>
+            <li>Width : 6</li>
+            <li>Decimal : 4</li>
+        </ul>
+    </li>
+    
+    <li>Click on Submit to save the Custom Data Type.</li>
+</ol>
+
+<p><b>Using Custom Data Type in Fields</b></p>
+
+<p>
+After creating the Custom Data Type, it can be used while creating fields inside a Tstruct/Form.
+</p>
+
+<ol>
+    <li>Navigate to the required Tstruct/Form.</li>
+    
+    <li>Create a new field.</li>
+    
+    <li>Enter the Field Name and Caption.</li>
+    
+    <li>Select the required Custom Data Type from the dropdown.</li>
+</ol>
+
+<p>
+Once the Custom Data Type is selected, the Width and Decimal values configured in the datatype are automatically applied to the field.
+</p>
+
+<p>
+For example, if the Custom Data Type is configured with:
+</p>
+
+<ul>
+    <li>Width : 6</li>
+    <li>Decimal : 4</li>
+</ul>
+
+<p>
+Then the same values will automatically populate in the field configuration.
+</p>
+
+<p>
+This ensures consistency across forms and simplifies field creation within the application.
+</p>
+<h2>Custom Pages</h2>
+
+<p>
+Custom Pages in Axpert allow developers to create and manage HTML-based pages directly within Axpert Developer Studio. 
+These pages can be used to design landing pages, dashboards, help pages, documentation pages, or any custom UI based on business requirements.
+</p>
+
+<p>
+To create a Custom Page, navigate to Axpert Developer Studio → Custom Pages
+</p>
+
+<img src="/assets/developer-guide/images/axpert-utility/cp-1.png">
+
+<p><b>Page Definition</b></p>
+
+<p>
+The Page Definition screen is used to configure the HTML page details and manage the related resources required for the page.
+</p>
+
+<ul>
+    <li>
+        <b>Caption</b> – Defines the display name of the Custom Page.
+    </li>
+
+    <li>
+        <b>Upload Images</b> – Used to upload images required for the HTML page. 
+        Uploaded images can later be referenced within the HTML code.
+    </li>
+
+    <li>
+        <b>Params</b> – Used to define parameters that can be passed dynamically to the page.
+    </li>
+
+    <li>
+        <b>Accessible from Menu</b> – Determines whether the page should be visible and accessible from the Axpert menu.
+    </li>
+</ul>
+
+<p><b>HTML Editor</b></p>
+
+<p>
+The HTML section provides an editor where developers can add and maintain the HTML code required for the page.
+</p>
+<P><b>Adding CSS and JavaScript</b></P>
+
+<p>
+At the bottom right corner of the screen, the following options are available:
+</p>
+
+<ul>
+    <li>
+        <b>Add CSS</b> – Used to create and attach CSS files for styling the page.
+    </li>
+
+    <li>
+        <b>Add JS</b> – Used to create and attach JavaScript files for implementing custom functionalities.
+    </li>
+
+    <li>
+        <b>Preview</b> – Used to preview the page before saving or publishing.
+    </li>
+</ul>
+
+<p>
+When a CSS file is created and attached, the reference to that CSS file is automatically updated within the HTML page.
+The sample CSS file added as below.<br>
+<img src="/assets/developer-guide/images/axpert-utility/cp2.png">
+</p>
+<p>The reference to that CSS file is automatically updated within the HTML page.</p>
+<img src="/assets/developer-guide/images/axpert-utility/cp3.png"><br>
+<p>
+Similarly, multiple CSS and JavaScript files can be added and referenced automatically whenever required.
+</p>
+
+<p><b>Using Custom Pages as Landing Pages</b></p>
+
+<p>
+Custom Pages can also be configured as landing or home pages for users based on their roles or access requirements.
+</p>
+
+<p>
+During User Creation or Role Configuration, the required Custom Page can be selected in the <b>Home Page</b> property. 
+Once configured, users will be redirected to the assigned page immediately after login.
+</p>
+
+<p>
+This helps organizations provide role-based dashboards, personalized landing pages, and customized user experiences within the application.
+</p>
+<h2>DB Explorer</h2>
+
+<p>
+DB Explorer in Axpert is used to access and manage various database objects directly from the application. 
+It provides an interface for developers to view database structures and execute SQL statements without accessing external database tools.
+</p>
+
+<p>
+Using DB Explorer, developers can work with database objects such as:
+</p>
+
+<ul>
+    <li>Tables</li>
+    <li>Views</li>
+    <li>Functions</li>
+    <li>Triggers</li>
+    <li>Sequences</li>
+    <li>Procedures</li>
+    <li>Indexes</li>
+</ul>
+
+<p>
+The DB Explorer also acts as a SQL Editor where users can write and execute SQL queries directly within Axpert.
+</p>
+<p>
+The SQL option available under Axpert  allows developers to:
+</p>
+
+<ul>
+    <li>Execute SQL queries</li>
+    <li>Fetch and analyze data from forms and Tstructs</li>
+    <li>Validate database records</li>
+    <li>Create and modify database objects</li>
+    <li>Debug and test queries during development</li>
+</ul>
+<h2>Developer Options</h2>
+
+<p>
+Developer Options in Axpert provide the capability to control the visibility and functionality of forms and reports
+ available within the application.
+Using this feature, developers and administrators can manage the user interface behavior and access permissions based on business requirements.
+</p>
+
+<p>
+Developer Options help in customizing the application experience by controlling how forms and reports are displayed and accessed by different users.
+</p>
+<p>
+To learn more about creating and using Developer Options in detail,navigate to Developer Options Page.
+</p>
+
+<h2>Email Definitions</h2>
+
+<p>
+Email Definitions in Axpert are used to configure and send emails from Tstructs and Iviews. 
+Using this feature, developers can define reusable email templates and invoke them through scripts based on business requirements.
+</p>
+
+<p>
+Emails can be triggered for notifications, approvals, alerts, reports, attachments, and workflow communications within the application.
+</p>
+
+<p><b>How to Define an Email</b></p>
+
+<p>
+To create an Email Definition:
+</p>
+
+<ol>
+    <li>Navigate to Axpert Developer Studio.</li>
+    <li>Click on <b>Email Definitions</b>.</li>
+    <li>Click on <b>New</b> to create a new Email Definition.</li>
+    <li>Enter the required configuration details.</li>
+    <li>Save the Email Definition.</li>
+</ol>
+
+<p><b>Email Definition</b></p>
+
+<p>
+The Email Definition screen is used to configure reusable email templates within Axpert. 
+Depending on the selected source type, emails can be sent as general emails, Tstruct-based emails, Iview reports, or row-wise Iview emails.
+</p>
+
+<img src="/assets/developer-guide/images/axpert-utility/email-def.png">
+
+<p><b>Source Types</b></p>
+
+<p>
+The <b>Source</b> property defines the type of email configuration to be created. 
+Axpert supports the following source categories:
+</p>
+
+<ul>
+    <li>General</li>
+    <li>Tstruct</li>
+    <li>Iview</li>
+    <li>Iview Rows</li>
+</ul>
+
+<p><b>General Source</b></p>
+
+<p>
+When the source type is selected as <b>General</b>, the email behaves like a standard email template.
+</p>
+
+<p>
+In this type, users can configure:
+</p>
+
+<ul>
+    <li>To</li>
+    <li>CC</li>
+    <li>BCC</li>
+    <li>Subject</li>
+    <li>Body</li>
+</ul>
+
+<p>
+This option is mainly used for sending generic notifications or manually configured emails.
+</p>
+
+<p><b>Tstruct </b></p>
+
+<p>
+When the source type is selected as <b>Tstruct</b>, the corresponding Tstruct/Form must be selected in the <b>Tstruct/Form Name</b> property.
+</p>
+
+<p>
+Field values from the selected Tstruct can be dynamically used inside the email body by prefixing the field name with <b>:</b>.
+</p>
+
+<p>
+Example:
+</p>
+
+<pre>
+Employee Name : :employeename
+Leave Type : :typeofleave
+</pre>
+
+<p>
+During email execution, these placeholders are automatically replaced with the actual transaction values.
+</p>
+
+<p><b>Iview</b></p>
+
+<p>
+When the source type is selected as <b>Iview</b>, the required Iview must be selected.
+</p>
+
+<p>
+The selected Iview data can be sent as an email attachment.
+</p>
+
+<p>
+Using the <b>Email Attachment</b> property, the attachment format can be selected as:
+</p>
+
+<ul>
+    <li>HTML</li>
+    <li>PDF</li>
+    <li>Excel</li>
+</ul>
+
+<p>
+This option is useful for sending reports, summaries, dashboards, or exported data through email.
+</p>
+
+<p><b>Iview Rows </b></p>
+
+<p>
+When the source type is selected as <b>Iview Rows</b>, the required Iview must be selected.
+</p>
+
+<p>
+In this mode, selected rows from the Iview are sent as individual emails row-wise.
+</p>
+
+<p>
+This functionality is useful for sending personalized emails for each selected record directly from the Iview.
+</p>
+
+<p><b>Email Definition Properties</b></p>
+
+<ul>
+    <li>
+        <b>Name</b> – Defines the Email Definition name.
+    </li>
+
+    <li>
+        <b>To</b> – Specifies the recipient email address.
+    </li>
+
+    <li>
+        <b>CC</b> – Specifies the carbon copy recipients.
+    </li>
+
+    <li>
+        <b>BCC</b> – Specifies the blind carbon copy recipients.
+    </li>
+
+    <li>
+        <b>Subject</b> – Defines the email subject.
+    </li>
+
+    <li>
+        <b>Email Attachment</b> – Used to configure attachment formats for Iview emails.
+    </li>
+
+    <li>
+        <b>Body</b> – Used to define the email content or message body.
+    </li>
+</ul>
+<p>
+Once created, the Email Definition can be invoked through scripts inside Tstructs or Iviews.
+</p>
+
+<p><b>Sending Emails from Tstructs</b></p>
+<img src="/assets/developer-guide/images/axpert-utility/email-def-2.png">
+<p>
+Write script to invoke the Email Definition.
+</p>
+<p>
+Example:
+</p>
+<pre>
+SendEMail({tstructmail},recordid)
+</pre>
+
+<p>
+Here, <b>tstructmail</b> refers to the Email Definition configured in the Utility section.
+</p>
+
+<p>
+A toolbar button can also be created within the Tstruct to trigger email dispatch during runtime.
+</p>
+
+<p><b>Sending Email Without Email Definition</b></p>
+
+<p>
+Emails can also be sent directly through scripts without configuring an Email Definition.
+To send emails without a configuration, set the following variables in the script before calling SendEMail function.
+
+<ul>
+<li>Axp_EMailTransid</li>
+<li>Axp_EMailIView</li>
+<li>Axp_EMailTo</li>
+<li>Axp_EMailCC</li>
+<li>Axp_EMailBCC</li>
+<li>Axp_EMailSubject</li>
+<li>Axp_EMailAttachment</li>
+<li>Axp_EMailBody</li>
+</ul>
+</p>
+
+<pre>
+Axp_EMailTo := {abc@agile-labs.com}
+Axp_EMailSubject := {Test Mail}
+Axp_EMailBody := {This is system generated mail.Please Do not reply.}
+SendEMail({})
+</pre>
+
+<p><b>Conditional Attachments</b></p>
+
+<p>
+Conditions can be applied while sending emails based on business logic.
+</p>
+
+<pre>
+if (priority={High})
+Axp_EMailAttachment := {\\1.1.1.1\filepath\import\Agilelabs.pdf}
+elseif (priority={Medium})
+Axp_EMailAttachment := {\\1.1.1.1\filepath\import\Agilelabslogo.png}
+else
+Axp_EMailAttachment := {i__*.*}
+end
+SendEMail({testemail},recordid)
+</pre>
+
+<p><b>Sending Email with Attachments</b></p>
+
+<p>
+FastReport files can be attached using the following script:
+</p>
+
+<pre>
+Axp_EMailAttachment := {f__fastreport1.pdf}
+SendEMail({testemail},recordid)
+</pre>
+
+<p>
+To send uploaded images as attachments:
+</p>
+
+<pre>
+Axp_EMailAttachment := {i__*.*}
+SendEMail({testemail1},recordid)
+</pre>
+
+<p>
+To send uploaded header attachments:
+</p>
+
+<pre>
+Axp_EMailAttachment := {a__*.*}
+SendEmail({testemail},recordid)
+</pre>
+
+<p>
+To send uploaded file attachments:
+</p>
+
+<pre>
+Axp_EMailAttachment := {:axpfile_samplefilename__*.*}
+SendEMail({emaildefinition_name},recordid)
+</pre>
+
+<p><b>Saving Before Sending Email</b></p>
+
+<p>
+To save the record before sending an email:
+</p>
+
+<pre>
+Save()
+SendEMail({testemail},recordid)
+</pre>
+
+
+<p><b>Sending Emails Using Iviews</b></p>
+
+<p>
+Emails can also be sent using Iview data either in the body of the email or as attachments in HTML, PDF, or Excel format.
+</p>
+
+<pre>
+SendEmail({ivemail},{})
+</pre>
+
+<p><b>Sending Individual Iview Rows</b></p>
+
+<p>
+Individual rows from an Iview can also be sent through email.
+</p>
+
+<p>
+Example Iview Query:
+</p>
+
+<pre>
+select username, password,
+'h6,hyperlink,accountcircle' as axrowoptions
+from axusers
+</pre>
+
+<p>
+Toolbar buttons can be configured to trigger email sending for selected rows during runtime.
+</p>
+
+<p><b>Benefits of Email Definitions</b></p>
+
+<ul>
+    <li>Reusable email configurations</li>
+    <li>Automated workflow notifications</li>
+    <li>Support for attachments and reports</li>
+    <li>Dynamic email generation using scripts</li>
+    <li>Conditional email handling based on business logic</li>
+    <li>Email integration from both Tstructs and Iviews</li>
+</ul>
+
+<h2>Custom Pages</h2>
+
+<h2>Mem DB Console</h2>
+<p>Axpert uses Redis as an in-memory database to improve application performance. 
+    Frequently accessed data and pre-processed metadata are stored in memory, which helps reduce database calls and improves 
+    response time.</p>
+    To learn more about Mem DB console in detail,navigate to Memory DB page.
+
+
+
+    <h2>Publish Listing</h2>
+
+    <p>
+        The <b>Publish Listing</b> option available under the <b>Axper Developer Option</b> is used to publish Tstructs, IViews, Pages from one Axpert instance to another.
+    </p>
+
+    <img src="/assets/developer-guide/images/axpert-utility/pl-1.png">
+
+    <P><b>How to Configure a Publish Server</b></P>
+
+    <p>
+        Click on the <b>Add Server</b> option available at the top-right corner to configure 
+        a new publish server.
+    </p>
+
+    <p>
+        In the Server Configuration screen, provide the required details:
+    </p>
+
+    <ul>
+        <li>
+            <b>Server Type</b> – Select the server type such as <b>Publish</b>.
+        </li>
+
+        <li>
+            <b>Server Name</b> – Enter a meaningful name for the target server.
+        </li>
+
+        <li>
+            <b>URL</b> – Specify the URL of the target Axpert instance where the components 
+            need to be published.
+        </li>
+
+        <li>
+            <b>Axpert Connection</b> – Enter the Axpert connection/schema name of the target instance.
+        </li>
+
+        <li>
+            <b>Physical Path</b> – Provide the physical path if required for deployment.
+        </li>
+
+        <li>
+            <b>Publish to Developer Instance</b> – Enable this option if the components 
+            should be published to the developer instance.
+        </li>
+
+        <li>
+            <b>Inactive</b> – Enable this option to temporarily disable the server configuration.
+        </li>
+    </ul>
+
+    <p>
+        After entering all the required details, click on <b>Submit</b> to save the configuration.
+    </p>
+
+    <p><b>Publishing Components</b></p>
+
+    <p>
+        Once the server configuration is completed, click on the 
+        <b>Publish Now</b> option available at the top-right corner.
+    </p>
+
+    <p>
+        Select the configured server name. The system redirects to the 
+        component listing page.
+    </p>
+
+    <p>
+        From the listing page, select the required:
+    </p>
+
+    <ul>
+        <li>Tstructs</li>
+        <li>IViews</li>
+        <li>Pages</li>>
+    </ul>
+<img src="/assets/developer-guide/images/axpert-utility/pl-2.png">
+    <p>
+        After selecting the required components, click on <b>Go</b> to begin publishing.
+    </p>
+
+    <p>
+        The selected components will be published to the target Axpert instance configured 
+        in the server settings and can then be accessed from the corresponding run site.
+    </p>
+The details of the structure published can be seen in the Publish Listing option available in configuration studio or in Publish option of Axpert developer studio.
+<img src="/assets/developer-guide/images/axpert-utility/pl-3.png">
+
+<h2>Queue Listing</h2>
+<h2>Table Descriptor</h2>
+
+    <p>
+        The <b>Table Descriptor</b> feature in Axpert is used to define 
+        <b>dynamic table structures</b> using JSON configuration. 
+        Based on conditions defined in the application, different table layouts 
+        can be displayed dynamically at runtime.
+    </p>
+
+    <p>
+        This feature helps avoid creating multiple table fields for different users 
+        or scenarios. Instead, a single table field can dynamically display different 
+        table structures based on conditions such as user role, designation, department, 
+        or any other business logic.
+    </p>
+
+    <p>
+        For example:
+    </p>
+
+    <ul>
+        <li>
+            If a <b>Manager</b> logs into the application and submits a form, 
+            the table may contain only:
+            <ul>
+                <li>Date</li>
+                <li>Name</li>
+                <li>Department</li>
+            </ul>
+        </li>
+
+        <li>
+            If an <b>Employee</b> logs into the same application and submits the form, 
+            the table may contain:
+            <ul>
+                <li>Date</li>
+                <li>Name</li>
+                <li>Department</li>
+                <li>Reporting Manager</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p>
+        In this scenario, two different table descriptors can be created:
+    </p>
+
+    <ul>
+        <li>Manager Table Descriptor</li>
+        <li>Employee Table Descriptor</li>
+    </ul>
+
+    <P><b>How It Works</b></P>
+
+    <p>
+        The table field in the form will contain a 
+        <b>Definition Source Field</b> or condition-based logic 
+        to determine which table descriptor should be loaded.
+    </p>
+
+    <p>
+        For example:
+    </p>
+
+    <ul>
+        <li>
+            If the logged-in user's designation is <b>Manager</b>, 
+            the Manager Table Descriptor is displayed.
+        </li>
+
+        <li>
+            If the logged-in user's designation is <b>Employee</b>, 
+            the Employee Table Descriptor is displayed.
+        </li>
+    </ul>
+
+    <p>
+        The table structures are defined in JSON format, allowing the application 
+        to dynamically render the required columns during runtime.
+    </p>
+
+</body>
+</html>
+ </body>
+</html>

@@ -1,0 +1,89 @@
+<h2>In-Memory Database (Redis) in Axpert</h2>
+
+    <p>
+        Axpert uses Redis as an in-memory database to improve application performance.
+        Frequently accessed data and pre-processed metadata are stored in memory,
+        which helps reduce database calls and improves response time.
+    </p>
+
+    <p>
+        The keys in Redis are generated based on multiple parameters such as schema,
+        role, language, and Axpert object name. These keys represent cached data
+        related to forms, reports, and other application components.
+    </p>
+
+    <p><b>In-Memory DB Console</b><br>
+        The In-Memory DB console provides visibility into all the keys stored in Redis.
+        It allows users to view and manage cached data across the application.
+    </p>
+
+    <ul>
+        <li>Displays keys related to all forms and reports</li>
+        <li>Helps identify cached objects used in the application</li>
+        <li>Allows selective clearing of keys instead of clearing the entire cache</li>
+    </ul>
+
+    <p><b>Key Organization</b><br>
+
+        In the latest version, keys are organized based on forms and reports.
+        This makes it easier to manage cache efficiently.
+    </p>
+
+    <ul>
+        <li>Keys are grouped by individual forms (tstructs) and reports</li>
+        <li>Users can clear keys related to a specific form or report</li>
+        <li>Reduces the need to clear the entire in-memory database</li>
+    </ul>
+
+    <h2>How to Clear Cache from In-Memory DB</h2>
+
+    <ol>
+        <li>Click on Axpert Developer Studio </li>
+        <li>Navigate to Mem DB Console</li>
+        <li>The page displays all keys related to forms and reports</li>
+        <img src="/assets/developer-guide/images/mem-db-console/example.png">
+        <li>Select the required keys</li>
+        <li>Click on Clear Cache</li>
+    </ol>
+
+    <p><b>Form-Level Clear Cache (Tstruct Level)</b><br>
+        Each form (tstruct) also provides a Clear Cache and relaod form option.
+        This allows users to clear cache only for that specific form without affecting others.
+    </p>
+
+    <ul>
+        <li>Useful during development or when form changes are made</li>
+        <li>Avoids clearing global cache</li>
+        <li>Ensures updated form definition is loaded immediately</li>
+    </ul>
+
+    <p>Performance Optimization Using Cache<br>
+        To improve performance, Axpert implements multiple levels of caching:
+    </p>
+    <ul>
+        <li>When a form is loaded for the first time, its HTML is cached in browser local storage and Redis</li>
+        <li>For the same session, forms are loaded from browser local storage instead of the server</li>
+        <li>This reduces server calls and improves speed</li>
+    </ul>
+
+    <h2>New Session Behavior</h2>
+
+    <ul>
+        <li>When a new session starts, browser local storage is cleared</li>
+        <li>Form HTML is fetched from Redis and stored again in local storage</li>
+        <li>This ensures faster loading even in new sessions</li>
+    </ul>
+
+    <h2>Clear Cache and Reload Form</h2>
+    <p>
+        This button is available in forms during runtime for users with build access.
+    </p>
+    <ul>
+        <li>Clears cached form data</li>
+        <li>Reloads the latest form definition from the database</li>
+        <li>Eliminates the need to log out and log in again</li>
+        <li>Useful during development when changes are made frequently</li>
+    </ul>
+       <strong>Note:</strong><br>
+        Clearing only the required keys instead of the entire cache improves performance
+        and avoids unnecessary reload of unrelated application components.

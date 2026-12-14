@@ -1,0 +1,52 @@
+<p>
+     A query can be assigned to a field. At runtime, the SQL query will be executed, and the value from the first row and first column
+      of the result will be assigned to the field.
+
+The SQL query may contain parameters, which can be field names from the same TStruct/form. 
+Only the fields that appear before this field in the form can be used as SQL parameters.
+
+If the Suggestive property is set to true, the value populated by the query can be modified by the user.
+    </p>
+ 
+    <p>
+        For example, Calculate the Employee’s age using the date of birth.
+        Create a field named age and write an SQL query to calculate as shown below
+    </p>
+ 
+    <img src="/assets/developer-guide/images/sql-in-fields/sq-1.png">
+ 
+    <p>
+        At runtime once the date of birth is selected employee age is calculated.
+    </p>
+ 
+    <img src="/assets/developer-guide/images/sql-in-fields/sq-2.png">
+    <h2>SQL parameters</h2>
+<p>
+    The fields defined in this tstruct may be passed as parameters to the SQL statement. SQL parameters are prefixed with a colon in an
+     SQL text. At run time, the values entered in these parameter fields will be passed as parameter values to the SQL statement. 
+     This enables developers to pass parameters to DB functions/procedures or apply filters and get only relevant data as drop-down values.
+     <br> SQL parameters may be tstruct fields or application variables. Axpert provides a set of default app variables like username’ (logged in user name), user role (the roles assigned to the logged user) etc. The user defines app variables may also be added in the “App variables & params” option under Utils. A list of default application variables is available in the Default App Vars sections.
+</p>
+<p><b>Example:</b><br>
+Consider a table named CountryData that contains three fields named Country, State & District. This has records of all countries, 
+the states within them, and districts within the states.</p>
+<p>Consider an Employee form that includes the fields Country, State, and District.
+The Country field is a drop-down list that displays all countries from the CountryData table. Based on the selected country, the State drop-down displays the list of states within that country. 
+Similarly, the District drop-down displays the districts corresponding to the selected state.</p>
+<p>Each field will have a select statement that brings data from CountryData. <br>The SQL in the state field will have a country as a 
+    parameter.
+<img src="/assets/developer-guide/images/sql-in-fields/sq-3.png">
+     Similarly, the SQL in district field will have :state & :country as parameters.
+     The “:” operator is used to refer to the value of a field at runtime. 
+     For example, :country represents the value selected in the Country field during runtime.</p>
+<p>At runtime, based on the country value selected the state field values are shown as below</p>
+<img src="/assets/developer-guide/images/sql-in-fields/sq-4.png">
+<h2>Handling Large SQL results</h2>
+<p>Consider cases where an SQL result returns a large set of records that may be more than ten thousand records. Getting this kind of result and binding to a drop-down in a form will lead to a non-responsive web/mobile app. The user may also need an advanced filtering option to do a quick filter from the large result to select the required value.</p>
+<p>This is achieved in Axpert by introducing a tag named {dynamicfilter field1, field2, … ~ Field1Caption, Field2Caption, …} in the SQL text. This tag should be added to the where clause of the SQL. The column names on which an advanced search should be provided to the user at the run time follow the dynamic filter tag. The captions that are to be displayed in the search window for each column are provided as comma-separated strings after the ‘~’.</p>
+<p>Once a dynamic filter tag is introduced in an SQL, the SQL result data is brought to the front end in blocks of 1000 rows. This can be modified in developer options using the “Dropdown fetch size” property.</p>
+<p>1. Select a.username,a.mobile, a.dob from axusers a {dynamicfilter a.username, a.mobile, ~User Name, Mobile No} order by username</p>
+<p>2. Select username,nickname,email from axusers where actflag=’T'{dynamicfilter username,nickname,email, ~Username,Nickname,Email}order by 1</p>
+<p>3. Select username,nickname,email from AxInternalUsers where actflag=’T’ {dynamicfilter username,nickname,~UserName,NickName }<br>
+union all<br>
+Select username,usergroup,null from AxExternalUsers{ dynamicfilter username,usergroup~Username,Nickname } order by 1</p>

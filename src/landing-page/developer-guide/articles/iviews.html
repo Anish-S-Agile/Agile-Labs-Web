@@ -1,0 +1,451 @@
+<ol>
+    <li>About IViews in Axpert</li>
+    <li>IView parameters
+        <ul>
+            <li>Multiselect parameters</li>
+        </ul>
+    </li>
+    <li> IView columns
+        <ul><li>Hyperlinks</li>
+        <li>Dynamic Hyperlinks</li></ul>
+    </li>
+    <li>IView properties</li>
+    <li>Pivot in IViews/Reports</li>
+    <li>Tool bars in IViews</li>
+    <li>Row options</li>
+    <li>Download files from IViews</li>
+    <li>Try Out</li>
+</ol>
+<h2>About IViews in Axpert</h2>
+<p>IViews provide the result of an SQL statement displayed as a tabular report. Define an Iview by providing the Iview name, Iview Caption and SQL Text.
+    If the report needs to be hidden in menu of runtime, disable "Report Accessible from Menu?" option.Once the SQL Text is defined the table layout of the Iview will be generated.Using
+    which we can set the column properties such as column caption,hyperlink,formatting etc.
+    <img src="/assets/developer-guide/images/iviews/iview-1.png">
+    The SQL may have parameters. Parameter values are accepted by the user at run time. Iview can have one or more parameters. After defining the parameters, they will be available in the “Define Parameters” section of the IView and will also appear under the Params section in the left-side menu.
+    <img src="/assets/developer-guide/images/iviews/iview-2.png">
+   </p>
+<h2>IView parameters</h2>
+<p> Parameters SQL are automatically considered as IView parameters. Users can enter values for each IView parameter.
+    <img src="/assets/developer-guide/images/iviews/iview-3.png"> 
+    Each parameter value will be auto-populated or accepted by a user based on the definition made for each parameter.
+    <img src="/assets/developer-guide/images/iviews/iview-5.png">
+The parameter values may be calculated using a formula that can be provided in the expression property. 
+The expression may use other parameter names as variables. App variables may also be used in expressions. 
+Use the validate-expression property to validate the user input for the parameter. If valid values are not provided, the IView will not 
+bring results.<br></p>
+<p>
+Parameter values may be selected from a drop-down. The SQL text can be defined in the SQL property. Other parameters & app variables may be used as SQL parameters. 
+ <img src="/assets/developer-guide/images/iviews/iview-4.png">
+ The drop-down values may be populated from a SQL result.
+  <img src="/assets/developer-guide/images/iviews/iview-4.png">
+ A picklist is used when the SQL result is expected to bring more than a few thousand rows. 
+ In this case, the data will be fetched from the database in blocks of a few hundred records depending on the characters 
+ entered in the parameter. For example, Create an Iview with employee details as shown below</p>
+ <img src="/assets/developer-guide/images/iviews/pick-1.png">
+<p>In the params section, Select the mode of entry as ‘Pick List’ and provide the corresponding query like select ename from ivifo1 {dynamicfilter ename ~ name} as shown below</p>
+<img src="/assets/developer-guide/images/iviews/pick-2.png">
+<p>Navigate to the run site and find an existing value from the Iview in the search box. If the corresponding values exist, it is displayed on the screen</p>
+<img src="/assets/developer-guide/images/iviews/pick-3.png">
+<h2 >Multiselect parameters</h2>
+<p>A Multi-select parameter is a type of input that allows users to select more than one value from a list of options. 
+    Unlike a standard drop-down (single-select), where only one value can be chosen, a multi-select parameter enables users to choose 
+    multiple values at the same time.</p>
+    <p>To use a multi-select parameter in an IView, the SQL query should be joined with the Axpert table axpselectionc. 
+        This table stores the values selected by the user at runtime.
+<img src="/assets/developer-guide/images/iviews/iview-8.png">
+In the Params tab, create a parameter and set its Mode of Entry to Multi-select. This type of parameter behaves like a drop-down list but 
+allows users to select multiple values.
+<img src="/assets/developer-guide/images/iviews/iview-10.png">
+
+The selected values are stored as multiple rows in the axpselectionc table, where each value is recorded in the Selection field. 
+These values can then be used in the IView SQL for filtering or processing data.</p>
+<p>
+Example: Consider an IView that displays Employee details based on selected Department.
+ 
+<pre>Select empid,ename,deptname from empye1 e, AxpSelectionC c where e.deptname = c.Selection</pre>
+ 
+Add a parameter name dept. This name can be anything. Set mode of entry as Multi-Select and enter the reqired SQL.
+Based on the parameter value selected the result gets displayed in Iview.
+<img src="/assets/developer-guide/images/iviews/iview-7.png"></p>
+ 
+<h2>IView columns</h2>
+<p>The SQL columns will automatically be added as columns in the IView. Select any column and change its column properties. 
+    Columns may be hidden. The table kind of a view displayed at the top can be used to resize column width and reorder them. 
+    New columns may be added to the IView. 
+<h2>Column Properties</h2>
+
+<table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
+  <thead>
+    <tr style="background-color:#f2f2f2;">
+      <th style="text-align:left;">Property</th>
+      <th style="text-align:left;">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Column Name</td>
+      <td>The actual field name used in the SQL query.</td>
+    </tr>
+    <tr>
+      <td>Column Caption</td>
+      <td>The display name shown as the column header in the IView.</td>
+    </tr>
+    <tr>
+      <td>Alignment</td>
+      <td>Defines how the data is aligned within the column (Left, Center, Right).</td>
+    </tr>
+    <tr>
+      <td>Data Type</td>
+      <td>Specifies the type of data (Character, Number, Date, etc.), which controls formatting and behavior.</td>
+    </tr>
+    <tr>
+      <td>On Double Click</td>
+      <td>Defines an action when the user double-clicks a column value.</td>
+    </tr>
+    <tr>
+      <td>Decimals</td>
+      <td>Sets the number of decimal places for numeric values.</td>
+    </tr>
+    <tr>
+      <td>Color</td>
+      <td>Allows setting a text color for the column values.</td>
+    </tr>
+    <tr>
+      <td>Font</td>
+      <td>Used to style the text (for example, bold or custom font settings).</td>
+    </tr>
+    <tr>
+      <td>Expression</td>
+      <td>Defines a formula or logic to compute the column value dynamically using other columns or variables.</td>
+    </tr>
+    <tr>
+      <td>Running Total</td>
+      <td>Displays a cumulative total of values row by row.</td>
+    </tr>
+    <tr>
+      <td>Display Total</td>
+      <td>Shows the total sum of the column values in the footer.</td>
+    </tr>
+    <tr>
+      <td>Apply Comma</td>
+      <td>Formats numeric values with commas (e.g., 1,000).</td>
+    </tr>
+    <tr>
+      <td>No Repeat</td>
+      <td>Prevents repeated values from being displayed in consecutive rows.</td>
+    </tr>
+    <tr>
+      <td>Zero Off</td>
+      <td>Hides zero values in the column.</td>
+    </tr>
+    <tr>
+      <td>Hidden</td>
+      <td>Hides the column from the IView output.</td>
+    </tr>
+    <tr>
+      <td>Use Custom Decimal</td>
+      <td>Allows defining custom decimal formatting instead of default settings.</td>
+    </tr>
+    <tr>
+      <td>Mask</td>
+      <td>Applies a formatting pattern to the displayed value.</td>
+    </tr>
+    <tr>
+      <td>Is Value Encrypted</td>
+      <td>Indicates that the column value is encrypted.</td>
+    </tr>
+    <tr>
+      <td>Freeze Till This Column</td>
+      <td>Freezes columns up to this point while horizontal scrolling.</td>
+    </tr>
+  </tbody>
+</table>
+
+</p>
+<h2>Hyperlinks</h2>
+<p>The values in a column can be displayed as a hyperlink. The option to configure a hyperlink is available under the Options menu for each column in the Table Layout.
+A hyperlink can be configured to:Load or Open specific structure(Form,Report,Page).<br>
+
+Parameters from the IView (such as column values or defined parameters) can be passed through the hyperlink. These parameters can be mapped to:
+
+Fields in the selected TStruct
+
+Parameters in another IView
+
+This enables dynamic navigation and data transfer between different components of the application.
+<img src="/assets/developer-guide/images/iviews/hyp1.png"></p>
+<h2>Dynamic Hyperlinks</h2>
+<p>We employ one on one mapping, manually to set a hyperlink. It becomes a tedious task if there are more than 20 rows that need a mapping from corresponding tstructs into a single form. Individual rows can define separate forms. For instance, A Bank transaction can have multiple entries, it can have transactions related to different individuals and companies associated with it. Each row will be linked to a corresponding form detail.</p>
+<p>Create a new form with a suitable name like DHF1. Create an autogenerate field for id, with appropriate prefix and length. Similarly, create another form DHF2 with autogenerate field for id, add appropriate prefix and length. Create an Iview with the name dhliv1 (dynamic hyperlink F1). In the SQL section add the snippet mentioned below</p>
+<p>Select parameter_name from transid</p>
+<p>Create an Iview with the name dhliv2 (dynamic hyperlink report). In the SQL section add the snippet mentioned below</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Iview-code-snippet-300x92.png">
+<p>In the above code snippet, the syntax includes a ‘t’ as a prefix for tstruct, ‘i’ as a prefix for iview followed by transid of tstruct or iview respectively.</p>
+<h2>Conditional Formatting</h2>
+<p>Conditional Formatting
+
+Conditional Formatting allows you to apply styles to column values based on specified conditions.
+
+You can define conditions using expressions, and when the condition is satisfied, the corresponding formatting is applied. 
+The following styles can be configured:<br>
+
+1) Font color<br>
+
+2) Font family<br>
+
+3) Font size<br>
+
+4) Bold/Styling options<br>
+
+This feature helps in highlighting important data, 
+improving readability, and making it easier for users to identify specific values based on business rules.
+<img src="/assets/developer-guide/images/iviews/cf.png"></p>
+<h2>Scripts In Iviews</h2>
+<p><b>On DbClick</b>
+<p>To define script in Iviews ,use '+' icon under scripts section of iview in the left menu.Provide the Script properties such as name,caption and code snippet </p>
+<img src="/assets/developer-guide/images/iviews/script.png">
+<p>Select the script  name under On Dbclick of the column properties and save the Iview.</p>
+<img src="/assets/developer-guide/images/iviews/on-dbclick.png">
+<p>In the run site, select an entry and double click on it. The Message specified in the script appears on the screen.</p>
+<img src="/assets/developer-guide/images/iviews/script-message.png"></p>
+<h2>IView Properties</h2>
+
+<p>The IView Properties section is used to control the appearance and behavior of an IView.
+The Load TStruct property allows you to open a form directly from the IView. When this property is configured:
+An “Add New” option is available in the IView toolbar, which opens the selected TStruct in new mode.<br>
+<b>Multiple Report Headers in Excel</b>
+By default, when an IView is exported to Excel, it contains a single header.
+To include multiple headers:,Navigate to the IView Properties section and provide the required values in the Report Heading fields.
+After configuring these fields, the exported Excel file will display multiple report headers as defined.<br>
+<b>Page Size -</b>
+Defines the number of records displayed per page in the IView.<br>
+<b>Data Caching Type -</b>
+Determines how the IView data is cached to improve performance. Based on the selection, data may be reused instead of fetching from the database every time.
+<br>
+<b>Grand Total -</b>
+Displays the overall total for applicable numeric columns at the bottom of the IView.
+<br>
+<b>Hide Checkbox Column -</b>
+    Hides the selection checkbox column in the IView.
+<br>
+<b>Report Heading - </b>
+Used to define custom headings for the report. These headings are also reflected when exporting the IView data to Excel.
+
+<br>
+<b>Report Footer -  </b>
+Allows adding custom footer text, which will appear in the report and exported output.
+<br>
+<b>Report Header and Footer Alignment -</b>
+Controls the alignment (Left, Center, Right) of the report headings and Footer.
+<br>
+<b>Hide Project Name -</b>
+Hides the project name from the report or exported output.
+<br>
+<b>Hide Report Date</b>
+Hides the report generation date from the report or exported output.</p>
+<h2>Pivot in IViews/Reports</h2>
+<p>Tabular reports are collections of rows and columns. In a pivot report, the data at the pivot column will be transposed from rows into columns. The cell values that follow the pivot column will be plotted as values in the transposed columns.<br>
+This is defined in an IView by naming the pivot column as “pivot”. The IView should be ordered by the pivot column to ensure the same values in pivot columns are listed together.</p>
+<p>Example:<br>
+Consider a report as below:</p>
+<table>
+<tr>
+<th>Month</th>
+<th>Product Group</th>
+<th>Sale Qty</th>
+<th>Sale Value</th>
+</tr>
+ 
+<tr>
+<td>Jan</td>
+<td>Electronics</td>
+<td>500</td>
+<td>50,00,000</td>
+</tr>
+ 
+<tr>
+<td>Feb</td>
+<td>Electronics</td>
+<td>3000</td>
+<td>18,00,000</td>
+</tr>
+ 
+<tr>
+<td>Mar</td>
+<td>Electronics</td>
+<td>1500</td>
+<td>20,00,000</td>
+</tr>
+ 
+<tr>
+<td>Jan</td>
+<td>Mobile</td>
+<td>400</td>
+<td>45,00,000</td>
+</tr>
+ 
+<tr>
+<td>Feb</td>
+<td>Mobile</td>
+<td>3200</td>
+<td>20,00,000</td>
+</tr>
+ 
+<tr>
+<td>Mar</td>
+<td>Mobile</td>
+<td>1100</td>
+<td>18,00,000</td>
+</tr>
+ 
+<tr>
+<td>Jan</td>
+<td>Wearables</td>
+<td>600</td>
+<td>58,00,000</td>
+</tr>
+ 
+<tr>
+<td>Feb</td>
+<td>Wearables</td>
+<td>3500</td>
+<td>28,00,000</td>
+</tr>
+ 
+<tr>
+<td>Mar</td>
+<td>Wearables</td>
+<td>1800</td>
+<td>30,00,000</td>
+</tr>
+ 
+</table>
+<p>If the above report is pivoted at Product Group, the result will be:</p>
+<table>
+ 
+<tr>
+<th rowspan="2">Month</th>
+<th colspan="2">Electronics</th>
+<th colspan="2">Mobile</th>
+<th colspan="2">Wearables</th>
+</tr>
+ 
+<tr>
+<th>Qty</th>
+<th>Value</th>
+<th>Qty</th>
+<th>Value</th>
+<th>Qty</th>
+<th>Value</th>
+</tr>
+ 
+<tr>
+<td>Jan</td>
+<td>500</td>
+<td>50,00,000</td>
+<td>3000</td>
+<td>20,00,000</td>
+<td>600</td>
+<td>58,00,000</td>
+</tr>
+ 
+<tr>
+<td>Feb</td>
+<td>3000</td>
+<td>18,00,000</td>
+<td>400</td>
+<td>45,00,000</td>
+<td>3500</td>
+<td>28,00,000</td>
+</tr>
+ 
+<tr>
+<td>Mar</td>
+<td>1500</td>
+<td>20,00,000</td>
+<td>3200</td>
+<td>20,00,000</td>
+<td>1800</td>
+<td>30,00,000</td>
+</tr>
+ 
+</table>
+<h2>Tool bars in IViews</h2>
+<p>IView will have the following buttons by default:</p>
+<img src="/assets/developer-guide/images/iviews/iview-13.png">
+<p>These buttons provide standard functionalities required for Iview operations.
+Customization Options Placeholder (Caption):Users can either:<br>
+1) Use the default button names (e.g., Print,Preview,Find)<br>
+2) Define their own custom labels based on business needs.</p>
+<p>IView will have the following options by default:</p>
+<ul>
+<li>Search</li>
+<li>Data
+    <ol><li>Chart</li>
+    <li>Add view</li></li></ol>
+<li>Utility - To export the iview data into Excel, PDF, Word format</li>
+</ul>
+<h2>Row Options in IView</h2>
+
+<p>The Row Options feature in an IView allows you to provide custom action buttons for each row, enabling users to perform specific operations such as navigation, executing scripts, or triggering hyperlinks directly from the report.
+<br>
+To enable this functionality, a column named AxRowOptions must be added to the IView. This column can be included as part of the IView SQL query, and its value should be defined as a formatted string that specifies the actions to be displayed.
+</p>
+<p>
+<b>Format of AxRowOptions</b><br>
+
+The value of the AxRowOptions column should follow the format below:
+
+(Name1),(Caption1),(Hyperlink/Script Name),(MaterialIcon1)~(Name2),(Caption2),(Hyperlink/Script Name),(MaterialIcon2)<br>
+<br>
+<b>Description of Parameters</b><br>
+<b>Name</b>- 
+A unique identifier for the action.<br>
+<b>Caption</b> - 
+The label displayed for the action in the UI.<br>
+<b>Hyperlink/Script Name</b> - 
+The name of the hyperlink or script that will be executed when the action is selected.<br>
+<b>Material Icon</b> - 
+The icon displayed for the action (based on Material Icons).<br>
+<b>~ (Tilde Separator)</b> - Used to define multiple actions within the same row.</p>
+<p><b>Behaviour</b><br>
+Each row in the IView will display the defined set of row options based on the value provided in the AxRowOptions column.
+Users can click on these options to trigger actions specific to that row.
+The same set of options can be applied to all rows, or dynamically generated based on row data using SQL logic.</p>
+<img src="/assets/developer-guide/images/iviews/iview-15.png">
+<p>At run time the Row Options will e disable as below.</p>
+<img src="/assets/developer-guide/images/iviews/iview-14.png">
+<h2>Download files from IViews</h2>
+<p>Download the file/attachments in IViews when provided with the mapped path. To achieve this, the below view configurations need to be applied.</p>
+<p> Concerned Reviews should have the following columns by default.</p>
+<ul><li>transid: transid of the tstruct</li>
+<li>If isdbattach column value is true then transid column value should be (“transid+fieldname”)</li>
+<li>If isdbattach column value is true and is DB attachment is header attachment then only “transid” should be passed.</li>
+<li>fieldname: field name in tstruct(to be kept empty for header attachment)</li>
+<li>recordid: transaction record id</li>
+<li>isdbattach: this is an optional column which determines wheater the attachment is db attachment or file attachment, if the attachment type is db attachment then this column value should be true</li>
+<li>axp_attach (can be any one of the following):</li>
+<li>Text to be shown on download hyperlink (this column is a flag to enable/disable attachments component)</li>
+<li>Grid attachment name (value of grid attachment)</li>
+<li>Full mapped path if transid, field name, recordid is not provided</li>
+<li>
+    ResolvePathForTemplates: “resolve attachment path” property is used for view templates in case of resolving image path to show image in iview templates. “Resolve attachment path” Advanced Setting configuration property with property code as “resolve attachment path” to be added as true or false.
+</li></ul>
+<p>Note: If File Server and App Server are different systems, then File Server needs to be authenticated for downloading or uploading the files with the following Application Variables, provided both servers should be in same domain.</p>
+<ul><li>axp_mapusername</li>
+<li>Username for the domain</li>
+<li>axp_mappwd</li>
+<li>Password for the domain</li>
+<li>axp_domain</li>
+<li>axp_domain</li></ul>
+<p>Example:</p>
+ <p>DB Attachment</p>
+ <ul><li>select ‘gddwn’ transid_real,gddwn1id recordid,’dc2_image’ fieldname,dc2_image axp_attach,’gddwndc2_image’transid, ‘true’ isdbattach from gddwn2</li></ul>
+ <p>Non DB Attachment</p>
+ <ul><li>select null transid_real,gddwn1id recordid,null fieldname,replace(axpfilepath_img,’*’,”)||axpfile_img axp_attach,null transid, ‘false’ isdbattach from gddwn1</li></ul>
+ <p>select null transid_real,gddwn1id recordid,null fieldname,replace(axpfilepath_img,’*’,”)||axpfile_img axp_attach,null transid, ‘false’ isdbattach from gddwn1</p>
+ <pre>
+    <ul><li>select ‘gddwn’ transid_real,gddwn1id recordid,’dc2_image’ fieldname,dc2_image axp_attach,’gddwndc2_image’transid, ‘true’ isdbattach from gddwn2
+union all
+select null transid_real,gddwn1id recordid,null fieldname,replace(axpfilepath_img,’*’,”)||axpfile_img axp_attach,null transid, ‘false’ isdbattach from gddwn1.</li></ul>
+ </pre>

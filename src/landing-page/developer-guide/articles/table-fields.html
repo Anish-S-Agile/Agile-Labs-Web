@@ -1,0 +1,122 @@
+<p>A table-field is a Collection Field Type (CFT). The properties of this field is provided as a JSON string in the Collection Field Descriptor(CFD). This is used to accept field values in a drop-down table in run time. The drop-down table will have columns & rows as described in the descriptor. The CFD value can be set as below :</p>
+    <p>{<br>
+“props”:{<br>
+“type“:“table”,<br>
+“colcount“:“4”<br>
+“rowcount”:“5”,<br>
+"addrow":"t",<br>
+"deleterow":"t",<br>
+“valueseparator”:“|”,<br>
+“rowseparator”:“||”,<br>
+},<br>
+"columns":{<br>
+“1”:{<br>
+“caption”:“Column one”,<br>
+"name":"name",<br>
+“value”:“v1”,<br>
+“source”:“ ”,<br>
+“exp”:“expression to calculate & populate”,<br>
+“vexp”:“expression to validate”<br>
+},<br>
+“2”:{<br>
+}<br>
+}<br>
+}<br>
+</p>
+
+
+<p>Example:<br>
+Consider a use-case where the user is entering the marks of a student:</p>
+<ul>
+    <li>Student name – Selection from a drop-down of students from student master.</li>
+    <li>Subject – Drop-down field</li>
+    <li>Mark  – Table field that pops up a table</li>
+</ul>
+<p>In a table field use "Define Table" section to define the JSON String.<br>
+<img src="/assets/developer-guide/images/table-fields/table.png">
+    The CFD would be:</p>
+<pre>{
+"props": {
+"type": "table",
+"colcount": "3",
+"rowcount": "1",
+"addrow": "t",
+"deleterow": "t",
+"valueseparator": "|",
+"rowseparator": "^"
+},
+"columns": {
+"1": {
+"caption": "Name",
+"name": "name",
+"value": "",
+"source": "",
+"exp": "",
+"vexp": ""
+},
+"2": {
+"caption": "Subject",
+"name": "subject",
+"value": "",
+"source": "",
+"exp": "",
+"vexp": ""
+},
+"3": {
+"caption": "Mark",
+"name": "mark",
+"value": "",
+"source": "",
+"exp": "",
+"vexp": ""
+}
+}
+}</pre>
+<p>At run time, the CFT will popup a table in which data can be entered by the user. 
+    <img src="/assets/developer-guide/images/table-fields/table-4.png">
+    The data entered by the user will be stored in the field as one string. 
+    The individual field values will be separated by the given value separator.
+     The rows will be separated by a given row separator.</p>
+     <img src="/assets/developer-guide/images/table-fields/table-5.png">
+<h2>Table Properties</h2>
+<p>The “type” tag in the CFD can be set to table or form. Forms will be shown as name-value pairs.</p>
+<p>The source tag may be set with a field name from the tstruct. 
+    This field is a drop-down field if the source field is a drop-down field. 
+    The drop-down values from the source are used as drop-down values for this field.</p>
+
+<p>If the subject should be a drop-down, follow the steps given below:</p>
+<p>1. Create a hidden field before the subject field named “subtypes” as a drop-down field.</p>
+<p>2. Change the column 2 definition in the CFD as below:</p>
+<p>“2”:{“caption”:“Subject”,“value”:“”,“source”:“subtypes”}
+<img src="/assets/developer-guide/images/table-fields/table-1.png"></p>
+<p>Another way of doing it is to create the subtypes field as a text field with an expression that returns the
+     comma-separated string of the test types like Maths, Science, English. 
+     The comma-separated values will be converted into a drop-down for Col1.</p>
+<img src="/assets/developer-guide/images/table-fields/table-3.png">
+<h2>Dynamic table fields</h2>
+<p>There is a property named Dynamic Source Field (DSF) for table-fields. 
+    This provides a drop-down of fields in this tstruct. In run time, the dynamic source field should be populated with the name of a table descriptor. The CFD defined in the selected table descriptor will be used to create the table in run time.</p>
+<p>The Table descriptor option is under Axpert Studio in run site. 
+    This option accepts a name for the descriptor and the collection field descriptor JSON.</p>
+<p>In the above example if the subject is science, then a table as below should be displayed.</p>
+<img src="/assets/developer-guide/images/table-fields/dtf.png">
+<p>Define the CFD for both tables as two different records in the Table descriptor option. Name the science table as SciDef and the earlier table definition as OthDef.</p>
+<p>Create a field named MarksDSF as an expression field with expression<br> iif(subject={Science},{SciDef},{OthDef}). 
+<img src="/assets/developer-guide/images/table-fields/table-7.png">
+Select this field in the Dynamic source field property in table-field.</p>
+<img src="/assets/developer-guide/images/table-fields/table-8.png">
+<p>This is an extremely powerful concept that can be used for cases like EMR, Lab test forms, cost centers, budget apportioning, textile costing forms, and many more.</p>
+
+<h2>Call a SQL function from table field</h2>
+<p>In the table field type, we define a table with JSON a static definition or providing a source field. In addition to these definition types, a new method is introduced i.e., calling a SQL function from the table field type.</p>
+<p>During the creation of table field type, in the define table section where we provide the static JSON code snippet, 
+    we can provide db@sql_function_name. The SQL function will be provided by the solution team based on the requirement.</p>
+<p>Also, a global variable like company or branch code can be passed as a parameter db@myfunction(:m_companycode)</p>
+<p>HOW TO CONFIGURE A TABLE FIELD?</p>
+<p>Open the Db connection and define a function to fetch the table details based on your requirement. 
+    For example, providing an option to create columns based on the case. Define this function in the DB with a suitable function name.</p>
+<img src="/assets/developer-guide/images/table-fields/table-9.png">
+<p>In the form, we call the function along with the parameter as shown.</p>
+<img src="/assets/developer-guide/images/table-fields/table-10.png">
+<p>Note: Here pparms is a field of type simple text defined during form creation.</p>
+<p>In the run site, open the form and enter the parameter, load the table field.The columns displayed are based on the parameter definition that is selected.</p>

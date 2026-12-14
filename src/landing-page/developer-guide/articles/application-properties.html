@@ -1,0 +1,75 @@
+<p>Application Properties define the core configuration settings of your application. They control how the system behaves, appears, and interacts with users across all modules.</p>
+   <h2>Contents</h2>
+   <ul><li>Mail Settings</li>
+<li>Application Settings</li>
+<li>Password Policy Settings</li>
+<li>OTP Settings</li>
+<li>SSO Settings (Single Sign-On)</li></ul>
+<br>
+<br>
+<h2>Mail Settings</h2>
+<p>Mail Settings are used to configure the email functionality of the application. This allows the system to send emails such as notifications, alerts, OTPs, and reports.</p>
+<img src="/assets/developer-guide/images/application-properties/mail-settings.png">
+<ul><li>SMTP Server & Port: Defines the outgoing mail server (e.g., smtp.office365.com) and port (usually 587 for TLS) used to send emails from the application.</li>
+<li>Email & Password: The sender’s email ID and its password (or app password) are used to authenticate with the SMTP server.</li>
+<li>Test Mail: Used to verify the configuration by sending a test email to confirm that all settings are correctly configured.</li></ul>
+ 
+<h2>Application settings</h2>
+<img src="/assets/developer-guide/images/application-properties/application-settings.png">
+<ul><li>Site No. (Used in distributed deployments):
+Identifies the application instance in a distributed environment. Usually kept as 0 unless multiple deployment sites are used.</li>
+<li>Display amounts in Millions:
+When enabled, numeric values are displayed in millions for better readability in reports and forms.</li>
+<li>Currency Separator as Dot (.)
+Defines the format of numeric values. When enabled, a dot (.) is used as the decimal separator.</li>
+<li>Show Last Login Username:
+Displays the previously logged-in username on the login screen for user convenience.</li>
+<li>Post Autogen Process:
+Controls whether automatic processes (like ID generation or background tasks) run after certain actions.</li>
+<li>Custom Oracle Error Message Range (From – To):
+Allows defining a specific range of Oracle error codes to display customized error messages instead of default system errors.</li></ul>
+ 
+<h2>Password Policy Settings</h2>
+<img src="/assets/developer-guide/images/application-properties/password-policy-setting.png">
+<ul><li>No. of days for Password Expiry:
+Defines after how many days the user must change their password.</li>
+<li>Password must contain alphanumeric characters:
+Ensures that the password includes both letters and numbers.</li>
+<li>No. of days for Password change alert:
+Specifies how many days before expiry the user will receive a reminder to change the password.</li>
+<li>Minimum No. of Password characters:
+Sets the minimum length required for a password.</li>
+<li>Maximum No. of Password characters:
+Defines the maximum allowed length for a password.</li>
+<li>No. of previous Passwords cannot be used again:
+Prevents reuse of a specified number of previously used passwords.</li>
+<li>No. of invalid login attempts before account locked:
+Specifies how many incorrect login attempts are allowed before the user account gets locked.</li>
+<li>Apply advanced encryption standard on user password:
+When enabled, passwords are stored using advanced encryption for better security.</li> </ul>
+ 
+<h2>OTP settings</h2>
+<img src="/assets/developer-guide/images/application-properties/otp-settings.png">
+<ul><li>OTP Authentication:
+Enables or disables OTP-based login/verification. When turned on, users must enter an OTP to access the system.</li>
+<li>OTP Authentication Characters:
+Defines the length of the OTP (e.g., 8 characters).</li>
+<li>OTP Authentication Expiry Time:
+Specifies how long the OTP remains valid (e.g., 5 minutes).</li>
+<li>Email Subject & Email Body:
+Used to configure the email sent to users. You can include dynamic fields like {username}, {otp}, and {otpexpirytime}.</li>
+<li>SMS Content:
+Defines the message sent via SMS for OTP. It also supports dynamic placeholders like {otp} and {username}.</li></ul>
+<img src="/assets/developer-guide/images/application-properties/otp-example.png">
+<p><b>How it works</b></p>
+<ul><li>When a user logs in or performs a secure action, an OTP is generated</li>
+<li>The OTP is sent via Email/SMS using the configured content</li>
+<li>The OTP is valid only for the defined expiry time</li>
+<li>The user must enter the correct OTP to proceed</li></ul>
+ 
+<h2>SSO settings</h2>
+<p>SSO allows users to log in once with a single set of credentials and then access multiple applications without needing to re-enter their username and password each time. It simplifies authentication and improves security by centralizing identity management.</p>
+<img src="/assets/developer-guide/images/application-properties/sso-settings.png">
+<ul><li>SAML (Security Assertion Markup Language): A widely used protocol for exchanging authentication data between identity providers (like Microsoft Azure AD) and applications.</li>
+<li>Office 365 (Azure), OKTA, Google, Facebook, OpenID: These are different identity providers or authentication methods that can be enabled for SSO.</li>
+<li>Configuration details (like URLs and certificates): These define how the application communicates securely with the identity provider to validate users.</li></ul>

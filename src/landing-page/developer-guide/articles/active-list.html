@@ -1,0 +1,212 @@
+<html>
+    <body>
+  <h2>Active List Page</h2>
+
+  <p>
+    The Active List page in Axpert is used to create a menu-driven,
+    notification-based application interface.It acts as a centralized workspace where users can view tasks,
+    approvals, reminders, messages, escalations, and background job
+    notifications from a single screen.
+  </p>
+<h2>Benefits of Active List</h2>
+
+  <ul>
+    <li>Centralized user workspace</li>
+    <li>Improved workflow tracking</li>
+    <li>Real-time notifications</li>
+    <li>Easy approval management</li>
+    <li>Quick access to pending tasks</li>
+    <li>Integrated communication and escalation handling</li>
+    <li>Background job monitoring support</li>
+  </ul>
+
+  <h2>Notifications in Active List</h2>
+
+  <p>
+    The Active List is driven by notifications configured within the application.
+  </p>
+
+  <p>
+    Notifications generated from workflows, approvals,
+    messages, escalations, reminders, and background jobs
+    are automatically pushed to the Active List.Messages are also displayed as real-time notifications
+    using <strong>SignalR</strong>.
+  </p>
+
+  <p>
+    These notifications become immediately available in the Active List
+    for the logged-in user.
+  </p>
+  <p><b>Structure of the Active List Page</b></p>
+
+  <p>
+    The Active List page is divided into multiple sections:
+  </p>
+
+  <p><b>1. List Section</b>
+
+  <p>
+    The left-side list section displays all tasks, notifications,
+    approvals, reminders, and messages available for the logged-in user.
+  </p>
+
+  <p>
+    Each row in the list contains:
+  </p>
+
+  <ul>
+    <li>Icon</li>
+    <li>Sender information</li>
+    <li>Sent date and time</li>
+    <li>Type of data</li>
+    <li>Title or subject of the message/task</li>
+  </ul>
+
+<p><b>2. Main Section</b>
+
+  <p>
+    When a user selects a row from the list section,
+    the complete details related to the selected item
+    are displayed in the main section.
+  </p>
+
+  <p>
+    The main section may include:
+  </p>
+
+  <ul>
+    <li>Complete message or task information</li>
+    <li>Approval options</li>
+    <li>Reply/Forward actions</li>
+    <li>Attachment download links</li>
+    <li>Task action buttons</li>
+  </ul>
+<img src="/assets/developer-guide/images/active-list/active-list-1.png">
+
+  <p><b>Types of Data Available in Active List</b>
+
+  <table border="1" cellspacing="0" cellpadding="8" width="100%">
+    <thead>
+      <tr>
+        <th width="25%">Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr>
+        <td><strong>Message</strong></td>
+        <td>
+          Users can send messages to associated users.
+          The first 50 characters of the message are displayed in the list.
+          The complete message is displayed in the main section with options such as:
+          Reply, Forward, Mark as Read, and Delete.
+          Messages may optionally contain attachments that users can download.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Pending Make</strong></td>
+        <td>
+          Opens the relevant form in new mode for user action.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Pending Approval</strong></td>
+        <td>
+          Displays task details requiring approval.
+          Options available include:
+          Approve, Reject, Return, and Send to Another User.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Pending Review</strong></td>
+        <td>
+          Displays tasks pending review with options to:
+          Approve, Reject, Return, and Forward to another user.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Reminder</strong></td>
+        <td>
+          Displays reminders related to pending approvals or reviews.
+          Users can directly act on the task from the Active List.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Escalation</strong></td>
+        <td>
+          Displays escalations for tasks pending with other users
+          who have not yet acted on them.
+          Users may either send a message or directly act on the task.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Cached Save Exceptions</strong></td>
+        <td>
+          In disconnected save scenarios, exceptions encountered during save
+          are displayed in the Active List.
+          Unsaved form data along with the exception details are displayed
+          in the main section, allowing users to modify and resubmit data.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Data Import Job Result</strong></td>
+        <td>
+          After completion of a background import job,
+          the import status is displayed in the Active List.
+          The main section displays an IView showing imported data
+          and any associated errors.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Export from High Volume IView</strong></td>
+        <td>
+          When exporting large IView data to Excel or PDF,
+          Axpert automatically processes the export as a background job.
+          Once completed, a notification is sent to the Active List
+          with a download link for the generated file.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Form Notifications</strong></td>
+        <td>
+          Behaves similarly to messages.
+          Notifications may include attachments,
+          and users can download the attached files.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Periodic Notifications</strong></td>
+        <td>
+          Displays scheduled or recurring notifications.
+          Supports attachments and download functionality.
+        </td>
+      </tr>
+
+      <tr>
+        <td><strong>Completion of Background Job</strong></td>
+        <td>
+          Background jobs can be configured to send completion
+          and exception notifications to users.
+          The behavior is similar to standard message notifications.
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+
+  
+</body>
+</html>

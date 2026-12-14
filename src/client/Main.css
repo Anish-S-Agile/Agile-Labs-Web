@@ -1,0 +1,1174 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-black-2: #010101;
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-card-accent: hsl(var(--card-accent));
+  --color-card-accent-foreground: hsl(var(--card-accent-foreground));
+
+  --color-card-subtle: hsl(var(--card-subtle));
+  --color-card-subtle-foreground: hsl(var(--card-subtle-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-secondary-muted: hsl(var(--secondary-muted));
+  --color-secondary-muted-foreground: hsl(var(--secondary-muted-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --breakpoint-2xsm: 375px;
+  --breakpoint-xsm: 425px;
+  --breakpoint-3xl: 2000px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --text-title-xxl: 44px;
+  --text-title-xxl--line-height: 55px;
+  --text-title-xl: 36px;
+  --text-title-xl--line-height: 45px;
+  --text-title-xl2: 33px;
+  --text-title-xl2--line-height: 45px;
+  --text-title-lg: 28px;
+  --text-title-lg--line-height: 35px;
+  --text-title-md: 24px;
+  --text-title-md--line-height: 30px;
+  --text-title-md2: 26px;
+  --text-title-md2--line-height: 30px;
+  --text-title-sm: 20px;
+  --text-title-sm--line-height: 26px;
+  --text-title-xsm: 18px;
+  --text-title-xsm--line-height: 24px;
+
+  --max-height-35: 8.75rem;
+  --max-height-70: 17.5rem;
+  --max-height-90: 22.5rem;
+  --max-height-300: 18.75rem;
+  --max-height-550: 34.375rem;
+
+  --min-width-75: 18.75rem;
+  --min-width-22_5: 5.625rem;
+  --min-width-42_5: 10.625rem;
+  --min-width-47_5: 11.875rem;
+
+  --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+
+  --content-icon-copy: url("./static/icon-copy-alt.svg");
+
+  --transition-property-width: width;
+  --transition-property-stroke: stroke;
+
+  --border-width-6: 6px;
+
+  --shadow-1: 0px 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0px 1px 4px rgba(0, 0, 0, 0.12);
+  --shadow-3: 0px 1px 5px rgba(0, 0, 0, 0.14);
+  --shadow-4: 0px 4px 10px rgba(0, 0, 0, 0.12);
+  --shadow-5: 0px 1px 1px rgba(0, 0, 0, 0.15);
+  --shadow-6: 0px 3px 15px rgba(0, 0, 0, 0.1);
+  --shadow-7: -5px 0 0 #313d4a, 5px 0 0 #313d4a;
+  --shadow-8:
+    1px 0 0 #313d4a, -1px 0 0 #313d4a, 0 1px 0 #313d4a, 0 -1px 0 #313d4a,
+    0 3px 13px rgb(0 0 0 / 8%);
+  --shadow-default: 0px 8px 13px -3px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0px 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-card-2: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-switcher:
+    0px 2px 4px rgba(0, 0, 0, 0.2), inset 0px 2px 2px #ffffff,
+    inset 0px -1px 1px rgba(0, 0, 0, 0.1);
+  --shadow-switch-1: 0px 0px 5px rgba(0, 0, 0, 0.15);
+
+  --drop-shadow-1: 0px 1px 0px #e2e8f0;
+  --drop-shadow-2: 0px 1px 4px rgba(0, 0, 0, 0.12);
+
+  --animate-ping-once: ping 5s cubic-bezier(0, 0, 0.2, 1);
+  --animate-rotating: rotating 30s linear infinite;
+  --animate-spin-1_5: spin 1.5s linear infinite;
+  --animate-spin-2: spin 2s linear infinite;
+  --animate-spin-3: spin 3s linear infinite;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  @keyframes rotating {
+    0%,
+    100% {
+      transform: rotate(360deg);
+    }
+    50% {
+      transform: rotate(0deg);
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility no-scrollbar {
+  /* Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@utility chat-height {
+  @apply h-[calc(100vh-8.125rem)] lg:h-[calc(100vh-5.625rem)];
+}
+
+@utility inbox-height {
+  @apply h-[calc(100vh-8.125rem)] lg:h-[calc(100vh-5.625rem)];
+}
+
+@utility text-gradient-primary {
+  /* Text gradient utilities */
+  background: linear-gradient(
+    to right,
+    hsl(var(--secondary-muted)),
+    hsl(var(--secondary))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility text-gradient-primary-diagonal {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--secondary-muted)),
+    hsl(var(--secondary))
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility border-gradient-primary {
+  /* Border gradient utilities */
+  background: linear-gradient(
+    to right,
+    hsl(var(--secondary-muted)),
+    hsl(var(--secondary))
+  );
+  padding: 1px;
+
+  & > * {
+    background: hsl(var(--background));
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --card-accent: 0 0% 100%;
+    --card-accent-foreground: 0 0% 3.9%;
+    --card-subtle: 31 57% 96%;
+    --card-subtle-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 210 100% 13%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 32 100% 37%;
+    --secondary-foreground: 0 0% 9%;
+    --secondary-muted: 32 75% 78%;
+    --secondary-muted-foreground: 0 0% 3.9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 33 74% 62%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 141 71% 48%;
+    --success-foreground: 0 0% 98%;
+    --warning: 36 100% 50%;
+    --warning-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 210 50% 5%;
+    --foreground: 0 0% 98%;
+    --card: 210 50% 5%;
+    --card-foreground: 0 0% 98%;
+    --card-accent: 31 57% 93%;
+    --card-accent-foreground: 0 0% 3.9%;
+    --card-subtle: 233 24% 15%;
+    --card-subtle-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 31 57% 93%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 209 91% 61%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-muted: 210 67% 94%;
+    --secondary-muted-foreground: 0 0% 3.9%;
+    --muted: 210 100% 13%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 31 57% 93%;
+    --accent-foreground: 210 100% 13%;
+    --destructive: 0 62.8% 63%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 141 71% 48%;
+    --success-foreground: 0 0% 98%;
+    --warning: 36 100% 50%;
+    --warning-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* third-party libraries CSS */
+
+.tableCheckbox:checked ~ div span {
+  @apply opacity-100;
+}
+.tableCheckbox:checked ~ div {
+  @apply bg-primary border-primary;
+}
+
+.apexcharts-legend-text {
+  @apply text-muted-foreground!;
+}
+.apexcharts-text {
+  @apply fill-muted-foreground!;
+}
+.apexcharts-xcrosshairs {
+  @apply fill-border!;
+}
+.apexcharts-gridline {
+  @apply stroke-border!;
+}
+.apexcharts-series.apexcharts-pie-series path {
+  @apply dark:stroke-transparent!;
+}
+.apexcharts-legend-series {
+  @apply inline-flex! gap-1.5;
+}
+.apexcharts-tooltip.apexcharts-theme-light {
+  @apply dark:bg-card! dark:border-border!;
+}
+.apexcharts-tooltip.apexcharts-theme-light .apexcharts-tooltip-title {
+  @apply dark:bg-muted! dark:border-border!;
+}
+.apexcharts-xaxistooltip,
+.apexcharts-yaxistooltip {
+  @apply dark:bg-muted! dark:border-muted! dark:text-muted-foreground!;
+}
+.apexcharts-xaxistooltip-bottom:after {
+  @apply dark:border-b-muted!;
+}
+.apexcharts-xaxistooltip-bottom:before {
+  @apply dark:border-b-muted!;
+}
+
+@keyframes hero-flow-a {
+  0% {
+    transform: rotate(-3deg) scale(1);
+    background-position: 10% 30%;
+  }
+  50% {
+    transform: rotate(7deg) scale(1.14);
+    background-position: 90% 70%;
+  }
+  100% {
+    transform: rotate(-3deg) scale(1);
+    background-position: 10% 30%;
+  }
+}
+
+@keyframes hero-flow-b {
+  0% {
+    transform: rotate(5deg) scale(1.06);
+    background-position: 90% 20%;
+  }
+  50% {
+    transform: rotate(-8deg) scale(0.94);
+    background-position: 10% 80%;
+  }
+  100% {
+    transform: rotate(5deg) scale(1.06);
+    background-position: 90% 20%;
+  }
+}
+
+@keyframes hero-shimmer {
+  0% {
+    background-position: -60% 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.6;
+  }
+  50% {
+    background-position: 160% 0%;
+    opacity: 0.6;
+  }
+  62% {
+    opacity: 0;
+  }
+  100% {
+    background-position: 160% 0%;
+    opacity: 0;
+  }
+}
+
+.hero-flow-a {
+  background-size: 240% 240%;
+  animation: hero-flow-a 22s ease-in-out infinite;
+}
+
+.hero-flow-b {
+  background-size: 260% 260%;
+  animation: hero-flow-b 28s ease-in-out infinite;
+}
+
+.hero-shimmer {
+  background-size: 300% 100%;
+  animation: hero-shimmer 7s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Sweeps the gradient across the text early in the cycle, holds, then
+   sweeps back so it lands exactly where it started — reads as the gradient
+   "playing" once per cycle rather than scrolling continuously. */
+@keyframes startup-headline-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  15% {
+    background-position: 100% 50%;
+  }
+  85% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.startup-headline-shimmer {
+  background-size: 200% 100%;
+}
+
+/* Continuous orange gradient sweep for the bucket-section stat numbers
+   ("1.2M+" etc.) — reuses the same sweep-hold-sweep-back rhythm as
+   startup-headline-shimmer but runs it directly (no reveal to combine
+   with) and on a shorter cycle so it reads clearly on a short numeral. */
+.stat-gradient-shimmer {
+  background-size: 200% 100%;
+  animation: startup-headline-shimmer 3.2s ease-in-out infinite;
+}
+
+/* Combines the one-shot fade-up entrance with the infinite shimmer as two
+   independently-timed animations — longhand animation-* properties are
+   required here instead of stacking two `animation` shorthand classes,
+   since the shorthand always resets every sub-property and the second
+   class would clobber the first. */
+.startup-headline-reveal {
+  animation-name: card-reveal, startup-headline-shimmer;
+  animation-duration: 0.6s, 3s;
+  animation-timing-function:
+    cubic-bezier(0.22, 1, 0.36, 1),
+    ease-in-out;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
+}
+
+/* One-shot reveal for the floating hero cards and their inner rows/bars —
+   runs once on mount (`both` keeps the post-animation state), timed per
+   element via an inline `animation-delay` for the stagger. */
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-reveal {
+  animation: card-reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bouncy pop-in for the checkmark badges, layered on top of their row's
+   own card-reveal fade so they land a beat after the row appears. */
+@keyframes check-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.check-pop {
+  animation: check-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Slow-drifting ambient gradient for the startup-hero section background —
+   subtle brand-tinted wash rather than a bold moving effect, since real
+   copy and floating cards sit on top of it. */
+@keyframes hero-bg-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-bg-shift {
+  background-image: linear-gradient(
+    120deg,
+    #fff7ed 0%,
+    #fdecd9 30%,
+    #eff6ff 65%,
+    #fff7ed 100%
+  );
+  background-size: 300% 300%;
+  animation: hero-bg-shift 18s ease-in-out infinite;
+}
+
+@keyframes systems-dash-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes systems-hub-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 121, 32, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(244, 121, 32, 0);
+  }
+}
+
+@keyframes systems-icon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes systems-dot-travel {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.systems-connector-line {
+  animation: systems-dash-flow 1.1s linear infinite;
+}
+
+.systems-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+}
+
+.systems-hub-glow {
+  animation: systems-hub-pulse 2.6s ease-in-out infinite;
+}
+
+.systems-icon-float {
+  animation: systems-icon-float 3.4s ease-in-out infinite;
+}
+
+.systems-dot-travel {
+  animation: systems-dot-travel 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flow-a,
+  .hero-flow-b,
+  .hero-shimmer,
+  .systems-connector-line,
+  .systems-hub-glow,
+  .systems-icon-float,
+  .systems-dot-travel,
+  .hero-orbit-ring,
+  .hero-orbit-ring-reverse,
+  .hero-orbit-particle,
+  .hero-orbit-glow {
+    animation: none;
+  }
+}
+
+/* Concentric-rings + drifting-particles backdrop for the main landing-page
+   hero — same idea as a "product platform" reference hero's animated
+   background (orbiting rings, scattered dots, soft center glow), rebuilt
+   with our own orange/navy palette instead of copying its colors. */
+@keyframes hero-orbit-dash-flow {
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+@keyframes hero-orbit-dash-flow-reverse {
+  to {
+    stroke-dashoffset: 200;
+  }
+}
+
+.hero-orbit-ring {
+  animation: hero-orbit-dash-flow 22s linear infinite;
+}
+
+.hero-orbit-ring-reverse {
+  animation: hero-orbit-dash-flow-reverse 28s linear infinite;
+}
+
+@keyframes hero-orbit-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.hero-orbit-particle {
+  animation: hero-orbit-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes hero-orbit-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.hero-orbit-glow {
+  animation: hero-orbit-glow-pulse 8s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-content ol {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+  counter-reset: guide-step;
+}
+.guide-content ol > li {
+  position: relative;
+  counter-increment: guide-step;
+  padding-left: 2.25rem;
+}
+.guide-content ol > li::before {
+  content: counter(guide-step);
+  position: absolute;
+  left: 0;
+  top: 0.0625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+@keyframes apps-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.apps-marquee-track {
+  width: max-content;
+  animation: apps-marquee 26s linear infinite;
+}
+
+.trust-marquee-track {
+  width: max-content;
+  animation: apps-marquee 34s linear infinite;
+}
+
+.trust-marquee-track-slow {
+  width: max-content;
+  animation: apps-marquee 42s linear infinite;
+}
+
+.trust-marquee-track-reverse {
+  width: max-content;
+  animation: apps-marquee 38s linear infinite reverse;
+}
+
+.trust-marquee-row:hover .trust-marquee-track,
+.trust-marquee-row:hover .trust-marquee-track-slow,
+.trust-marquee-row:hover .trust-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+.team-marquee-track {
+  width: max-content;
+  animation: apps-marquee 75s linear infinite;
+}
+
+.team-marquee-row:hover .team-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-marquee-track {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee-track,
+  .trust-marquee-track-slow,
+  .trust-marquee-track-reverse {
+    animation: none;
+  }
+}
+
+/* No rotateY here on purpose: rotating the flat two-layer tile in 3D puts
+   its back-layer rim through a perspective projection, which foreshortens
+   unevenly across the shape and visibly kinks the rim's width mid-turn —
+   confirmed by sampling the animation frame-by-frame, since it wasn't
+   visible at rest, only while rotateY was non-zero. A 2D rotate() and
+   translateY() stay a rigid transform of the flat pair, so the rim's
+   width is preserved exactly at every frame. */
+@keyframes tile-bob {
+  0%,
+  100% {
+    transform: rotate(var(--tilt, 0deg)) translateY(0);
+  }
+  50% {
+    transform: rotate(var(--tilt, 0deg)) translateY(-12px);
+  }
+}
+
+.tile-bob {
+  animation: tile-bob 3.4s ease-in-out infinite;
+  box-shadow: 0 10px 20px -8px rgba(10,14,39, 0.3);
+}
+
+/* Rises from just below the container to well past its top edge, looping;
+   the mask on the container (not here) handles the fade at the top/bottom
+   so bubbles never pop in/out abruptly. -550px comfortably clears the
+   24rem (384px) container plus the largest bubble's own height. */
+@keyframes bubble-rise {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-550px);
+  }
+}
+
+.bubble-rise {
+  top: 100%;
+  animation-name: bubble-rise;
+  animation-duration: var(--rise-duration, 18s);
+  animation-delay: var(--rise-delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Two softly blurred colour blobs drift and rotate slowly behind a card's
+   placeholder graphic — an ambient glow effect, not tied to any specific
+   card content, so it reads as "alive" even before a real screenshot is
+   dropped in. Each blob gets its own duration/direction so the pair never
+   look like they're rotating in lockstep. */
+@keyframes card-glow-drift {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1) translate(0, 0);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2) translate(6%, -4%);
+  }
+}
+
+.card-glow-drift {
+  animation: card-glow-drift 16s ease-in-out infinite;
+}
+
+.card-glow-drift-reverse {
+  animation: card-glow-drift 21s ease-in-out infinite reverse;
+}
+
+/* ---- Polished auth modals (Wasp auth UI) ---- */
+.axpert-auth form input {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(10 14 39 / 0.18);
+  background: #f8fafc;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.axpert-auth form input:focus {
+  outline: none;
+  background: #fff;
+  border-color: #f47920;
+  box-shadow: 0 0 0 4px rgb(244 121 32 / 0.15);
+}
+.axpert-auth form label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #0A0E27;
+}
+.axpert-auth form button:not([type="button"]) {
+  border-radius: 9999px;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: #fff !important;
+  background: linear-gradient(135deg, #f47920, #ff9a4d) !important;
+  box-shadow: 0 10px 24px -10px rgb(244 121 32 / 0.8);
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.axpert-auth form button:not([type="button"]):hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.axpert-auth form button:not([type="button"]):disabled {
+  opacity: 0.6;
+}
+
+/* Visible, slim scrollbar for the guide sidebars */
+.guide-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #F47920 transparent;
+  overscroll-behavior: contain;
+}
+.guide-scroll::-webkit-scrollbar { width: 6px; }
+.guide-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); border-radius: 9999px; }
+.guide-scroll::-webkit-scrollbar-thumb { background: #F47920; border-radius: 9999px; }
+
+/* Friendlier, more minimal guide content */
+.guide-content { font-size: 1.0625rem; color: hsl(var(--muted-foreground)); }
+.guide-content p { margin-top: 1rem; margin-bottom: 1rem; }
+.guide-content h3 {
+  margin-top: 2rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid #F47920;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+.guide-content ul { list-style: none; padding-left: 0; }
+.guide-content ul > li {
+  position: relative;
+  padding-left: 1.75rem;
+  margin: 0.5rem 0;
+}
+.guide-content ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.6em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #F47920;
+  box-shadow: 0 0 0 4px rgba(244,121,32,0.15);
+}
+.guide-content img {
+  display: block;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  height: auto;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow: 0 20px 40px -24px rgba(10,14,39,0.35);
+}
+.guide-content blockquote, .guide-content .note {
+  border-radius: 0.75rem;
+  border-left: 4px solid #1A6FC4;
+  background: rgba(26,111,196,0.07);
+  padding: 0.75rem 1rem;
+  font-style: normal;
+}
+.guide-content code {
+  border-radius: 0.375rem;
+  background: rgba(244,121,32,0.1);
+  color: #C85C0A;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9em;
+}
+.guide-content table { display: block; overflow-x: auto; border-radius: 0.75rem; }
+
+/* ====== Guide "block" system: every guide renders as friendly visual blocks ====== */
+.guide-content br { display: none; }
+.guide-content > br, .guide-content p br { display: initial; }
+
+/* paragraphs become soft cards; the first one is the "big idea" */
+.guide-content > p {
+  position: relative;
+  margin: 1rem 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  color: hsl(var(--foreground) / 0.8);
+  line-height: 1.8;
+  box-shadow: 0 1px 2px rgba(10,14,39,0.04);
+}
+.guide-content > p:first-child {
+  border-color: rgba(244,121,32,0.35);
+  background: linear-gradient(135deg, rgba(244,121,32,0.10), rgba(244,121,32,0.02));
+  font-size: 1.125rem;
+  color: hsl(var(--foreground));
+}
+.guide-content > p:first-child::before {
+  content: "THE BIG IDEA";
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #C85C0A;
+}
+
+/* key words get a highlighter marker */
+.guide-content b, .guide-content strong {
+  color: hsl(var(--foreground));
+  background: linear-gradient(transparent 62%, rgba(244,121,32,0.28) 0);
+  padding: 0 0.1rem;
+}
+
+/* numbered steps: timeline of cards */
+.guide-content ol {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.guide-content ol::before {
+  content: "";
+  position: absolute;
+  left: 1.2rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, rgba(244,121,32,0.5) 0 6px, transparent 6px 12px);
+}
+.guide-content ol > li {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1.25rem 1rem 3.75rem;
+  border-radius: 1rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow: 0 6px 18px -12px rgba(10,14,39,0.25);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+.guide-content ol > li:hover { transform: translateY(-2px); border-color: rgba(244,121,32,0.5); }
+.guide-content ol > li::before {
+  left: 0.75rem;
+  top: 0.9rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: linear-gradient(135deg, #F47920, #FF9A4D);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 14px -4px rgba(244,121,32,0.6);
+}
+.guide-content ol > img { margin-left: 3.75rem; max-width: calc(100% - 3.75rem); }
+
+/* bullet lists: grid of tick tiles */
+.guide-content ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.guide-content ul > li {
+  margin: 0;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  border-radius: 0.9rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  line-height: 1.6;
+  transition: transform .3s, border-color .3s;
+}
+.guide-content ul > li:hover { transform: translateY(-2px); border-color: rgba(26,122,74,0.5); }
+.guide-content ul > li::before {
+  content: "✓";
+  left: 0.85rem;
+  top: 0.85rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #1A7A4A;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: none;
+}
+.guide-content li > ul, .guide-content li > ol { margin-top: 0.75rem; }
+
+/* sub-headings as labelled bands */
+.guide-content h3, .guide-content h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 2rem 0 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: linear-gradient(90deg, rgba(10,14,39,0.08), transparent);
+  font-weight: 800;
+}
+.guide-content h3::before, .guide-content h4::before {
+  content: "";
+  width: 0.55rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(#F47920, #FFB070);
+}
+
+/* screenshots: framed like a window */
+.guide-content img {
+  padding: 0;
+  border-radius: 0.9rem;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 24px 48px -28px rgba(10,14,39,0.5);
+  transition: transform .5s;
+}
+.guide-content img:hover { transform: scale(1.015); }
+
+/* tables: clean data cards */
+.guide-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  font-size: 0.95rem;
+}
+.guide-content th {
+  background: linear-gradient(135deg, #0A0E27, #141B45);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.guide-content td { padding: 0.75rem 1rem; border-top: 1px solid hsl(var(--border)); vertical-align: top; }
+.guide-content tbody tr:nth-child(even) td { background: rgba(244,121,32,0.05); }
+
+/* code: dark terminal card */
+.guide-content pre {
+  position: relative;
+  margin: 1.25rem 0;
+  padding: 2.5rem 1.25rem 1.25rem;
+  border-radius: 1rem;
+  background: #0A1628;
+  color: #E6EDF7;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.guide-content pre::before {
+  content: "● ● ●   CODE";
+  position: absolute;
+  top: 0.7rem;
+  left: 1rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: #F47920;
+}
+
+
+/* Homepage industry cards: endless horizontal auto-slide, pauses on hover */
+@keyframes industry-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.75rem)); }
+}
+.industry-marquee-track { animation: industry-marquee 45s linear infinite; }
+.industry-marquee-track:hover { animation-play-state: paused; }
+.industry-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .industry-marquee-track { animation: none; }
+  .industry-marquee-mask { overflow-x: auto !important; }
+}
+
+
+/* Homepage testimonials: continuous horizontal auto-slide, pauses on hover */
+@keyframes testimonial-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.75rem)); }
+}
+.testimonial-marquee-track { animation: testimonial-marquee 60s linear infinite; }
+.testimonial-marquee-track:hover { animation-play-state: paused; }
+.testimonial-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-track { animation: none; }
+  .testimonial-marquee-mask { overflow-x: auto !important; }
+}
+
+
+/* Large screens (monitors, TVs): scale the whole rem-based UI up so the page
+   fills the screen proportionally instead of sitting small in the middle. */
+html { -webkit-text-size-adjust: 100%; }
+@media (min-width: 1920px) { html { font-size: 18px; } }
+@media (min-width: 2560px) { html { font-size: 22px; } }
+@media (min-width: 3200px) { html { font-size: 28px; } }
+/* Never allow sideways scrolling on small screens. */
+html, body { overflow-x: clip; }
+img, video { max-width: 100%; }
+
+/* Homepage tech capabilities: horizontal auto-slide, pauses on hover */
+@keyframes tech-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.75rem)); }
+}
+.tech-marquee-track { animation: tech-marquee 50s linear infinite; }
+.tech-marquee-track:hover { animation-play-state: paused; }
+.tech-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track { animation: none; }
+  .tech-marquee-mask { overflow-x: auto !important; }
+}

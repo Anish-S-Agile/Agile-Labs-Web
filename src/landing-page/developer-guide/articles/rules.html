@@ -1,0 +1,168 @@
+<html>
+<body>
+  <h2>Rules in Axpert</h2>
+
+  <p>
+    Rules in Axpert are used to dynamically change the properties and behavior
+    of data elements in forms without modifying the underlying TStruct.
+    Rules provide a powerful configuration-driven approach to implement
+    business validations, localization, security restrictions, visibility,
+    and UI behavior changes.
+  </p>
+
+  <p><b>Enable Allow Configuration</b><br>
+    Before applying rules from the Configuration Studio, the form must be
+    enabled for configuration.To enable this:
+  <ol>
+    <li>Navigate to <strong>Form Properties section of required form</strong>.</li>
+    <li>Enable the checkbox <strong>“Allow Configuration”</strong>.</li>
+    <li>Save the form.</li>
+  </ol>
+</p>
+  <p>
+    Only forms with the <strong>Allow Configuration</strong> option enabled
+    will be available for rule configuration in the Configuration Studio.
+  </p>
+
+  <p><b>How to Add Rules</b><br>
+    Rules can be added from the <strong>Configuration Studio</strong> → Forms Section.
+    In the Forms section, all forms available in the application are displayed.
+    Against each form, the following options are available:
+  </p>
+
+  <ul>
+    <li>
+      <strong>Add Rule</strong> – Used to create a new rule for the selected form.
+    </li>
+    <li>
+      <strong>View Rules</strong>(Use the Options button available at top right corner of Forms section) – Displays all existing rules created for the form
+      and also allows users to add new rules.
+    </li>
+  </ul>
+
+  <p><b>Purpose of Rules</b></p>
+
+  <p>
+    Rules are implemented on selected forms to dynamically control field,
+    DC, and button behavior based on conditions.
+  </p>
+
+  <p>
+    There can be one or more rules defined for a form.
+  </p>
+
+  <p>
+    Using rules, users can:
+  </p>
+
+  <ul>
+    <li>Enable or disable a field or DC.</li>
+    <li>Hide or show a field or DC.</li>
+    <li>Make a field mandatory or non-mandatory.</li>
+    <li>Set masks for fields.</li>
+    <li>Enable confirmation messages for buttons in the form.</li>
+  </ul>
+<p>
+    This feature is useful for:
+  </p>
+
+  <ul>
+    <li>Country-based localization</li>
+    <li>State-based localization</li>
+    <li>Business validations</li>
+    <li>Dynamic UI behavior</li>
+  </ul>
+  <p><b>Components of a Rule</b></p>
+  <p>
+    A rule is defined using the following information:
+  </p>
+
+  <ul>
+    <li>Rule Name</li>
+    <li>Selected Form</li>
+    <li>Applicable Roles -  Rules can be configured so that they are applied only for users
+    belonging to selected roles.</li>
+    <li>Condition for Rule Execution -     On loading the form, Axpert evaluates the defined conditions and applies
+    the configured rule automatically.</li>
+  </ul>
+
+  <img src="/assets/developer-guide/images/rules/rule-engine.png">
+
+  <h2>Example – Sales Order Localization</h2>
+
+  <p>
+    Consider a Sales Order form in an ERP application.
+  </p>
+
+  <p>
+    There may be a requirement such as:
+  </p>
+
+  <ul>
+    <li>Enable the <strong>GST Number</strong> field for users in India.</li>
+    <li>Enable the <strong>VAT Number</strong> field for users in UAE.</li>
+  </ul>
+
+  <p>
+    This can be achieved completely using the Rule Engine without changing
+    the underlying TStruct design.
+  </p>
+
+  
+  <p>
+    Conditions can be configured using:
+  </p>
+
+  <ul>
+    <li>Fields from the selected TStruct</li>
+    <li>Global Variables</li>
+  </ul>
+  <img src="/assets/developer-guide/images/rules/rule.png">
+  At runtime upon selection of the 'Country' the rules are applied.
+    <img src="/assets/developer-guide/images/rules/gst.png">
+  <h2>Example – Employee Master Form</h2>
+
+  <p>
+    Consider an Employee Master form in an HR system.
+  </p>
+
+  <p>
+    Business requirements may include:
+  </p>
+
+  <ul>
+    <li>
+      If employee country is <strong>India</strong>,
+      enable the <strong>Aadhar Number</strong> field.
+    </li>
+
+    <li>
+      If employee country is <strong>USA</strong>,
+      enable the <strong>SSN Number</strong> field.
+    </li>
+
+    <li>
+      Mask the Aadhar/SSN field values based on employee login.
+    </li>
+  </ul>
+
+  <p>
+    These requirements can be implemented entirely using rules.
+  </p>
+  <img src="/assets/developer-guide/images/rules/condition.png">
+  Field displayed in following format after mask
+    <img src="/assets/developer-guide/images/rules/aadhar.png">
+
+  <P><b>Runtime Rule Execution</b></P>
+
+  <p>
+    During runtime, Axpert automatically evaluates all configured rules
+    when the form loads or when the specified conditions are satisfied.
+  </p>
+
+  <p>
+    Based on the rule configuration, fields, DCs, buttons,
+    masks, and validations are dynamically applied on the form.
+  </p>
+
+</section>

@@ -1,0 +1,53 @@
+<p>These are fields that provide options to users to upload one or more files. 
+        Each file name will be shown as a tag within the field. The file names are stored in the field as comma-separated values. 
+        There can be more than one file-upload field in a form. These may be added to grid frames too. 
+        The name of a file-upload field should be prefixed with axpfile_.</p>
+    <img src="/assets/developer-guide/images/file-upload/file-1.png">
+    <p>By default, the uploaded files are stored in a database table. The name of the database table will be TransId+FieldName. 
+        The transid is the name of the tstruct/form. The field name is the name of the file-upload field without the prefix AxpFile_.</p>
+    <p>
+Example:<br>
+If the transid is ‘form1’ and the file-upload field name is ‘axpfile_mydocs’, the table name will be form1mydocs.
+It is not very efficient to store file uploads within the database. The uploaded files may be stored in a file server at a given path. 
+The name of a server path field should be prefixed with axpfilepath_.The file path should be set in axpfilepath_.</p>
+<img src="/assets/developer-guide/images/file-upload/file-2.png">
+<p>
+    <p>At runtime the file is uploaded </p>
+    <img src="/assets/developer-guide/images/file-upload/file-3.png">
+    <p>In the mentioned server path the file is stored </p>
+    <img src="/assets/developer-guide/images/file-upload/file-4.png">
+    <h2>
+Grid Attachments
+    </h2>
+    <p>
+The Grid Attachments feature works as follows:
+
+<ul>
+    <li>If a global variable named AxpImagePath is defined, all grid attachments will be stored in the specified path under transid subfolders.</li>
+
+<li>If a particular TStruct needs to store grid attachments in a separate folder (other than the path defined in AxpImagePath), 
+a field named dcname_imagepath (for example, dc2_imagepath) must be created at the TStruct level, and the required storage path
+ can be specified in this field.</li>
+
+<li>If grid attachments need to be stored in the database, define the field dcname_imagepath (for example, dc2_imagepath)
+     and leave its value empty.</li>
+
+<li>The dcname_imagepath field needs to be defined at the TStruct level only when AxpImagePath is defined globally 
+    and when there is a requirement to override the global path based on the specific solution, business logic, or rules.</li></ul></p>
+If the file server is protected with a password, it should be set in AxpFileUser and AxpFilePwd.</p>
+<p>File is uploaded in grid dc and its stored in specified path</p>
+<img src="/assets/developer-guide/images/file-upload/file-5.png">
+<img src="/assets/developer-guide/images/file-upload/file-6.png">
+<h2>Header Attachment</h2>
+<p>Allow Attachment checkbox - In form properties set this property to True to allow pictures or documents to be attached to a form. 
+At run time an attach option automatically appears in the default buttons that can be used to attach any external document or picture 
+to a form.The attachments are stored in the database.<br>
+<b>Example:</b> If the transid is ‘form1’ and the table name will be form1attach.
+</p>
+<p>Example:<br>
+To store in all files in a server named DocServer in path E:\Axpert\FileUploads with user name AxpertFileUploader, password Agile.01
+Go to App Vars option under utils in developer site.Add the following vars:</p>
+<pre>AxpFileServer={\\docserver}
+AxpFilePath={E:\Axpert\FileUploads}
+AxpFileUser={AxpertFileUploader}
+AxpFilePwd={Agile.01}</pre>

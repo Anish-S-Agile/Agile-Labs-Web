@@ -1,0 +1,14 @@
+<p> A formula can be assigned to any field in Axpert. A formula for a field is assigned in the expression property. The formula will be evaluated and assigned as the field value at run time. All fields in this tstruct/form that are before this field can be used as variables in the formula. The operators + – * / ^ ( ). { are used as quotes in Axpert. So, to use a constant string, enclose the string between { }. For example, a string hello in an expression is set as {Hello}. The list of functions that can be used in Axpert is available in the Axpert functions section.
+<br>Example: Consider a form that contains below fields</p>
+<ul><li>ItemName</li>
+    <li>ItemType</li>
+    <li>SellingRate</li>
+    <li>SaleQuantity</li>
+    <li>DiscountPercent – This should be populated with 3% if ItemType=A and SaleQuantity> 5 or ItemType=B and SaleQuantity> 100</li>
+    <li>SaleAmount – This should be based on calculation</li>
+</ul>
+<p>Formula for DiscountPercent :<br>
+iif( ((ItemType={A}) & (SaleQuantity>5)), 3, iif((ItemType={B} &SaleQuantity>100), 5, 0))</p>
+<p>Formula for SaleAmount :<br>
+(SellingRate*SaleQuantity) – (((SellingRate*SaleQuantity)*DiscountPercent)/100)</p>
+<p>For more information on Axpert Functions check General Functions in Scripts Page</p>

@@ -1,0 +1,139 @@
+<h2>Axpert Cards (Widgets)</h2>
+<p>Widgets are defined as Axpert Cards. The widgets will be displayed on the main page after the user logs in. Each
+card is assigned to one or more roles. The type and behavior of a widget depend on the Card Type defined during configuration.</p>
+<img src="/assets/developer-guide/images/cards/card1.png">
+<p>To create and manage cards : Navigate to Configuration Studio → Cards<br>
+Axpert 11.4 supports two types of cards:<br>
+1.	Chart Cards<br>
+2.	Custom Plugin Cards<br>
+<img src="/assets/developer-guide/images/cards/card2.png"></p>
+<h2>Chart Cards</h2>
+<p>Chart cards are used to visually represent data using graphical formats such as pie charts, bar charts, etc. By default,Chart card will be displayed in the dashboard of the application.<br>
+<b>Configuration Properties</b><br>
+To create a chart card, define the following properties:<br>
+•	Card Name <br>
+•	Chart Type (Pie, Bar, Line, etc.) <br>
+•	Data Source <br>
+•	Width & Height <br>
+•	Role Assignment <br>
+<b>UI Configuration</b><br>
+•	Width and Height are defined in pixels <br>
+•	Height can be set only when Width is 100% <br>
+•	Each card is assigned an auto-generated Order Number <br>
+•	Cards can be assigned to one or more roles <br>
+<b>Chart Properties</b><br>
+Users can configure:<br>
+•	Color Palette <br>
+•	X-Axis and Y-Axis <br>
+•	Gradient <br>
+•	Chart Values and Labels <br>
+<b>Display Behavior</b><br>
+•	By default, chart cards appear in the Dashboard section <br>
+•	To display on the homepage: <br>
+•   Enable “Is Required in Homepage”
+</p>
+<p>
+<b>Example:</b> Display the count of books grouped by category using a pie chart.<br>
+<img src="/assets/developer-guide/images/cards/card3.png"><br>
+<h2>Data Source Configuration</h2>
+To know more about Data Source navigate to Axpert utility Page.<br>
+Before creating the card lets us configure Data Source <br>The data source is defined under: Axpert Developer Studio → Axpert Data Sources<br>
+<img src="/assets/developer-guide/images/cards/card4.png"><br>
+<b>Hyperlink Navigation in Data Source</b>
+<p>
+Axpert Cards support hyperlink-based navigation directly from the Data Source query.
+Using special hyperlink syntax, users can navigate from a card to a specific Tstruct (Transaction Form) 
+or iView (Report/View) when clicking on a value displayed in the card.
+
+This enables interactive dashboards where card values act as quick navigation links to related screens.</p>
+<b>Example:To create Navigation to a Tstruct</b><br>
+'h1=taxusr()'<br>
+•	h1 → Hyperlink identifier <br>
+•	t → Prefix for TransID <br>
+•	axusr → Tstruct name <br>
+<b>Example:To create Navigation to an iView </b><br>
+'h1=iviewname(param1~param2)'<br>
+•	i → Prefix for iView <br>
+•	Parameters can be passed inside parentheses <br>
+<img src="/assets/developer-guide/images/cards/cards-2-2.png"><br>
+<br>
+<h2>Pie Chart</h2>
+The Card is defined as below .
+ <img src="/assets/developer-guide/images/cards/card5.png"><br></p>
+
+<h2>Custom Plugin Cards</h2>
+<p>Custom Plugin cards allow embedding custom HTML-based components inside the dashboard.<br>
+<b>Configuration Properties</b><br>
+•	Card Name <br>
+•	Data Source <br>
+•	Plugin Name <br>
+•	Width & Height <br>
+
+<h2>Creating Custom Plugins</h2>
+Custom plugins can be created in:<br>
+Axpert Developer Studio → Custom Plugins → Add HTML Plugin
+ <img src="/assets/developer-guide/images/cards/card6.png"><br>
+Some of the default Plugins in Axpert 11.4<br>
+•	Banner Card <br>
+•	Activity List <br>
+•	KPI List <br>
+•	Menu Icon Card<br></p>
+
+<p><b>Menu Icon Card</b><br>
+<b>Purpose: </b>Provides quick access to:Forms,Reports<br>
+<b>Behavior: </b>Displays icons for configured items.The required image should be placed Under AxpertWeb-->images>HomePageicons 
+and Card Name and image name should be same.On click → Navigates to respective form/report
+<img src="/assets/developer-guide/images/cards/card7.png"><br><br>
+The Data Source for the menu icon card is defined<br>
+<img src="/assets/developer-guide/images/cards/card8.png"><br>
+The card is defined as below<br>
+<img src="/assets/developer-guide/images/cards/card9.png"><br>
+ </p>
+
+
+<p><b> KPI Card</b><br>
+<b>Purpose: </b>Displays a single key value along with a title.<br>
+<b>Behaviour</b>The first cell of the SQL result is displayed as the KPI value <br>
+<img src="/assets/developer-guide/images/cards/card10.png"><br><br>
+The Data Source for the menu icon card is defined<br>
+<img src="/assets/developer-guide/images/cards/card13.png"><br>
+The card is defined as below<br>
+<img src="/assets/developer-guide/images/cards/card11.png"><br><br></p>
+<p>KPI List plugin
+<img src="/assets/developer-guide/images/cards/card12.png"><br></p>
+ 
+<p><b>News and Announcements </b><br>
+The News and Announcements feature in Axpert is used to display important updates, messages, or highlights to users on the Home Page.
+These announcements are configured from: Configuration Studio → News and Announcements<br><br>
+Define the News Card as
+<img src="/assets/developer-guide/images/cards/card14.png"><br></p>
+1. Title<br>
+•	Represents the headline of the announcement <br>
+•	This is the primary text displayed in the News Card <br>
+•	Example:Welcome to Axi Global-2026<br><br>
+2. Details<br>
+•	Contains the description or message content <br>
+•	Supports multiple lines or bullet-style text <br>
+•	Used to provide additional context or highlights <br><br>
+3. Picture<br>
+•	Allows uploading an image/logo for the announcement <br>
+•	Displayed along the content in the News Card <br>
+•	Helps improve visual engagement <br><br>
+4. Hyperlink (if any)<br>
+•	Optional field <br>
+•	Used to define a navigation link <br><br>
+5. Effective From<br>
+•	Defines the start date of the announcement <br>
+•	The news will be visible from this date onwards <br><br>
+6. Effective To<br>
+•	Defines the end date <br>
+•	After this date, the announcement will no longer be shown <br><br>
+7. Active Toggle<br>
+•	Controls whether the announcement is enabled or disabled <br>
+•	Only records with Active = ON will be displayed<br><br>
+The data source will be defined as:<br>
+<img src="/assets/developer-guide/images/cards/card16.png"><br></p>
+Once created and activated, they are displayed in the News Card widget on the home page.<br>
+ 
+This card follows the format of ‘News Card’ HTML plugin  
+<img src="/assets/developer-guide/images/cards/cards15.png"><br></p>

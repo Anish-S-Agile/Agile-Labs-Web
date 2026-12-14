@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+    <h2>Configuration Studio</h2>
+
+    <p>
+        <b>Configuration Studio</b> in Axpert is designed to provide an easier and faster 
+        implementation experience for application administrators and business users. 
+        It enables users to configure and manage applications without requiring extensive 
+        SQL or programming knowledge.
+    </p>
+
+    <p>
+        Using Configuration Studio, domain experts and administrators can customize 
+        applications built on Axpert according to their business requirements and user needs.
+    </p>
+
+    <p><b>Key Features of Configuration Studio</b></p>
+
+    <ul>
+        <li>Configure and manage application functionality without coding</li>
+        <li>Create and maintain forms, reports, and workflows</li>
+        <li>Manage users, roles, actors, and groups</li>
+        <li>Control user-level data access and permissions</li>
+        <li>Configure landing pages and dashboards</li>
+        <li>Enable multilingual support such as Arabic, Hindi, and more</li>
+        <li>Publish APIs and integrate with third-party applications</li>
+        <li>Create approval workflows and process definitions</li>
+    </ul>
+
+    <p><b>Capabilities Available in Configuration Studio</b></p>
+
+    <p>
+        As part of application implementation, the following configurations can be performed:
+    </p>
+
+    <ul>
+        <li>Set business rules and validations on Forms</li>
+
+        <li>Create and manage:
+            <ul>
+                <li>Roles</li>
+                <li>Actors</li>
+                <li>Groups</li>
+                <li>Users</li>
+            </ul>
+        </li>
+
+        <li>Control data accessibility for users based on roles and permissions</li>
+
+        <li>
+            Send data from Axpert to RMQ for consumption by third-party applications
+        </li>
+
+        <li>
+            Publish Axpert functionalities as APIs
+        </li>
+
+        <li>
+            Create new fields, simple forms, and reports using Fast Prints
+        </li>
+
+        <li>
+            Configure approval workflows and process definitions
+        </li>
+
+        <li>
+            Configure landing pages and home dashboards
+        </li>
+
+        <li>
+            Enable multilingual application support such as:
+            <ul>
+                <li>Arabic</li>
+                <li>Hindi</li>
+                <li>Other regional languages</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p>
+        Some of the major sections include:
+    </p>
+
+    <ul>
+        <li>Forms</li>
+        <li>Cards</li>
+        <li>User Management</li>
+        <li>Process Definition</li>
+        <li>Publish Axpert API</li>
+        <li>Jobs Console</li>
+        <li>Application settings</li>
+    </ul>
+
+    <p>
+        Each of these sections can be configured independently based on business requirements.
+    </p>
+
+    <h2>Forms</h2>
+
+    <p>
+        The <b>Forms</b> section in Configuration Studio lists all the forms 
+        created in the application along with their associated DC (Data Collection) details.
+    </p>
+
+    <p>
+        Using this section, implementors and administrators can create, configure, 
+        and manage application forms without extensive technical knowledge.
+    </p>
+
+    <p><b>Features Available in Forms Section</b></p>
+
+    <ul>
+        <li>
+            View all forms available in the application
+        </li>
+
+        <li>
+            Create new forms using the <b>New Form</b> option
+        </li>
+
+        <li>
+            View Runtime Forms created in the application
+        </li>
+
+        <li>
+            Configure additional functionalities for each form such as:
+            <ul>
+                <li>Process Definition</li>
+                <li>Auto Prints</li>
+                <li>Notifications</li>
+                <li>Connected Data</li>
+            </ul>
+        </li>
+    </ul>
+
+    <p>
+        Beside each listed form, a row option is available which allows the implementor 
+        to access additional configuration settings related to the form.
+    </p>
+<img src="/assets/developer-guide/images/configuration-studio/cform-1.png">
+    <hr>
+
+    <p><b>Custom Forms</b></p>
+    <p>
+        The <b>Custom Forms</b> section lists all existing custom forms available 
+        in the application.
+    </p>
+
+    <p>
+        Implementors can use the <b>New Form</b> button to create simple forms 
+        using a drag-and-drop interface.
+    </p>
+
+    <p>
+        This feature enables users without database or SQL knowledge to create forms 
+        and fields easily.
+    </p>
+
+    <p><b>Creating a New Form in Axpert</b></p>
+
+When creating a new form in Axpert, the platform provides different form structures based on the type of application requirement.<br>
+
+To create a form, the developer must provide:<br>
+<ul>
+<li>Form Name</li>
+<li>Form Caption</li>
+<li>Form Type</li>
+</ul>
+<img src="/assets/developer-guide/images/configuration-studio/cform-2.png">
+<p><b>1. Form Name</b><br>
+
+The Form Name represents the unique transaction ID (Trans ID) of the form.</p>
+<p><b>2. Form Caption</b><br>
+
+The Form Caption is the display name shown to end users.</p>
+
+<p><b>3. Form Type</b><br>
+
+Axpert provides multiple form structures depending on the data model requirement.<br>
+
+The available types are:<br>
+<ul>
+<li>Simple</li>
+<li>Header-Details</li>
+<li>Header-Details-Footer</li></ul></p>
+<p><b>Simple Form</b>
+A Simple Form contains only one Data Collection (DC).</p>
+<p><b>Header-Details Form</b>
+A Header-Details Form contains:<br>
+
+DC1 → Header Section<br>
+DC2 → Detail/Grid Section</p>
+<p><b>Header-Details-Footer Form</b>
+
+A Header-Details-Footer Form contains:<br>
+
+DC1 → Header<br>
+DC2 → Details<br>
+DC3 → Footer/Summary<br></p>
+<ul>
+        <li>
+            On submission, the user is navigated to the development interface.
+        </li>
+
+        <li>
+            Drag and drop the required fields into the form designer.
+        </li>
+
+        <li>
+            Configure the field properties as required.
+        </li>
+    </ul>
+
+    <p>
+        The created Custom Forms can be accessed through:
+    </p>
+
+    <ul>
+        <li>Application Menu at runtime</li>
+        <li>Configuration Studio</li>
+    </ul>
+
+    <h2>Custom Fields</h2>
+
+    <p>
+        The <b>Custom Fields</b> section lists all fields available in a custom form 
+        and provides options to add new fields.
+    </p>
+
+    <p>
+        This option is mainly used to create simple fields without writing SQL statements.
+    </p>
+
+    <p><b>Creating a Custom Field</b></p>
+
+    <ol>
+        <li>
+            Click on the <b>Form name</b> for which a fied has to be added</b> and use <b>New Field</b> button.
+        </li>
+
+        <li>
+            Provide the required field properties such as:
+            <ul>
+                <li>DC</li>
+                <li>Field Name</li>
+                <li>Caption</li>
+                <li>Data type</li>
+                <li>Population Rule</li>
+                <li>Validation</li>
+            </ul>
+        </li>
+
+        <li>
+            Click on <b>Submit</b> to save the field.
+        </li>
+    </ol>
+
+    <p>
+        After submission, the runtime field is added to the selected form and 
+        can be viewed from the Custom Fields listing page.
+    </p>
+
+    <p><b>Benefits of Custom Forms and Fields</b></p>
+
+    <ul>
+        <li>Enables low-code form creation</li>
+        <li>Supports drag-and-drop development</li>
+        <li>Reduces dependency on SQL and programming knowledge</li>
+        <li>Allows quick customization of forms</li>
+        <li>Supports runtime configuration and field management</li>
+    </ul>
+
+</body>
+</html>
+</body>
+</html>

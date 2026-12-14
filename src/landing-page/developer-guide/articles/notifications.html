@@ -1,0 +1,523 @@
+<h2>Notifications</h2>
+
+<p>
+    Notifications are used to notify users about changes in tasks, request users to complete their part of the work, 
+    and provide important alerts or hints related to application activities.
+</p>
+
+<p>
+    There are three types of notifications available in the application:
+</p>
+
+<ul>
+    <li>PEG Notifications</li>
+    <li>Form Notifications</li>
+    <li>Periodic Notifications</li>
+</ul>
+
+<p>
+    The notification listing screen displays all configured notifications. Notifications can be created and modified 
+    using the Configuration Studio.
+</p>
+
+<p><b>Application Variables Required for Notifications</b></p>
+
+<p>
+    The following application variables must be configured to enable notifications through Message, SignalR, Email, WhatsApp, or SMS.
+</p>
+
+<p>
+    <b>AxSignalRapiURL</b><br>
+    This variable holds the URL of the SendSignalR API. It is used by Form Notifications,
+    Periodic Notifications, PEG Notifications, Reminders, and Escalations.
+    Whenever a notification is triggered, the user will receive a SignalR notification
+    in the web interface.
+</p>
+
+<p>
+    <b>AxMailFrom</b><br>
+    This variable holds the email address that will be used as the "From" email address
+    for PEG related email notifications, reminders, escalations, and notifications.
+</p>
+
+<p>
+    <b>AxScriptsAPIURL</b><br>
+    This variable holds the ASBScriptsREST API URL, which is used to process reminders,
+    escalations, and notifications. This URL should be updated correctly during deployment
+    or promotion.
+</p>
+
+<p>
+    <b>Syntax:</b><br>
+    {BaseScriptsURL}/ASBScriptRest.dll/datasnap/rest/TASBScriptRest/scriptsapi
+</p>
+
+<p>
+    <b>Example:</b><br>
+    https://app.buzzily.com/UATScripts/ASBScriptRest.dll/datasnap/rest/TASBScriptRest/scriptsapi
+</p>
+
+<p>
+    <b>AxRMQAPIURL</b><br>
+    This variable holds the ARM API URL, which is used to push reminder,
+    escalation, and notification related messages into the RMQ server
+    while performing actions on PEG forms.
+</p>
+
+<p>
+    <b>Example:</b><br>
+    http://20.244.123.19/ARMTest/api/v1/ARMPushToQueue
+</p>
+
+<h2>Form Notifications</h2>
+
+<p>
+    Form Notifications are defined in <b>Configuration Studio → Forms</b> section using the row option 
+    <b>"Add Notification"</b> available against each form, or by using the <b>View Notifications</b> option in the Forms section.
+</p>
+
+<p>
+    Form Notifications are used to notify the creator, reporting manager, skip manager, user groups, 
+    or specific users whenever data is added, modified, cancelled, or deleted in a form.
+</p>
+
+<p>
+    These notifications are stored in the <b>AxFormNotify</b> table.
+</p>
+
+<p><b>Define Form Notification</b></p>
+
+<ul>
+    <li>
+        <b>Notify on Data Change in Form</b> – Select the required form.
+    </li>
+
+    <li>
+        <b>Condition String</b> – Optional validation expression based on form fields.
+        Notification will be sent only if the condition evaluates to true.
+        Conditions can be created using form fields and global variables.
+    </li>
+
+    <li>
+        <b>Is Active</b> – Enable or disable the notification using the checkbox.
+    </li>
+<img src="/assets/developer-guide/images/notifications/fn1.png">
+    <li>
+        <b>Notify To</b> – Notifications can be sent to:
+        <ul>
+            <li>Creator</li>
+            <li>Reporting Manager</li>
+            <li>Skip Manager</li>
+            <li>User Groups</li>
+            <li>Specific Users</li>
+        </ul>
+    </li>
+
+    <li>
+        <b>WhatsApp / SMS Notifications</b> – Select the required users if notifications
+        need to be sent through WhatsApp or SMS.
+    </li>
+<img src="/assets/developer-guide/images/notifications/fn2.png">
+    <li>
+        <b>Email Required</b> – Enable this option if notifications should also be sent through Email.
+        Users can specify:
+        <ul>
+            <li>Email recipients</li>
+            <img src="/assets/developer-guide/images/notifications/fn3.png">
+            <li>Email Body</li>
+            <img src="/assets/developer-guide/images/notifications/fn4.png">
+            <li>Fast print attachments</li>
+        </ul>
+    </li>
+
+    <li>
+        <b>Attach Fast Prints</b> – Choose whether fast print documents need to be attached
+        along with the notification.
+    </li>
+
+    <li>
+        <b>Notification content</b> – Specify the message to be displayed in the Active List.
+    </li>
+<img src="/assets/developer-guide/images/notifications/fn5.png">
+    <li>
+        <b>Navigation</b> – Configure navigation from the Active List notification to the related form or data.
+    </li>
+</ul>
+<img src="/assets/developer-guide/images/notifications/fn6.png">
+<h2>Periodic Notifications</h2>
+
+<p>
+    Periodic Notifications are notifications that are sent to users at specified
+    time intervals such as Daily, Weekly, Monthly, or based on a recurring schedule.
+    These notifications are stored in the <b>AxPeriodNotify</b> table.
+</p>
+
+<p>
+    Periodic notifications are mainly used for sending reminders, alerts,
+    task follow-ups, timesheet reminders, meeting notifications, approval reminders,
+    and other recurring communication to users within the application.
+</p>
+
+<p>
+    The notifications will be displayed in the Active List/My List section
+    of the application as shown below.
+</p>
+
+<img src="/assets/developer-guide/images/notifications/pn1.png"/>
+
+<br><br>
+
+<p><b>Defining a Periodic Notification</b></p>
+
+<p>
+    Periodic notifications can be configured from the Configuration Studio.
+    While defining the notification, the following details can be specified:
+</p>
+
+<ul>
+    <li><b>Name</b> – Name of the periodic notification.</li>
+
+    <li>
+        <b>Period</b> – Defines how frequently the notification should be triggered
+        such as Daily, Weekly, Monthly, etc.
+    </li>
+
+    <li>
+        <b>Send Time</b> – Time at which the notification should be sent.
+    </li>
+
+    <li>
+        <b>Start From Date</b> – Date from which the notification becomes active.
+    </li>
+
+    <li>
+        <b>Start From Time</b> – Time from which the notification execution starts.
+    </li>
+
+    <li>
+        <b>Data Source</b> – Used to fetch the required data dynamically for the notification.
+    </li>
+
+    <li>
+        <b>Message Title</b> – Title displayed in the notification.
+    </li>
+
+    <li>
+        <b>Message Content</b> – Actual notification message content shown to the users.
+    </li>
+
+    <li>
+        <b>Attachment - Report/Fast Print</b> – Reports or fast prints can be attached to the notification.
+    </li>
+
+    <li>
+        <b>Notify To</b> – Users, roles, or groups to whom the notification should be sent.
+    </li>
+
+    <li>
+        <b>User Names</b> – Specific users can be selected for receiving the notification.
+    </li>
+
+    <li>
+        <b>External Email Addresses</b> – External email recipients can also be specified.
+    </li>
+
+    <li>
+        <b>Mobile Notification</b> – Enables mobile push notifications.
+    </li>
+
+    <li>
+        <b>Active</b> – Used to enable or disable the notification.
+    </li>
+</ul>
+
+<p>
+    Example: A daily timesheet reminder notification can be configured to remind
+    employees every day at 9:00 AM to fill their missed timesheet entries.
+</p>
+
+<img src="/assets/developer-guide/images/notifications/pn2.png" />
+
+<h2>PEG Notifications</h2>
+
+<p>
+PEG Notifications are used to notify users whenever an action is performed within a Process Engine (PEG) workflow.
+These notifications help keep all stakeholders informed about task submissions, approvals, rejections, returns,
+and other workflow activities. Notifications can be sent through the Active List, Email, SMS, WhatsApp, or Mobile Notifications.
+</p>
+
+<p>
+Typically, when a Process Definition is created, users or actors are assigned to perform actions such as
+Make, Check, or Approve. PEG Notifications are then configured to automatically inform the appropriate users
+when a task reaches a particular stage in the workflow.
+</p>
+<p><b>Benefits of PEG Notifications</b></p>
+
+<ul>
+    <li>Provides real-time workflow updates to all stakeholders.</li>
+    <li>Supports Active List notifications, Email, SMS, WhatsApp, and Mobile Notifications.</li>
+    <li>Allows different notifications to be configured for different workflow stages.</li>
+    <li>Supports dynamic email templates using form field values.</li>
+    <li>Ensures approvers and requestors are informed throughout the workflow lifecycle.</li>
+    <li>Reduces manual follow-up and improves process visibility.</li>
+</ul>
+<p>
+PEG Notifications can be defined from:
+</p>
+
+<p>
+<b>Configuration Studio → Forms → Options → View Notifications → Options → PEG Notifications</b>
+</p>
+
+
+<p><b>Example Scenario – Work From Home Request</b></p>
+
+<p>
+Consider a Work From Home Request workflow:
+</p>
+
+<ul>
+    <li>An employee submits a Work From Home request.</li>
+    <li>The request is sent to the employee's Reporting Manager for approval.</li>
+    <li>Email notifications can be sent to the Reporting Manager and HR team when the request is submitted.</li>
+    <li>When the request is Approved, Rejected, or Returned, notifications can be sent back to the employee and HR.</li>
+</ul>
+
+<p>
+This ensures that all participants in the workflow are informed at every stage of the approval process.
+</p>
+
+
+
+<p><b>Defining a PEG Notification</b></p>
+
+<p>
+The Workflow Request Process Definition is created first. 
+
+Once the process tasks are configured,
+PEG Notifications can be mapped to individual tasks within the workflow.
+</p>
+<img src="/assets/developer-guide/images/notifications/peg-nf-1.png" />
+<img src="/assets/developer-guide/images/notifications/peg-nf-2.png" />
+<p>
+For every notification, the following details can be configured:
+</p>
+
+<ul>
+    <li><b>Name</b> – Name of the notification configuration.</li>
+    <li><b>Process</b> – Select the Process Definition for which the notification should be triggered.</li>
+    <li><b>Task</b> – Select the task within the process (Make, Check, Approve, etc.).</li>
+    <li><b>Notify To</b> – Select the users who should receive the notification.</li>
+    <li><b>Enable Email</b> – Sends the notification through email.</li>
+    <li><b>Enable SMS</b> – Sends the notification through SMS.</li>
+    <li><b>Enable WhatsApp</b> – Sends the notification through WhatsApp.</li>
+    <li><b>Mobile Notification</b> – Sends a push notification to mobile users.</li>
+</ul>
+
+
+<p><b>Notification for Request Submission</b></p>
+
+<p>
+In the example below, a notification is configured for the
+<b>"Make - Work From Home Request"</b> task.
+</p>
+
+<ul>
+    <li>The selected process is <b>Work From Home Request</b>.</li>
+    <li>The selected task is <b>Make - Work From Home Request</b>.</li>
+    <li>The notification is configured to be sent to the <b>Reporting Manager</b>.</li>
+    <li>Email notifications are enabled.</li>
+    <li>SMS, WhatsApp, and Mobile Notifications can also be enabled if required.</li>
+</ul>
+<img src="/assets/developer-guide/images/notifications/peg-nf-3.png" />
+<p>
+Whenever an employee submits a Work From Home request, the Reporting Manager receives a notification
+and an email informing them that a request is awaiting their action.
+</p>
+
+
+<p><b>Email Configuration</b></p>
+
+<p>
+PEG Notifications allow fully customized email templates to be configured.
+The email template consists of:
+</p>
+
+<ul>
+    <li><b>Email Subject</b></li>
+    <li><b>Email Attachments</b> (optional)</li>
+    <li><b>Email Body</b></li>
+    <li><b>Dynamic Field Values</b></li>
+</ul>
+
+<p>
+Dynamic values from the form can be included in the email using placeholders.
+For example:
+</p>
+<img src="/assets/developer-guide/images/notifications/peg-nf-4.png" />
+<p>
+At runtime, these placeholders are automatically replaced with actual values from the submitted request.This allows detailed and personalized emails to be generated without writing any code.
+</p>
+
+
+<p><b>Notification for Approval / Rejection / Return</b></p>
+
+<p>
+A separate PEG Notification can be configured for the
+<b>"Approve - Work From Home Request"</b> task.
+</p>
+
+<ul>
+    <li>The selected process is <b>Work From Home Request</b>.</li>
+    <li>The selected task is <b>Approve - Work From Home Request</b>.</li>
+    <li>The notification recipient is selected as <b>From Field</b>.</li>
+    <li>The field chosen is <b>Employee Name</b>.</li>
+</ul>
+
+<p>
+This means that when the Reporting Manager performs an action such as:
+</p>
+
+<ul>
+    <li>Approve</li>
+    <li>Reject</li>
+    <li>Return</li>
+</ul>
+
+<p>
+the employee who raised the request automatically receives the corresponding notification.
+Additional recipients such as HR can also be included if required.
+</p>
+<img src="/assets/developer-guide/images/notifications/peg-nf-5.png" />
+
+<p><b>Mapping PEG Notifications in Process Definition</b></p>
+
+<p>
+Creating a PEG Notification only defines the notification template, recipients, and delivery channels.
+To trigger the notification during workflow execution, it must be mapped to the appropriate task
+within the Process Definition.
+</p>
+
+<p>
+Each task in a Process Definition contains a <b>Notifications</b> tab where PEG Notifications can be
+associated with different workflow actions. These mappings determine which notification should be
+triggered when a task is assigned, approved, rejected, or returned.
+</p>
+
+<p>
+In the Work From Home Request workflow, three PEG Notifications have been created:
+</p>
+
+<ul>
+    <li><b>Work From Home Process</b></li>
+    <li><b>Work From Home Approve</b></li>
+    <li><b>Work From Home Return</b></li>
+</ul>
+
+<p>
+These notifications are mapped in the <b>Approve - Work From Home Request</b> task under the
+<b>Notifications</b> tab.
+</p>
+
+<p>
+The notification configuration is as follows:
+</p>
+
+<ul>
+    <li>
+        <b>Task Notification</b> → <b>Work From Home Process</b>
+    </li>
+    <li>
+        <b>Approval Notification</b> → <b>Work From Home Approve</b>
+    </li>
+    <li>
+        <b>Return Notification</b> → <b>Work From Home Return</b>
+    </li>
+    <li>
+        <b>Reject Notification</b> → Can be configured with a dedicated rejection notification if required.
+    </li>
+</ul>
+<img src="/assets/developer-guide/images/notifications/peg-nf-7.png" />
+<p><b>How Notifications Are Triggered</b></p>
+
+<p>
+The notification mapped under each action is automatically triggered when that action is performed
+within the workflow.
+</p>
+
+<p>
+When an employee submits a Work From Home Request, the workflow moves from the
+<b>Make - Work From Home Request</b> task to the
+<b>Approve - Work From Home Request</b> task.
+</p>
+<img src="/assets/developer-guide/images/notifications/peg-nf-8.png" />
+<p>
+As soon as the task is assigned to the Reporting Manager, the notification configured under
+<b>Task Notification</b> is triggered. In this example, the
+<b>Work From Home Process</b> notification is sent to inform the Reporting Manager that a request
+is awaiting approval.
+</p>
+<img src="/assets/developer-guide/images/notifications/peg-nf-9.png" />
+<p>
+The Reporting Manager can then perform one of the following actions:
+</p>
+
+<ul>
+    <li>Approve</li>
+    <li>Reject</li>
+    <li>Return</li>
+</ul>
+
+<p>
+If the Reporting Manager approves the request, the notification configured under
+<b>Approval Notification</b> is triggered. In this example, the
+<b>Work From Home Approve</b> notification is sent to the employee and any other configured recipients.
+</p>
+
+<p>
+If the Reporting Manager returns the request for modification or additional information,
+the notification configured under <b>Return Notification</b> is triggered. In this example,
+the <b>Work From Home Return</b> notification is sent to the employee informing them that
+further action is required.
+</p>
+
+<p>
+Similarly, if the Reporting Manager rejects the request, the notification configured under
+<b>Reject Notification</b> is triggered and the employee receives the corresponding rejection notification.
+</p>
+<img src="/assets/developer-guide/images/notifications/peg-nf-10.png" />
+User can view the timeline of the workflow using 'Timeline' option.
+<!--<p><b>Workflow Notification Flow</b></p>
+
+<ol>
+    <li>Employee submits a Work From Home Request.</li>
+    <li>The workflow moves to the Approve task.</li>
+    <li>The <b>Task Notification</b> (Work From Home Process) is triggered and sent to the Reporting Manager.</li>
+    <li>The Reporting Manager reviews the request.</li>
+    <li>If approved, the <b>Approval Notification</b> (Work From Home Approve) is triggered.</li>
+    <li>If returned, the <b>Return Notification</b> (Work From Home Return) is triggered.</li>
+    <li>If rejected, the configured <b>Reject Notification</b> is triggered.</li>
+</ol>
+
+<p>
+By mapping PEG Notifications within Process Definition tasks, different notifications can be
+triggered for different workflow outcomes. This ensures that requestors, approvers, and other
+stakeholders receive timely updates throughout the workflow lifecycle.
+</p>
+
+
+<p><b>Workflow Example</b></p>
+
+<ol>
+    <li>Employee submits a Work From Home Request.</li>
+    <li>PEG Notification sends an email and Active List notification to the Reporting Manager.</li>
+    <li>Reporting Manager reviews the request.</li>
+    <li>Reporting Manager Approves, Rejects, or Returns the request.</li>
+    <li>PEG Notification sends an email and notification back to the employee.</li>
+    <li>HR can also be notified at any stage if configured.</li>
+</ol>
+-->
+<p>
+Using PEG Notifications, organizations can automate communication throughout the workflow process,
+ensuring timely actions and complete visibility for all users involved.
+</p>

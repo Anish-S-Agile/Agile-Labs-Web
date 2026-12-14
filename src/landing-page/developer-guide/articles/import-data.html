@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+  <h1>Import Data</h1>
+
+  <p>
+    The Import Data option is available under the Utilities menu located in the 
+    top-right corner of the Axpert application. Using this feature, users can 
+    import data into forms from Excel or CSV files.
+  </p>
+
+  <h2>How to Import Data</h2>
+
+  <ol>
+    <li>
+      Navigate to <b>Utilities &gt; Import Data</b>. 
+      The Import Data window will appear.
+    </li>
+
+    <li>
+      Before importing data, users can download a template file. To Download Template navigate to <b>Utilities &gt; Import Data &gt; Download Template</b>. 
+      <img src="/assets/developer-guide/images/import-data/import-data-1.png"><br>
+      While downloading the template, users need to:
+      <ul>
+        <li>Select the required Form</li>
+        <li>Select the required DC (Data Container)</li>
+        <li>Choose the fields to be included</li>
+        <li>Select the Primary Field</li>
+      </ul>
+    </li>
+<img src="/assets/developer-guide/images/import-data/import-data.png">
+    <li>
+      Once the template is downloaded, users can enter the required data into 
+      the file and use it for import. If users already have a prepared Excel 
+      or CSV file, they can directly proceed with the import process without 
+      downloading the template.
+    </li>
+
+    <li>
+      Select the form into which the data needs to be imported and choose the 
+      Primary Key field.
+    </li>
+
+    <li>
+      Upload the file either by dragging and dropping it into the upload area 
+      or by clicking the upload option.
+    </li>
+
+    <li>
+      After the file is uploaded, the data will be displayed in a sheet-wise 
+      format based on the DCs available in the selected form. For example, 
+      if the form contains three DCs, each DC will be displayed as a separate 
+      sheet from the uploaded Excel file.
+    </li>
+
+    <li>
+      If required, users can map the uploaded columns with the form fields 
+      using the <b>Map Column</b> option and then click 
+      <b>submit</b> to proceed with the import.
+    </li>
+    <img src="/assets/developer-guide/images/import-data/import-data-2.png"><br>
+    <li>
+      Once the import process is completed, users will receive a notification 
+      in their Active List.
+    </li>
+
+    <li>
+      If any issue occurs during import, such as data mismatch, mandatory field 
+      validation failure, invalid data format, or other validation errors, a 
+      notification will be triggered to the user along with the reason for the 
+      import failure.
+    </li>
+  </ol>
+
+</body>
+</html>

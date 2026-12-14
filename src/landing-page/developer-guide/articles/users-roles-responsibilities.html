@@ -1,0 +1,141 @@
+<h2>User logins, Roles and Responsibilities</h2>
+<p>In the Axpert platform, access control and user management are handled dynamically through Users, Roles, and Responsibilities.
+     This ensures secure and flexible control over application features and data visibility.
+</p>
+
+    <h2>Creating Responsibilities </h2>
+
+    <p>To configure access control in the system, follow a structured approach:</p>
+
+    <ul>
+        <li>First, create Responsibilities to define access rights</li>
+        <li>Then, assign one or more Responsibilities to a Role</li>
+        <li>Finally, assign one or more Roles to aUser</li>
+    </ul>
+
+    <p><b>Steps to Create a Responsibility</b></p>
+    <ol>
+        <li>Navigate to Configuration Studio and select Responsibilities under User Management</li>
+        <li>Click on the Add Responsibility (+) icon</li>
+        <img src="/assets/developer-guide/images/users-roles-responsibilities/resp.png"><br>
+        <li>Enter the required Responsibility Name</li>
+        <li>Define access rights by selecting the rsequired Forms and IViews</li>
+        <p>Double-clicking on a Form or IView allows you to configure detailed access permissions such as DCs, fields, buttons, 
+            and list view actions from the Enable Access panel.</p>
+            <img src="/assets/developer-guide/images/users-roles-responsibilities/resp1.png"><br>
+        <li>Click Save to create the responsibility</li>
+    </ol>
+        <strong>Note:</strong><br>
+        <p>Responsibilities determine what features, pages, and actions a user can access, forming the foundation of role-based 
+            access control.</p>
+  <h2>Creating Roles</h2>
+
+    <p>
+        A Role</strong> can have multiple Responsibilities, but a role cannot be created without assigning at least one responsibility.
+        Roles help group responsibilities and assign them efficiently to users.
+    </p>
+
+    <p> <b>Steps to Create a Role</b></p>
+
+    <ol>
+        <li>Navigate to Configuration Studio and select Roles under User Management</strong></li>
+        <li>Click on the Add Role (+)</strong> icon</li>
+        <li>In the Role</strong> textbox, enter required</li>
+        <img src="/assets/developer-guide/images/users-roles-responsibilities/role.png"><br>
+        <li>To assign the responsibility enable the "Assign multiple responsibilities to role" toggle button and click on next.
+            In the Responsibilities section, select one or more responsibilities</li>
+          <img src="/assets/developer-guide/images/users-roles-responsibilities/role1.png"><br>
+        <li>Click Save to create the role</li>
+    </ol>
+
+    <p><b>Assigning Home Page Based on Roles</b></p>
+
+    <p>
+        Using <strong>HTML Pages</strong>, you can create different pages for different roles.
+        You can assign a specific page as the <strong>Home Page</strong> for a role.
+    </p>
+   
+        <strong>Note:</strong><br>
+        Assigning a homepage based on roles ensures that users see relevant dashboards and information immediately after login.
+
+
+    <h2>User Creation</h2>
+    <p>
+        While creating a user, the system requires a unique username with a minimum of four characters.
+        A default password will be generated automatically during user creation.When the user logs in for the first time, 
+        they will have the option to change the default password.Each user can be assigned multiple roles. 
+        These roles can be selected and mapped to the user from the listing section during user creation.
+    </p>
+
+      <img src="/assets/developer-guide/images/users-roles-responsibilities/user-activation.png">
+    <p>User Details Configuration</p>
+    <ul>
+        <li>Enter the user's email ID</li>
+        <li>Enter the mobile number</li>
+        <li>Select the preferred language</li>
+    </ul>
+    <p><b>Access Control Options</b></h3>
+    <p>
+        During user creation, various toggle options are available to control user permissions:
+    </p>
+    <ul>
+        <li>Users – Allows managing users</li>
+        <li>Export Data – Allows exporting data</li>
+        <li>Import Data – Allows importing data</li>
+        <li>Build Mode – Enables development access</li>
+    </ul> 
+    </p>
+    <p><b>Authentication Options</b></p>
+    <p>
+        In addition to password-based authentication, OTP authentication can also be enabled.
+    </p>
+    <ul>
+        <li>After entering the password, an OTP will be sent to the registered email ID</li>
+        <li>The OTP can also be sent to the registered mobile number</li>
+        <li>The user must enter the OTP to successfully log in</li>
+    </ul>
+     <p>
+       Refer the Application Properties page to know more about OTP configuration.
+    </p>
+  Note:<br>
+        Enabling OTP authentication adds an extra layer of security to user login.
+    <h2>User Activation</h2>
+
+<p>
+    After a user is created in the application, the user account must be
+    activated before the user can log in to the application.
+</p>
+
+<p>
+    If the user is not activated, the application will not allow the user
+    to log in and an error message such as
+    <b>“User not activated”</b> will be displayed.
+</p>
+
+<p><b>Steps to Activate a User</b></p>
+
+<ol>
+    <li>
+        Login to the application using <b>Admin credentials</b>.
+    </li>
+
+    <li>
+        Navigate to:
+        <br>
+        <b>Configuration Studio → User Management → User Activation</b>
+    </li>
+
+    <li>
+        Select the required username from the user listing.
+    </li>
+
+    <li>
+        Click on the <b>“Activate User”</b> option.
+    </li>
+</ol>
+
+<p>
+    Once the user is activated successfully, the user will be able
+    to log in and access the application based on the assigned
+    roles and permissions.
+</p>

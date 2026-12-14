@@ -1,0 +1,32 @@
+<p>
+HTML plugins allow Axpert developers to build custom interfaces using HTML,
+CSS and JavaScript while still consuming Axpert APIs and platform context.
+</p>
+
+<h2>Recommended structure</h2>
+<pre><code>&lt;project&gt;/
+  HTMLPages/
+    residents.html
+    Js/
+      residents.js
+    Css/
+      residents.css
+</code></pre>
+
+<h2>Important rules</h2>
+<ul>
+  <li>Keep reusable logic inside JS files, not inline scripts.</li>
+  <li>Use shared CSS naming patterns for maintainability.</li>
+  <li>Do not assume one API returns only one dataset.</li>
+</ul>
+
+<h2>Calling Axpert APIs</h2>
+<pre><code>AxCallSqlDataAPI("api_residentlist", {
+  facilityId: "1",
+  userId: "admin"
+});</code></pre>
+
+<h2>Navigation</h2>
+<p>
+To open a TStruct record, use the standard Axpert navigation helpers and pass scalar values only.
+</p>

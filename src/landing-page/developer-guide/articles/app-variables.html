@@ -1,0 +1,53 @@
+<p>Application variables are values that are available to a user in the application.
+         Application variables can be added by defining the variable name and variable value. 
+         The variable value may be a constant value. Data from the database may be read and assigned to these vars. 
+         Use FireSQL & SQLGet functions in the script. One or more application parameters can be defined.
+          The values for these parameters will be accepted by the user after login.
+          <ul>
+    <li>Used for storing reusable application-level configurations.</li>
+    <li>Can contain static or dynamic values.</li>
+    <li>Supports fetching values directly from database queries.</li>
+    <li>Helps avoid hardcoding values across the application.</li>
+    <li>Can be accessed from forms, reports, pages, and scripts.</li>
+</ul>
+
+Parameters can be defined in the Utility section</p>
+<img src="/assets/developer-guide/images/app-variables/app-variable.png">
+<p>On clicking App Variables, a page opens with this button displayed in the top right corner.</p>
+<img src="/assets/developer-guide/images/app-variables/button.png">
+<p>On clicking the Add/New button in the top right corner of the Application Variables page, a form appears that allows you to enter the following details:</p>
+<img src="/assets/developer-guide/images/app-variables/example11.png">
+<ul><li>Name — Enter the name of the variable (e.g., AxMailFrom).</li>
+<li>Default Value — Enter the default value for that variable (e.g., agilebiz.support@agile-labs.com).</li>
+<li>Remarks — An optional text area where you can add any notes or comments related to the variable.</li></ul>
+<img src="/assets/developer-guide/images/app-variables/button2.png">
+<p>On clicking this Validate/Check button (highlighted in green) from the top right corner, it navigates to the corresponding validation or verification page as shown below.</p>
+<img src="/assets/developer-guide/images/app-variables/example2.png">
+<p>This image is a configuration screen where you define an application parameter called branch. The key part is the SQL query section, which specifies the possible values for this parameter.</p>
+<ul><li>The query creates a list of options.</li>
+<li>It returns two rows: HSR and Head Office.</li>
+<li>These become the selectable branch values in the application.</li></ul>
+ 
+<img src="/assets/developer-guide/images/app-variables/button-copy.png">
+<p>On clicking this Validate/Check button (highlighted in green) from the top right corner, it navigates to the corresponding validation or verification page as shown below.</p>
+<img src="/assets/developer-guide/images/app-variables/example3.png">
+<ul><li>You can define a DB function name (here: tmp_vw_filter_variable).</li>
+<li>Parameters like username can be linked to actions such as On Login, On Form Load, or On Report Load.</li>
+<li>Below, the DB Params table lets you add variables with details like name, description, value, and data type.</li></ul>
+<br>
+<br>
+<p>This screen is the Application Params setup, where you can select and configure key requirements for how the application should behave.</p>
+<img src="/assets/developer-guide/images/app-variables/application-params.png">
+<ul><li>Auto Hide: A toggle to enable or disable automatic hiding of certain elements.</li>
+<li>Test, Username, Branch, Department: Dropdowns where you choose values (like admin, Head Office, QA).</li>
+<li>These selections define the environment or user-specific settings the application will use.</li></ul>
+<br>
+<br>
+<p>The following are the list of default application variables:</p>
+<ol><li>Username – Logged in user name</li>
+<li>Userrole – logged user roles, comma separated role names</li>
+<li>Connectionname – name of the connected schema.</li>
+<li>Axp_language – selected language.</li>
+<li>Axp_timezone – time zone from of the server.</li>
+<li>Siteno – This contains the logged-in site no. This is useful only in case of multi-site deployments with data synchronization.</li></ol>
+</body>

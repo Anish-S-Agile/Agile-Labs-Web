@@ -1,0 +1,1314 @@
+<h2>Process Engine (PEG)</h2>
+
+<p>
+    The <b>Process Engine (PEG)</b> is used to define and manage workflow-based
+    business processes in the application. It allows users to configure a process
+    flow as a sequential set of steps that are executed in real time one after another.
+    Each step in the process is called a <b>Process Task (P-Task)</b>.
+</p>
+
+<p>
+    PEG helps organizations automate approval flows, verification processes,
+    task assignments, and business operations without requiring additional coding.
+</p>
+
+
+
+<p><b>Types of Process Tasks</b></p>
+
+<p>
+    A Process Task (P-Task) can be one of the following types:
+</p>
+
+<ul>
+    <li><b>Make</b></li>
+    <li><b>Check</b></li>
+    <li><b>Approve</b></li>
+</ul>
+
+<h4>Make Task</h4>
+
+<p>
+    A <b>Make</b> task allows users to enter data into a selected
+    Form/TStruct. Every process flow starts with a Make task.
+    Each process can have one or more forms attached to it.
+</p>
+
+<h4>Check Task</h4>
+
+<p>
+    A <b>Check</b> task allows assigned users to review and verify
+    the data entered in the process before moving to the next stage.
+</p>
+
+<h4>Approve Task</h4>
+
+<p>
+    An <b>Approve</b> task allows users to approve, reject,
+    return, or put the task on hold based on the business requirement.
+</p>
+
+
+
+<p><b>Task Assignment Options</b></p>
+
+<p>
+    Each task in the process flow can be assigned to users dynamically
+    using different assignment methods.
+</p>
+
+<ul>
+    <li>Reporting Manager of the current user.</li>
+
+    <li>Reporting Manager of the process initiator.</li>
+
+    <li>Skip Level Manager of the current user.</li>
+
+    <li>Skip Level Manager of the initiator.</li>
+
+    <li>
+        Users belonging to selected Roles.
+        The exact user can be filtered using an identifier field.
+    </li>
+
+    <li>
+        Users attached to an Actor.
+        Actors are specifically created for process flows.
+    </li>
+
+    <li>
+        Form Field based assignment where the username is picked
+        dynamically from a field value in the form.
+    </li>
+
+    <li>
+        Custom assignment using Stored Procedures or database logic.
+    </li>
+</ul>
+
+
+
+<p><b>Process Runtime Page</b></p>
+
+<p>
+    During runtime, every process will have a dedicated
+    <b>Process Page</b> where users can perform actions on the task.
+</p>
+
+<p>
+    Using the Process Page, users can:
+</p>
+
+<ul>
+    <li>Enter data</li>
+    <li>Review submitted data</li>
+    <li>Approve tasks</li>
+    <li>Reject tasks</li>
+    <li>Return tasks</li>
+    <li>Put tasks on hold</li>
+</ul>
+
+<p>
+    Access to fields, frames, and form elements can be controlled
+    at every stage of the process using the Settings configuration.
+</p>
+
+
+<!--
+<p><b>Active List Integration</b></p>
+
+<p>
+    The <b>Active List</b> displays all pending tasks across different processes
+    that require user action.
+</p>
+
+<p>
+    Users can directly perform actions from the Active List
+    without navigating to the Process Page.
+</p>
+
+<p>
+    The display text for each pending task can be configured
+    while defining the Process Task.
+</p>
+
+<p>
+    The Active List also maintains the complete trail of
+    messages and task activities.
+</p>
+
+-->
+
+<p><b>Actors</b></p>
+
+<p>
+    An <b>Actor</b> represents a specific participant in a process flow.
+    Actors are process specific and are mainly used for dynamic task assignment.
+</p>
+
+<p>
+    One or more users can be attached to an actor.
+    Users can also be assigned actor-wise based on:
+</p>
+
+<p>
+    Actors are defined in the <b>Configuration Studio → User Management → Actor Listing</b> section.
+    To create a new actor, click the <b>“+”</b> button available at the top-right corner of the page.
+</p>
+
+<p>
+    While defining an actor, provide the following details:
+</p>
+
+<ul>
+    <li>
+        <b>Actor Name</b> – Name of the actor that will be used in the process flow.
+    </li>
+
+    <li>
+        <b>Process Selection</b> – Select the process for which the actor should be used.
+        An actor can either be configured for all processes in the application
+        or for selected processes only.
+    </li>
+</ul>
+
+<p>
+    Once the actor is created, users can be assigned using the
+    <b>Assign Users</b> option.
+</p>
+
+<p>
+    The assignment can be configured using the following modes:
+</p>
+
+<ul>
+    <li>
+        <b>Default</b> – Select specific usernames directly.
+    </li>
+
+    <li>
+        <b>User Group</b> – Select the required user group and configure
+        the approval users for that group.
+    </li>
+</ul>
+
+<p>
+    Actors are mainly used in PEG (Process Engine) workflows.
+    While defining a process flow, the approval, checking,
+    review, or verification steps can be assigned to actors.
+</p>
+
+<p>
+    The users mapped to the actor will then be responsible for performing actions such as:
+</p>
+
+<ul>
+    <li>Approve</li>
+    <li>Check</li>
+    <li>Reject</li>
+    <li>Return</li>
+    <li>Review Requests</li>
+</ul>
+
+<p>
+    This helps in dynamically controlling the approval flow
+    and assigning responsibilities based on business requirements.
+</p>
+
+
+<p><b>Reminders and Escalations</b></p>
+
+<p>
+    Every task in a process is expected to be completed within a defined time interval.
+    If the task is not completed on time, the system can automatically trigger
+    reminders and escalations.
+</p>
+
+<h4>Reminders</h4>
+
+<ul>
+    <li>Multiple reminders can be configured.</li>
+    <li>Reminder intervals and frequency can be defined.</li>
+    <li>Reminder message templates can be configured.</li>
+    <li>Email notifications and attachments can also be added.</li>
+</ul>
+
+<h4>Escalations</h4>
+
+<ul>
+    <li>
+        Escalations are triggered when a task is pending beyond
+        the allowed duration.
+    </li>
+
+    <li>
+        Multiple escalation levels can be configured for each task.
+    </li>
+
+    <li>
+        Escalations can be sent to:
+        <ul>
+            <li>Reporting Manager</li>
+            <li>Skip Level Manager</li>
+            <li>Process Owner</li>
+            <li>Actors</li>
+        </ul>
+    </li>
+
+    <li>
+        Escalation messages, email templates, and attachments
+        can also be configured.
+    </li>
+</ul>
+
+
+
+<p><b>Benefits of PEG</b></p>
+
+<ul>
+    <li>Automates business approval workflows.</li>
+    <li>Reduces manual intervention.</li>
+    <li>Improves process tracking and monitoring.</li>
+    <li>Supports dynamic user assignment.</li>
+    <li>Provides reminders and escalations automatically.</li>
+    <li>Enables configurable workflow management without coding.</li>
+</ul>
+
+<p><b>Process Definitions</b></p>
+
+<p>
+Process Definitions are used to define the workflow or approval flow of an application in Axpert. 
+These process flows are created in 
+<b>Configuration Studio → Process Definitions</b>.
+</p>
+
+<p>
+Each process definition represents a complete business workflow where tasks move from one user 
+or role to another based on the defined process steps.
+</p>
+
+<p><b>Creating a Process Definition</b></p>
+
+<p>
+To create a new process definition:
+</p>
+
+<ol>
+    <li>Login to the application with administrator privileges.</li>
+    <li>Navigate to <b>Configuration Studio → Process Definitions</b>.</li>
+    <li>Click on the <b>Add (+)</b> button.</li>
+    <li>Provide the required process details.</li>
+</ol>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-1.png">
+
+<br>
+
+<p><b>Process Definition Fields</b></p>
+
+<table border="1" cellspacing="0" cellpadding="8" width="100%" style="border-collapse:collapse;">
+    <thead style="background:#f2f2f2;">
+        <tr>
+            <th width="25%">Field</th>
+            <th width="75%">Description</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        <tr>
+            <td><b>Process Name</b></td>
+            <td>
+                Name of the process flow. This should clearly represent the business process.
+                Example: <b>Bug Tracker</b>, Leave Approval, Purchase Approval etc.
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>Process Owner</b></td>
+            <td>
+                Select the owner of the process. The dropdown lists all available roles in the application.
+                The selected role will act as the owner of the process.
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>Display Icon</b></td>
+            <td>
+                Used to define an icon for the process which can be displayed in runtime pages or process listings.
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>Process Table</b></td>
+            <td>
+                This field is auto-generated by the system. It acts as the backend process table or autogenerated identifier used internally by Axpert.
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>Description</b></td>
+            <td>
+                Used to provide a detailed explanation about the purpose of the process.
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>Amendment</b></td>
+            <td>
+                Used to specify whether amendment or modification of submitted process data is allowed.
+                If enabled, confirmation messages can also be configured.
+            </td>
+        </tr>
+
+    </tbody>
+</table>
+
+<br>
+
+<p>
+The process definition details are stored in the table:
+<b>axpdef_peg_processmaster</b>
+</p>
+
+<h2>Example – Bug Tracker Process</h2>
+
+<p>
+Consider a Bug Tracker application where bugs are handled based on their priority.
+</p>
+
+<ul>
+    <li>
+        If the bug priority is <b>High</b>, it will be handled by the <b>Product Development Team</b>.
+    </li>
+
+    <li>
+        If the priority is <b>Medium</b>, it will be checked by the <b>Support Team</b>.
+    </li>
+
+    <li>
+        If the priority is <b>Low</b>, it will be reviewed by the <b>Developers</b>.
+    </li>
+
+    <li>
+        The final verification or approval will be done by the <b>QA Team</b>.
+    </li>
+</ul>
+
+<p>
+For this example, separate actors are created for:
+</p>
+
+<ul>
+    <li>Product Developers</li>
+    <li>Support Team</li>
+    <li>Developers</li>
+    <li>QA Team</li>
+</ul>
+
+<p>
+Users are then assigned to the respective actors based on their responsibilities.
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-2.png">
+
+
+
+<p><b>Defining Process Tasks</b></p>
+<img src="/assets/developer-guide/images/process-engine/peg-3.png">
+<p>
+Once the process definition is created, the next step is to define the process tasks.
+</p>
+
+<p>
+To define tasks:
+</p>
+
+<ol>
+    <li>Open the created process definition.</li>
+    <li>Click on the process definition name.</li>
+    <li>Add the required tasks such as Make, Check, Approve etc.</li>
+    <li>Assign the tasks to the required actors, users, roles, or managers.</li>
+</ol>
+
+<p>
+Each task in the process can have:
+</p>
+
+<ul>
+    <li>Task type</li>
+    <li>Assigned actor or user</li>
+    <li>Approval settings</li>
+    <li>Conditions</li>
+    <li>Notifications</li>
+    <li>Reminder and escalation configurations</li>
+</ul>
+
+<p>
+Once configured, the process will execute sequentially during runtime and users will receive tasks in their Active List based on the defined workflow.
+</p>
+<p><b>1. Make Task</b></p>
+
+<p>
+The <b>Make</b> task is the first task in every PEG (Process Engine) workflow. 
+This task is used for entering or creating data in the selected form.
+</p>
+
+<p>
+While defining a Make task, the following details need to be configured:
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-4.png">
+
+
+
+<p><b>Task Definition</b></p>
+
+<ul>
+    <li>
+        <b>Form</b> – Select the form on which the process task should operate.
+        <br>
+        Example: <b>Bug Tracker (bugtc)</b>
+    </li>
+
+    <br>
+
+    <li>
+        <b>Key Field</b> – Select the key field or unique identifier field of the form.
+        <br>
+        Example: <b>ID (bugid)</b>
+    </li>
+
+    <br>
+
+    <li>
+        <b>Display Group Name</b> – This represents the group name displayed in the left panel of the process definition screen.
+        <br>
+        Example: <b>Group 1</b>
+    </li>
+
+    <br>
+
+    <li>
+        <b>Task Name</b> – The task name is auto-generated by the system.
+        This name will be displayed to users when they click on the message in the Active List .
+    </li>
+
+    <br>
+
+    <li>
+        <b>Index Number</b> – The task index is automatically generated based on the task sequence in the process.
+        <br>
+        The first Make task will always have index <b>1</b>.
+    </li>
+</ul>
+
+<p><b>Display in Task Listing</b></p>
+
+<p>
+The <b>Display in Task Listing</b> section is used to configure how the task appears in the Active List.
+</p>
+
+<p>
+In this section, users can define:
+</p>
+
+<ul>
+    <li>Display Title</li>
+    <li>Display Content</li>
+</ul>
+
+<p>
+These values will be shown to users in the Active List during runtime.
+</p>
+
+<p><b>Settings DC</b></p>
+
+<p>
+The <b>Settings</b> DC is used to define task parameters required for the process flow.
+</p>
+
+<p>
+In the Bug Tracker example, the task parameter used is:
+</p>
+
+<ul>
+    <li><b>Priority</b></li>
+</ul>
+
+<p>
+Based on the selected priority value, the process can route the request to different users or actors.
+</p>
+<p><b>Adding the Next Task in Process Definition</b></p>
+
+<p>
+After creating the initial <b>Make</b> task, the next tasks in the workflow can be added using the 
+<b>+</b> icons available beside the task definition.
+</p>
+
+<p>
+When the <b>+</b> icon is clicked, Axpert provides different task types that can be added to the process flow.
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-5.png">
+
+
+<p>
+In the Bug Tracker example, after the Make task is completed, the workflow needs to route the request 
+based on the selected <b>Priority</b>.
+</p>
+
+<p>
+For this purpose, an <b>If</b> condition is added using the <b>+</b> icon.
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-6.png">
+
+<ul>
+    <li>
+        <b>Task Name</b> – Name of the conditional task.
+    </li>
+
+    <br>
+
+    <li>
+        <b>Condition</b> – Used to define when this task should become active.
+    </li>
+
+    <br>
+
+    <li>
+        <b>Task Group Name</b> – Defines the group under which the task appears in the process flow.
+    </li>
+
+    <br>
+
+    <li>
+        <b>Index Number</b> – Automatically generated task sequence number.
+    </li>
+
+    <br>
+
+    <li>
+        <b>Active</b> – Used to enable or disable the task condition.
+    </li>
+</ul>
+
+<p>
+In this example, the following condition is configured:
+</p>
+
+<pre >
+BUG Tracker-priority*-(bugtc.cpriority)|Equal to|High
+</pre>
+
+<p>
+This means:
+</p>
+
+<ul>
+    <li>
+        If the selected bug priority is <b>High</b>, the workflow will activate the corresponding branch.
+    </li>
+
+    <li>
+        The next task in the workflow will be assigned to the <b>Product Developers</b>.
+    </li>
+
+    <li>
+        The Product Developers will then perform the required <b>Check</b> task.
+    </li>
+</ul>
+
+<p>
+Using IF, ELSE IF, and ELSE conditions, different approval or checking flows can be configured dynamically.
+</p>
+
+
+<p>
+This allows the process engine to route tasks automatically based on business conditions without modifying the form logic.
+</p>
+<p><b>2. Check Task</b></p>
+
+<p>
+The <b>Check</b> task is used to assign a workflow activity to a specific user, actor, role, or group for verification, approval, rejection, return, or forwarding actions.
+</p>
+
+<p>
+This task is generally used after the initial Make task to validate or review the submitted information before the workflow proceeds to the next stage.
+</p>
+
+<p>
+In the Bug Tracker example, the Check task is assigned to the <b>Product Developer</b> for reviewing the bug details submitted by the requester.
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-7.png">
+
+
+<p><b>Task Definition</b></p>
+
+<ul>
+    <li>
+        <b>Form</b> – Select the form on which the approval/check process should operate.
+        <br>
+        Example: <b>Bug Tracker (bugtc)</b>
+    </li>
+<li>
+    <b>Key Field</b> – Select the key field or unique identifier field of the selected form.
+    <br>
+    Example: <b>bugid (bugid)</b>
+</li>
+
+<li>
+    <b>Task Group Name</b> – Defines the group under which the task appears in the workflow process.
+</li>
+
+<br>
+
+<li>
+    <b>Task Name</b> – Name displayed for the task in the Active List and workflow runtime.
+</li>
+
+<br>
+
+<li>
+    <b>Auto Approve</b> – When enabled, the task gets approved automatically without manual user action.
+</li>
+
+<br>
+
+<li>
+    <b>Assign To</b> – Defines how the task should be assigned.
+    <br>
+    Example: <b>Actor</b>
+</li>
+
+<br>
+
+<li>
+    <b>Assign To Actor</b> – Select the actor responsible for performing the check or approval task.
+    <br>
+    Example: <b>Product Developer</b>
+</li>
+
+<br>
+
+<li>
+    <b>Allow User to Send To</b> – Allows the assigned user to forward the task to another user or actor if required.
+</li>
+
+<br>
+
+<li>
+    <b>Index Number</b> – Sequence number representing the task position in the workflow.
+    <br>
+    In this example, the Check task index is <b>3</b>.
+</li>
+
+<br>
+
+<li>
+    <b>Parent Task</b> – Defines the parent dependency task.
+    The current task becomes active only after completion of the selected parent task.
+</li>
+
+<br>
+
+<li>
+    <b>Group with Prior</b> – Used to combine the current task with the previous task group.
+</li>
+
+<br>
+
+<li>
+    <b>Enable Approve and Forward To</b> – Allows the approver to approve the task and forward it simultaneously to another user.
+</li>
+
+<br>
+
+<li>
+    <b>Allow Initiator to Approve</b> – Allows the workflow initiator to approve their own request.
+</li>
+
+<br>
+
+<li>
+    <b>Auto Approve for Orphan Records</b> – Automatically approves the task when no valid approver is available.
+</li>
+
+<br>
+
+<li>
+    <b>Is Return Allowed</b> – Allows the current task to be returned to the previous workflow step.
+</li>
+
+<br>
+
+<li>
+    <b>Enable Return to Any Prior Tasks</b> – Allows returning the workflow to any previous task instead of only the immediate prior task.
+</li>
+
+<br>
+
+<li>
+    <b>Consider Only Business Dates for Escalations/Reminders</b> – Calculates reminders and escalations using only business working days.
+</li>
+
+<br>
+
+<li>
+    <b>Active</b> – Used to enable or disable the task configuration.
+</li>
+
+
+</ul>
+
+<p><b>Display in Task Listing</b></p>
+
+<p>
+The <b>Display in Task Listing</b> section is used to configure how the approval/check task appears in the Active List during runtime.
+</p>
+
+<p>
+In this section, users can configure:
+</p>
+
+<ul>
+    <li>Display Title</li>
+    <li>Display Content</li>
+</ul>
+
+<p>
+These values help users identify and understand the task directly from the Active List.
+</p>
+
+<p><b>Form Controls</b></p>
+
+<p>
+The <b>Form Controls</b> tab is used to define field-level permissions during the approval process.
+</p>
+
+<p>
+Using Form Controls, fields can be configured as:
+</p>
+
+<ul>
+    <li>Read Only</li>
+    <li>Hidden</li>
+    <li>Mandatory</li>
+    <li>Editable</li>
+</ul>
+
+<p>
+This helps control what information the approver can view or modify during task execution.
+</p>
+
+<p><b>Reminders</b></p>
+
+<p>
+The <b>Reminders</b> section is used to configure reminder notifications for pending approval tasks.
+</p>
+
+<p>
+Reminders can be scheduled based on defined time intervals to ensure timely completion of workflow activities.
+</p>
+
+<p><b>Escalation</b></p>
+
+<p>
+The <b>Escalation</b> section is used to define escalation rules when tasks are not completed within the expected time.
+</p>
+
+<p>
+Escalations can automatically notify higher-level users or reassign tasks based on business requirements.
+</p>
+
+<p><b>Approval Comments</b></p>
+
+<p>
+The <b>Approval Comments</b> section is used to configure whether comments are mandatory or optional during approval actions.
+</p>
+
+<p>
+This allows organizations to capture approval remarks, rejection reasons, or review notes for audit purposes.
+</p>
+
+<p><b>Notifications</b></p>
+
+<p>
+The <b>Notifications</b> section is used to configure email or system notifications triggered during task activities.
+</p>
+
+<p>
+Notifications can be configured for:
+</p>
+
+<ul>
+    <li>Task Assignment</li>
+    <li>Approval</li>
+    <li>Rejection</li>
+    <li>Return</li>
+    <li>Escalation</li>
+</ul>
+
+<p><b>Confirmation Message</b></p>
+
+<p>
+The <b>Confirmation Message</b> section is used to display custom messages after successful task completion.
+</p>
+
+
+<p>
+Using Approval/Check tasks, organizations can implement controlled validation and approval mechanisms within business workflows.
+</p>
+<p><b>Adding the Next Task in Process Definition</b></p>
+
+<p>
+After configuring the first <b>If</b> condition for <b>High</b> priority bugs, the next workflow branch can be defined using an <b>Else If</b> condition.
+</p>
+
+<p>
+The Else If condition is used to check another business condition when the previous IF condition is not satisfied.
+</p>
+
+<p>
+In the Bug Tracker example, the Else If condition is configured to check whether the selected bug priority is <b>Medium</b>.
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-8.png">
+
+
+<p><b>Task Definition</b></p>
+
+<ul>
+    <li>
+        <b>Task Name</b> – Name of the conditional task.
+        <br>
+        Example: <b>Else if</b>
+    </li>
+
+
+<br>
+
+<li>
+    <b>Condition</b> – Used to define when this condition should become active.
+</li>
+
+<br>
+
+<li>
+    <b>Task Group Name</b> – Defines the group under which the task appears in the workflow.
+    <br>
+    Example: <b>Group 1</b>
+</li>
+
+<br>
+
+<li>
+    <b>Index Number</b> – Automatically generated task sequence number.
+    <br>
+    Example: <b>4</b>
+</li>
+
+<br>
+
+<li>
+    <b>Active</b> – Used to enable or disable the condition.
+</li>
+
+
+</ul>
+
+<p>
+In this example, the following condition is configured:
+</p>
+
+<pre>
+BUG Tracker-priority*-(bugtc.cpriority)|Equal to|Medium
+</pre>
+
+<p>
+This means:
+</p>
+
+<ul>
+    <li>
+        If the bug priority is <b>Medium</b>, the workflow activates this branch.
+    </li>
+
+
+<br>
+
+<li>
+    The next task in the workflow will be assigned to the <b>IT Support</b> team.
+</li>
+
+<br>
+
+<li>
+    The IT Support team will then perform the required <b>Check</b> task.
+</li>
+
+
+</ul>
+
+<p>
+Using Else If conditions, multiple business scenarios can be handled dynamically within the same workflow.
+</p>
+
+
+
+<p><b>3. Check Task for Medium Priority</b></p>
+
+<p>
+After the Else If condition becomes true, the workflow moves to the corresponding <b>Check</b> task assigned for Medium priority bugs.
+</p>
+
+<p>
+In this example, the Check task is assigned to the <b>IT Support</b> actor.
+</p>
+
+<br>
+
+<img src="/assets/developer-guide/images/process-engine/peg-9.png">
+
+
+
+<p><b>Task Definition</b></p>
+
+<ul>
+    <li>
+        <b>Form</b> – Select the form on which the task should operate.
+        <br>
+        Example: <b>Bug Tracker (bugtc)</b>
+    </li>
+
+
+<br>
+
+<li>
+    <b>Key Field</b> – Select the unique identifier field of the form.
+    <br>
+    Example: <b>ID (bugid)</b>
+</li>
+
+<br>
+
+<li>
+    <b>Task Group Name</b> – Defines the workflow task group.
+    <br>
+    Example: <b>Group 1</b>
+</li>
+
+<br>
+
+<li>
+    <b>Task Name</b> – Name displayed for the task during runtime.
+    <br>
+    Example: <b>Check - Bug Tracker2</b>
+</li>
+
+<br>
+
+<li>
+    <b>Assign To</b> – Defines how the task is assigned.
+    <br>
+    Example: <b>Actor</b>
+</li>
+
+<br>
+
+<li>
+    <b>Assign To Actor</b> – Select the actor responsible for checking the task.
+    <br>
+    Example: <b>IT Support</b>
+</li>
+
+<br>
+
+<li>
+    <b>Index Number</b> – Represents the task sequence number in the workflow.
+    <br>
+    Example: <b>5</b>
+</li>
+
+<br>
+
+<li>
+    <b>Is Return Allowed</b> – Allows the task to be returned to the previous workflow step if required.
+</li>
+
+<br>
+
+<li>
+    <b>Active</b> – Used to enable or disable the task.
+</li>
+
+
+</ul>
+
+<p>
+The remaining tabs such as:
+</p>
+
+<ul>
+    <li>Display in Task Listing</li>
+    <li>Form Controls</li>
+    <li>Reminders</li>
+    <li>Escalation</li>
+    <li>Approval Comments</li>
+    <li>Notifications</li>
+    <li>Confirmation Message</li>
+</ul>
+
+<p>
+can be configured similarly to the previously defined Check task.
+</p>
+
+
+
+<p><b>Adding the Next Task in Process Definition</b></p>
+
+<p>
+After defining the IF and ELSE IF conditions, the final branch can be configured using the <b>Else</b> condition.
+</p>
+
+<p>
+The Else condition becomes active when none of the previous conditions are satisfied.
+</p>
+
+<p>
+In this example, the Else condition is used for handling <b>Low</b> priority bugs.
+</p>
+<img src="/assets/developer-guide/images/process-engine/peg-10.png">
+<p>
+This means:
+</p>
+
+<ul>
+    <li>
+        If the bug priority is neither <b>High</b> nor <b>Medium</b>, the workflow automatically routes the request to the Else branch.
+    </li>
+
+
+<br>
+
+<li>
+    The next task will be assigned for Low priority bug verification.
+</li>
+
+
+</ul>
+
+<p>
+Else conditions help define default workflow behavior when no other business conditions match.
+</p>
+
+
+
+<p><b>4. Check Task for Low Priority</b></p>
+
+<p>
+After the Else condition is triggered, the workflow proceeds to the corresponding <b>Check</b> task for Low priority bugs.
+</p>
+
+<p>
+In this example, the task is assigned to the <b>Developers</b> actor for verification and processing.
+</p>
+<img src="/assets/developer-guide/images/process-engine/peg-11.png">
+<p><b>Task Configuration</b></p>
+
+<ul>
+    <li>
+        <b>Assign To</b> – Actor
+    </li>
+
+
+<br>
+
+<li>
+    <b>Assign To Actor</b> – Developers
+</li>
+
+<br>
+
+<li>
+    <b>Task Purpose</b> – Review and process Low priority bugs.
+</li>
+
+<br>
+
+<li>
+    <b>Workflow Action</b> – Approve, Reject, Return, or Forward based on business requirements.
+</li>
+
+
+</ul>
+
+<p>
+This ensures that Low priority bugs are routed to the appropriate support team automatically.
+</p>
+
+
+
+<p><b>End Task</b></p>
+
+<p>
+After all IF, ELSE IF, and ELSE branches are completed, the conditional workflow block should be terminated using the <b>End</b> task.
+</p>
+
+<p>
+The End task is used to close the conditional loop and continue the workflow execution in a common flow.
+</p>
+
+<p>
+Without the End task, the conditional branches remain incomplete in the process definition.
+</p>
+
+<p>
+The End task ensures:
+</p>
+
+<ul>
+    <li>
+        Proper closure of IF-ELSE conditional structures.
+    </li>
+
+
+<br>
+
+<li>
+    Workflow continuation after branch completion.
+</li>
+
+<br>
+
+<li>
+    Better readability and maintainability of the process definition.
+</li>
+
+
+</ul>
+
+
+<p><b>5. Approve Task by QA</b></p>
+
+<p>
+After the conditional workflow block is completed using the End task, the final <b>Approve</b> task is configured for the <b>QA</b> team.
+</p>
+
+<p>
+The Approve task configuration is similar to the Check task definition.
+</p>
+
+<p>
+In this step, the QA team performs the final validation and approval before completing the workflow.
+</p>
+<img src="/assets/developer-guide/images/process-engine/peg-12.png">
+<p><b>Task Configuration</b></p>
+
+<ul>
+    <li>
+        <b>Assign To</b> – Actor
+    </li>
+
+
+<br>
+
+<li>
+    <b>Assign To Actor</b> – QA
+</li>
+
+<br>
+
+<li>
+    <b>Task Purpose</b> – Final verification and approval of the bug resolution process.
+</li>
+
+<br>
+
+<li>
+    <b>Available Actions</b> –
+    <ul>
+        <li>Approve</li>
+        <li>Reject</li>
+        <li>Return</li>
+        <li>Forward</li>
+    </ul>
+</li>
+
+
+</ul>
+
+<p>
+Once the QA team approves the task, the workflow process is completed successfully.
+</p>
+
+<p><b>Workflow Summary</b></p>
+
+<p>
+The complete Bug Tracker workflow process is executed as follows:
+</p>
+
+<ul>
+    <li>
+        User creates the bug using the <b>Make</b> task.
+    </li>
+
+
+<br>
+
+<li>
+    Workflow checks the selected bug priority using IF conditions.
+</li>
+
+<br>
+
+<li>
+    High priority bugs are assigned to <b>Product Developers</b>.
+</li>
+
+<br>
+
+<li>
+    Medium priority bugs are assigned to <b>IT Support</b>.
+</li>
+
+<br>
+
+<li>
+    Low priority bugs are assigned to <b>Developers</b>.
+</li>
+
+<br>
+
+<li>
+    Conditional branches are closed using the <b>End</b> task.
+</li>
+
+<br>
+
+<li>
+    Final approval is performed by the <b>QA</b> team.
+</li>
+
+<br>
+
+<li>
+    After approval, the workflow process is completed.
+</li>
+</ul>
+Please refer to the PEG notifications documentation to better understand how users are notified about these requests. Additionally, notifications can be delivered through email.

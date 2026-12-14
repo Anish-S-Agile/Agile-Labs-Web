@@ -1,0 +1,1532 @@
+<h2>Scripts</h2>
+
+<p><b>About Scripts in Axpert</b></p>
+<p>
+Scripts are used to perform complex operations in Axpert. A script is written using Axpert functions and assigned a unique name.
+Scripts can be executed based on events or triggered through button actions. Scripts can also be scheduled using Axpert Jobs
+to run in the background.
+</p>
+
+<p>// symbol is used to write comments inside scripts.</p>
+
+<h2>Assignments in Scripts</h2>
+<p><b>Syntax:</b> VariableName = Value</p>
+
+<p><b>Examples:</b></p>
+<pre>
+Mark = 100
+MarkPercent = Mark / 100
+ExamResult = iif(MarkPercent < 35, {Fail}, {Pass})
+ExamDate = MakeDate({10},{10},{2021})  // returns date 10/10/2021
+</pre>
+
+<h2>Conditional Statements</h2>
+<p>Conditional logic can be implemented using If...Else statements.</p>
+
+<pre>
+If Condition
+   Statements
+Elseif
+   Statements
+Else
+   Statements
+EndIf
+</pre>
+
+<p><b>Example:</b></p>
+<pre>
+If ProjectNames = {}
+   SetFieldValue({MyProjects}, 1, {There are no projects})
+Else
+   SetFieldValue({MyProjects}, 1, ProjectNames)
+EndIf
+</pre>
+
+<h2>Loops in Scripts</h2>
+<p>Loops are used to repeatedly execute a set of statements until a condition is met.</p>
+
+<pre>
+While (Condition)
+   Statements
+   If (Condition)
+      Break
+   EndIf
+EndWhile
+</pre>
+
+<p><b>Example 1:</b></p>
+<pre>
+I = 1
+TotalValue = 0
+While (I < 100)
+   TotalValue = TotalValue + I
+   I = I + 1
+EndWhile
+
+SetFieldValue({DisplayTotalValue}, 1, TotalValue)
+</pre>
+
+<p><b>Example 2 (Using SQL Loop):</b></p>
+<pre>
+FireSQL({PNames}, {Select ProjectName from ProjectMaster order by ProjectName})
+
+While (!EOF({PNames}))
+   Name = SQLGet({PNames}, {ProjectName})
+   ProjectNames = ProjectNames + Name
+   GoNext({PNames})
+EndWhile
+
+SetFieldValue({MyProjects}, 1, {ProjectNames})
+</pre>
+
+<h2>Major Axpert functions</h2>
+
+<p><b style="color: blue;">Load Form</b></p>
+<pre>
+LoadForm(Transid, Params, DisplayMode, RefreshOnClose)
+</pre>
+<ul>
+<li>d – same page</li>
+<li>p – popup</li>
+</ul>
+
+Example: LoadForm({samps},{},{d},{true})
+</pre>
+<p> Used to open a form (TStruct).
+This function loads a form based on the given transaction ID. You can control how the form opens using
+   display modes like same page, popup</p>
+<p><b>Example:</b> Opens the "samps" form in the same page.</p>
+
+<p ><b style="color: blue;">Load Form with Data</b></p>
+<pre>
+ LoadFormAndData(Transid,Params,DisplayMode,RefreshOnClose,readOnlyMode:String)
+</pre>
+Example: LoadFormAndData({samps},{result=:result},{p},{true})
+<p>Opens a form with an existing record.
+ This is used to open a form in edit mode by passing parameters such as record ID or field values.</p>
+<p><b>Example:</b> Opens the form in popup mode with existing data.</p>
+
+<p><b style="color: blue;">Clear Form</b></p>
+<pre>
+   ClearForm(Transid,Params:String)
+
+</pre>
+Example: ClearForm({samps},{})
+<p>Clears all data in a form and resets the form fields to default values.</p>
+<p><b style="color: blue;">Cancel Transaction</b></p>
+<pre>
+CancelTransaction(tstructname,Recordid,CancelRemarks)
+</pre>
+Example: CancelTransaction({scrsa},recordid,{T})
+<p> Cancels a saved transaction. Used to cancel or void an existing record.
+During cancel user can enter the cancel remarks only if the cancelremarks param value is set as true in the definition.Once the transaction is cancelled the cancel flag for the corresponding transaction is set as 'T'
+ in the primary table.This cancelled transaction can be viewed in data listng page as well.<br>
+ Cancel Transaction will mark the current transaction as cancelled. The updates done through MDMap will be reversed and the transactions 
+ generated through GenMaps will be marked as cancelled.</p>
+
+<p><b style="color: blue;">Delete Record</b></p>
+<pre>
+DeleteTransaction(TStructName,RecordID : String)
+</pre>
+Example: DeleteTransaction({samps}, recordid, {true})
+<p> Permanently removes a record from the system.</p>
+
+<p><b style="color: blue;">Load Page</b></p>
+<pre>
+LoadPage(PageName, Params, DisplayMode, RefreshOnClose)
+</pre>
+Example: LoadPage({PageTsItemR},{},{p},{true})
+<p>Loads an HTML page. Used to navigate to a custom HTML page within the application.
+Here PageTs is the prefix to be given followed by page name or form name.</p>
+
+<p><b style="color: blue;">Load IView</b></p>
+<pre>
+LoadIView(IViewName,Params,DisplayMode,IsPopupRefreshParent:String)
+</pre>
+Example: LoadIview({DeptMast},{Name=:tdep},{d},{true})
+<p> Loads an IView (report). Used to open reports with optional parameters.</p>
+
+<p><b style="color: blue;">Close Popup Window</b></p>
+<pre>
+CloseWindow()
+</pre>
+<p> Closes the current popup window.</p>
+
+<p><b style="color: blue;">Clear Cache</b></p>
+<p>Function ‘Clear Cache’ is introduced to clear cache when required through scripts by passing tstructname/iviewname with the 
+   first character as t/i.</p>
+<pre>ClearCache(type~name(Ex.t~transid,i~ivname):String)</pre>
+<p>Create a script with a clear cache function and save the form.Go to the run site and make an entry. Load the data and click on the clear cache user-defined button.</p>
+
+<h2>Field and Control Functions</h2>
+
+<p><b style="color: blue;">Set Field Caption</b></p>
+<p>This function is used to dynamically set field captions based on user values or global variables.</p>
+<pre>
+SetFieldCaption(Name, Caption)
+</pre>
+Example script: <br>
+<p>If Country={USA}<br>
+    SetFieldCaption({aadhar}, {Social  Security Number})<br>
+Else<br>
+   SetFieldCaption({aadhar}, {Aadhar Number})<br>
+   End If</p>
+<p><b style="color: blue;">Set Field Font property</b></p>
+<p>A new scripting function has been introduced to allow dynamic font and background formatting of specific cells in a Grid DC within a 
+Tstruct.</p>
+<pre>SetFieldFontProperty (fieldname, rowno, fontname, fontsize, fontstyle, fontcolor, bgcolor)</pre>
+Example script:<br>
+if productgroup = {Cutlery}<br>
+    SetFieldFontProperty({Productgroup}, activerow, {Arial}, {14px}, {bold}, {red}, {})<br>
+elseif productgroup  = {Furniture}<br>
+    SetFieldFontProperty({Productgroup}, activerow, {Arial}, {14px}, {bold}, {Green}, {})<br>
+else<br>
+    SetFieldFontProperty({Productgroup}, {allrows}, {Arial}, {14px}, {bold}, {blue}, {})<br>
+end if <br>
+<p><b>Refresh Fields</b></p>
+<pre>
+Refresh(FieldNames, WithDependents)
+</pre>
+
+<h2>Control Visibility and Behavior</h2>
+<p>In Axpert, you can dynamically control how fields, data controls (DCs), and buttons behave at runtime using built-in script functions.</p>
+<pre>
+AxHideControls(ElementName(Ex: FieldName,DCName,ButtonName):String)
+AxUnhideControls(ElementName(Ex: FieldName,DCName,ButtonName):String)
+AxEnableControls(ElementName(Ex: FieldName,DCName,ButtonName):String)
+AxDisableControls(ElementName(Ex: FieldName,DCName,ButtonName):String)
+AxDcExpand(DCName:String)
+AxDcCollapse(DCName:String)
+AxAllowEmpty(FieldName,value(Ex.T/F):String)
+AxReadOnly()
+AxMask(FieldName,MaskChar,All/Few Characters:String)
+AxNoMask(FieldName:String)
+</pre>
+Example:  On form load using AxHideControls() hide the dc2 and required fields.
+AxHideControls({dc2,experience})
+
+<p>For further details on form control navigate to Events Page</p>
+<h2>Messages and Alerts</h2>
+<p><b style="color: blue;">Show Message</b>
+   <p>Use function ShowMessage(MessageText, MessageType, MessageOptions) in script. If the script is assigned to a button, on the button 
+      click in run time, to popup messages. The Message Type can be Confirmation, Warn and proceed, Exception. In case of a confirmation message, the message options will be displayed as buttons. 
+      The selected option will be returned as the result.</p>
+<pre>ShowMessage(msg : String; conresult : String = '')</pre>
+<p>Example<br>
+ShowMessage({Message},{Simple},{})<br>
+ShowMessage({Message},{Confirmation},{})<br>
+ShowMessage({Message},{Warn and Proceed},{})<br>
+ShowMessage({Message},{Exception},{})<br>
+</p>
+
+<h2>Email Function</h2>
+<p>Used to send emails through configured templates.Set the application properties before sending the email</p>
+    <p> Navigate to Configuration Studio and open Application Properties. 
+      Under the Mail Settings section, configure the email server details required for sending emails from the application. <br>
+      Enter the SMTP Host (for example, smtp.office365.com, which is Microsoft’s mail server used to send emails securely via Office 365), specify the Port number (commonly 587 for secure transmission), provide the User ID (registered email address), and enter the corresponding Password. These settings enable the application to communicate with the mail server and send emails. After entering all details, click on ‘Test Mail’ to verify that the configuration is working correctly.</p>
+    <img src="/assets/developer-guide/images/scripts/application-properties.png">
+<p><b>Email Definition</b></p>
+    <p>In Axpert, an email refers to a system-generated or user-triggered electronic message that is sent through configured mail 
+      services to communicate application data, notifications, or alerts to users or external recipients.There can be many email configurations that are identified by a unique name.
+   </p>
+    <p>Follow the below steps to create and configure an email definition in the application.</p>
+    <p>1.Click on Axpert Studio and click on ‘Email Definitions’ to proceed.</p>
+    <img src="/assets/developer-guide/images/scripts/email-definition.png">
+    <p>2.Once you navigate to Email Definitions, use the ‘+’ button to create a new email definition</p>
+    <p><b>Email Source :</b><br>
+      To Send general email choose the “General” option<br>
+To email tstruct/form data, choose the “TStruct” option<br>
+To email an iview/report, choose the “IView” option.<br>
+To send an email for every row in an IView result, choose “IView rows” option.<br><br>
+In all the fields related to email like Email To, CC, BCC, Subject & Body, data from the selected tstruct or Iview can be tagged. The tags are written as: symbol followed by the field/param/column name.
+    <img src="/assets/developer-guide/images/scripts/email-definition-page.png">
+    <p>4.Once the Email Definition is configured, in your form corresponsing Script can be added. 
+      Consider, when user   required to Save data and send saved data through email.The following script can be written.<br>
+      <pre>
+      Save() 
+      SendEmail({EmailDefinitionName}, recordid) 
+      </pre>
+    <p>5.Once the script is created, add a new button in the form. Enter the button name and assign the corresponding script so that the email is sent when the button is clicked.</p>
+    <img src="/assets/developer-guide/images/scripts/button-send-mail.png">
+    <p>Once all configurations are completed, fill in the form details and click the ‘Send Email’ button to trigger the email.
+    </p>
+    <p>To send emails without a configuration, set the following variables in the script before calling SendEmail function.<br>
+<pre>
+Axp_EMailTransid
+Axp_EMailIView
+Axp_EMailTo
+Axp_EMailCC
+Axp_EMailBCC
+Axp_EMailSubject
+Axp_EMailAttachment
+Axp_EMailBody
+</pre>
+<p><b>Example:</b><br>
+Axp_EMailTo:={tarun13@gmail.com}<br>
+Axp_EMailCC:={priya123@outlook.com,narayanan11@outlook.com}<br>
+Axp_EMailSubject:={Test mail}<br>
+Axp_EMailBody:={This is autogenerated mail.Please dont reply}<br>
+SendEMail({})</p>
+<p>The status of Emails sent can be seen in the Email Jobs console that is available in the configurtion studio option in Axpert run time.</p>
+<!--
+
+<h2>Printing</h2>
+<pre>
+AxPrint(Source, StructureName, Params, FileServer, FileType, DirectPrint)
+</pre>
+
+<h2>Data Import</h2>
+<pre>
+AxImport(ImportDefinitionName, FilePath)
+</pre>
+
+<p><b>Import Definition includes:</b></p>
+<ul>
+<li>Primary Field</li>
+<li>Group Field</li>
+<li>Thread Count</li>
+<li>Process Mode</li>
+<li>Procedure Name</li>
+</ul>
+
+<h2>API Execution</h2>
+<pre>
+preqdata := AxExecuteAPI({GetPurReqData})
+FireSQL({a}, {call fn_json_table(:preqdata)})
+</pre>
+-->
+<h2>Grid Related Functions</h2>
+<p>1. Abs(Num:Numeric)<br>
+Converts Number to positive.</p>
+
+<p>2.Total(FieldName: string)<br>
+
+This function cumulates the values in a grid column in a TStruct. FieldName is the name of the grid column.<br>
+ Example: Consider a grid frame as follows</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+<p>Total({Amount}) gives 2100.</p>
+
+<p>3. Sum(FieldName, FieldValue, CumulateField : string)<br>
+
+<p>Does a conditional cumulation. Cumulates the values in CumulateField. Considers only rows in the grid where the value in FieldName
+    is equal to the FieldValue.</p>
+<p>Example:Consider a grid frame as follows.</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Sum({Category}, {A}, {Amount}) will return 800.</p>
+
+<p>4. SumTill(FieldName, FieldValue, CumulateField, RowNo)</p>
+
+<p>Does a conditional cumulation till the given Rowno. Cumulates the values in CumulateField. Considers only rows in the grid where the value in FieldName is equal to the FieldValue and rowno less than or equal to the given rowno.
+</p>
+<p>
+Example: Consider a grid frame as follows</p>
+
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>SumTill({ItemCategory}, {A}, {Amount}, 4) will return 300.</p>
+
+<p>5. GetMax(FieldName)</p>
+
+<p>Returns the row that contains the maximum value in a column in a grid DC.<br>
+Example: Consider a grid frame as follows</p>
+
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table><br>
+
+<p>Max({Amount}) returns 6 because the 6th row contains the maximum value in the Amount column.</p>
+
+<p>6. GetValue(Fieldname: character; RowNo: numeric)</p>
+
+<p>FieldName is the name of a field. This function returns the value of the field at the given row. 
+   For fields in a non-grid DC, give the row as 1. <br>
+Example: Consider a grid frame as follows</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>GetValue({Category}, 3) gives B.</p>
+
+<p>7. GetId(FieldName: string; RowNo: numeric)</p>
+
+<p>FieldName is the name of a field in the TStruct. This function returns the IdValue of the field at the given row. 
+   For fields in a non-grid DC, give the row as 1. This is applicable only for source keys (selectable) from fields.<br>
+
+Example: Consider a grid frame as follows</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>
+If Category is a source key true (selectable) field then GetId({Category},2) will return the idvalue of A.</p>
+
+<p>8. GetRow(FieldName, Fieldvalue: string)</p>
+
+<p>Returns the row in the grid that has the field value in the field name column.<br>
+Example: Consider a grid frame as follows</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+<p>GetRow({Category}, {A}) returns 1. Only the first matching rowno is returned.</p>
+
+<p>9. GetRowCount(FieldName: string)</p>
+
+<p>Returns the number of rows in a grid frame that contains the given field.<br>
+Example: Consider a grid frame as follows</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+<p>GetRowCount({Category}) return 6.</p>
+
+<p>10. GetOld(FieldName: string; RowNo: Integer)</p>
+<p>Note: Available on Desktop</br>
+Returns the old value in a field at the given row. This is useful in the modification of a transaction. 
+In the case of a non-grid field, send 1 as a row.</br> Example: Consider a grid frame as follows.</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A->B</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+<p>If a transaction is opened in modification mode and the category in the first field is changed from A to B then, 
+   GetOld({Category}, 1) will return A.</p>
+
+<p>11. Cell(col, row:numeric)</p>
+<p>Note: Deprecated<br>
+Returns the value in the grid frame from the cell identified by col, row.<br>
+Example: Consider a grid frame as follows</p>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th>Category</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>A</td>
+      <td>100</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>A</td>
+      <td>200</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>B</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>C</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>A</td>
+      <td>500</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>B</td>
+      <td>600</td>
+    </tr>
+  </tbody>
+</table>
+<p>Cell(2, 4) returns C.</p>
+
+<p>12. AddRow(FrameName: string): string; [TStruct]<br>
+Available on Desktop</p>
+
+<p>13. DeleteRow(FrameName:string; rowno:integer):String; [TStruct]<br>
+Available on Desktop</p>
+
+<p>14. GetMin(FieldName)<br>
+
+Returns the row in the grid that contains the minimum value in the column given by field name. Same as the GetMax function.</p>
+
+<h2>Tstruct Related Functions</h2>
+
+<ol>
+
+<li><b>MakeTreeId(id: String; Level: integer)</b><br>
+Note: Available on Desktop only</br></li>
+
+<li><b>FieldChanged(FieldName, RowNo)</b><br>
+Returns T if the given field at the given row is changed. Send RowNo as 1 for non-grid fields.</li>
+
+<li><b>SetValue(FieldName: string; RowNo: integer; Value: String)</b><br>
+Sets the value for the field at the given row.<br>
+Example:<br> Consider a TStruct that has a field named ItemCode in a Grid DC. If the value of the item code in row 2 is to be changed to ‘x1’ use<br>
+<pre>SetValue({ItemCode},2,{x1})</pre>
+</li>
+
+<li><b>GetSQLValue(SQLText, ColumnName: String)</b><br>
+Not used now. Use FireSQL instead.</li>
+
+<li><b>SetProperty(fName, propertyname, value: String)</b><br>
+Sets property for a field.<br>
+Properties: Readonly, Visible, ModeOfEntry, SQL, Caption, Suggestive, Expression, ValidateExpression etc.<br>
+Example:<br> Consider a requirement where a field named DocNo should be read-only if field Authorised contains No. This can be achieved as follows:
+<br>
+{OnFormLoad}
+<pre>
+flag := iif(Authorised={Yes}, {F}, {T})
+SetProperty({DocNo}, {ReadOnly}, flag)
+</pre>
+</li>
+
+<li><b>SetSequence(FieldName, Prefix:String)</b><br>
+Sets sequence for autogenerated field.<br>The functions related to numbering sequence viz SetSequence & SetExtSequence cannot be used in OnFormLoad. Moreover, the case of the parameters should exactly match the ones defined in the tables. That is, if the field name is defined in lower case, the field name should be in lower case in these functions also.
+<br><br>
+Example:<br> Consider a TStruct that has a field name Type. This can have values A or B. If it is A, then the DocNo field following this field should have the ‘AAA-‘ sequence selected. If the type is not A, then the sequence for DocNo should be ‘BBB-‘.
+<pre>
+seq := iif(Type = {A}, {AAA-}, {BBB-})
+SetSequence({DocNo}, seq)
+</pre>
+</li>
+
+<li><b>ResetActivecomp()</b><br>
+Note: Available on Desktop only</br>
+Use this function if some of the components are hidden using the SetProperty function in an expression set. This will focus on the next visible component.</li>
+
+<li><b>LoadTempFile(FileName)</b><br>
+Note: Available in Desktop only</br>
+Loads the data the given filename into the transaction form. This data should have been stored by the Save To File option in the transaction form.</li>
+
+<li><b>DeleteTempFile(FileName)</b><br>
+Note: Available on Desktop only</br>
+Deletes the temporary file in which transaction data has been stored. The temporary file should have been created by the “Save to file” option.</li>
+
+<li><b>ActivateField(Fieldname, RowNo)</b><br>
+This function will set the focus on the given field and rowno. This function can be used in an expression set to set focus conditionally on a field.
+<br>
+Example:<br> ActivateField({CustCode}, 1)
+
+The above expression set will set focus to the customer name field when exiting from the Docid field.
+</li>
+
+<li><b>AllowFrameChange(FrameNo, Allow)</b><br>
+Note: Available on Desktop only</br>
+This function will disallow changes to any field in the given frameno if Allow is f. It allows changes if allow is t. This can be used in an expression set to set a frame read-only.
+<br>
+Example:<br> To disallow modification of fields in the first frame in modification mode set the expression set as follows:
+{AfterLoadData}
+AllowFrameChange(1, {f})
+</li>
+
+<li><b>AllowFieldChange(FieldName, Allow)</b><br>
+Note: Available on Desktop only</br>
+Changes to a given field will be disallowed if Allow is f & vice versa if allow is t. This can be used in an expression set to set a field read-only.
+<br>
+Example:<br> To disallow modification of the rate field data entry operators, use the following expression set.
+{OnFormLoad}
+c := iif(usercategory = {data entry}, {f}, {t})
+AllowFieldChange({Rate}, c)
+</li>
+
+<li><b>PrintDocNames</b><br>
+Note: Available on Desktop only</br>
+This is a variable that can be set in an expression set. The document names that need to be printed can be set in this variable.
+If there is more than one document, it can be given as a comma-separated string. If this variable is set, the print format selection window will not pop up.
+<br>
+Example:<br>
+PrintDocNames := {printform1, printform2}
+PrintDocNames := iif(usercategory = {data entry}, {printform1}, {printform1, printform2})
+</li>
+
+<li><b>ExecuteOption(Caption)</b><br>
+Note: Available on Desktop only</br>
+This function can be used in an expression set to execute any functionality associated with any button in the Transaction form. The button caption is sent as a parameter to that function.
+<br>
+Example:<br>
+{OnDCEnter GridFrame}
+ExecuteOption({FillGrid})
+
+FillGrid is the caption of a button in the TStruct.
+</li>
+
+<li><b>RefreshField(FieldName)</b><br>
+This function can be used in an expression set. This can be used to refresh the field values of the given field. In case, the field is calculated based on an expression. Any of the fields used in the expression are changed, the effect can be shown immediately on screen using this function in the exit of the parent field.</li>
+
+<li><b>RefreshFrame(FrameNo)</b><br>
+This function will refresh all the fields in a frame. In the case of a grid frame, all the rows will be refreshed.</li>
+
+<li><b>InitGrid(FrameNo)</b><br>
+Delete all rows from a grid frame given by frameno.</li>
+
+<li><b>GetOld(FieldName, RowNo)</b><br>
+Note: Available on Desktop only</br>
+This function will return the old value of the given field & row. This is valid only when a transaction is modified. The old value is the value that was stored in the database before the transaction was loaded for modification.</li>
+
+<li><b>GetOldId(FieldName, RowNo)</b><br>
+Note: Available on Desktop only</br>
+This function will return the old id value of the given field & row.</li>
+
+<li><b>SQLRegVar(SQLText)</b><br>
+This function will register the result of the SQL for using them in expressions. The SQL result should have the following columns: VarName, VarType, VarValue.
+
+The function will register the given varname with the varvalue. For example, if the SQL result is as follows:
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>VarName</th>
+      <th>VarType</th>
+      <th>VarValue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>a1</td>
+      <td>n</td>
+      <td>100.00</td>
+    </tr>
+    <tr>
+      <td>a2</td>
+      <td>c</td>
+      <td>abc</td>
+    </tr>
+    <tr>
+      <td>a3</td>
+      <td>d</td>
+      <td>01/04/2004</td>
+    </tr>
+  </tbody>
+</table>
+Three variables will be registered as follows :
+a1 = 100.00
+a2 = abc
+a3 = 01/04/2004
+
+Now these, vars could be used in expressions.</li>
+
+<li><b> CheckStock(ItemId, OldItemId, DocDate, OldDocDate, PlusOrMinus, Qty, OldQty)</b><br>
+Note: Available on Desktop only</br>
+This function will check if enough stock is available to carry out the transaction for the given ItemId as on the given DocDate for the Qty.
+In the case of modification mode, the old values will be used if the modification can be allowed. The function will return T if the transaction can be allowed or else a message will be returned.</li>
+
+<li><b>AllowedUserNames</b><br>
+Note: Available on Desktop only</br>
+This is a system variable. The sequence window allows users to both select & edit the sequences. In case there is a need to allow only certain users/user categories to modify or add to the sequence list, it can be achieved as follows:
+<br>
+{OnFormLoad}<br>
+AllowedUserNames := {user1,user2}<br>
+
+In case the control has been set on user categories then<br>
+{OnFormLoad}<br>
+AllowedUserCategories := {usercategory1, usercategory2}
+</li>
+
+<li><b>EnableButton(caption, flag)</b><br>
+Note: Available on Desktop only</br>
+Any button in a TStruct can be conditionally enabled/disabled. For example to disable the save button if user1 has logged in and enabled it otherwise, define an expression set as follows
+<br>
+{onformload}<br>
+f := iif(username = {user1}, {F}, {T})<br>
+enablebutton({save}, f)
+</li>
+
+<li><b>GetSubTotal(FieldName, ParentRow)</b><br>
+Note: Available on Desktop only</br>
+This function can be used in TStructs to get the total of any field from a subform into a field in the parent grid. The field given by field name (which is to be in the subform) is summed and returned. Only rows related to the given parent row will be summed.
+<br>
+Example:<br> In the accounts voucher, to get the sum of the cost amount and store it in another column in the accounts grid set the expression as follows GetSubTotal({CostAmount}, ActiveRow)</li>
+
+<li><b>RoundedDiff(FieldName, RowNo, RoundTo)</b><br>
+This function will round off the value in the field name to the nearest whole number based on the value given in RoundTo. The difference between the rounded value and the actual value will be returned by this function. If rowno is greater than zero then all the values in the column till Rowno will be cumulated and then rounded.
+
+Example:<br> Consider the amount column in a grid in a TStruct. This needs to be cumulated and rounded to the nearest rupee. The difference has been got into the roundoff field. To do this an expression as below can be defined for the roundoff field
+RoundedDiff({Amount}, -1, 100)
+
+If the cumulation has to be done till active row then the expression would be
+RoundedDiff({Amount}, ActiveRow-1, 100)</pre>
+</li>
+
+<li><b>SetSystemVar(Varname, Value)</b><br>
+Any of the system vars can be changed from a TStruct. This can be done by using the SetSystemVar function.</li>
+
+<li><b>SQLPost(SQLText, Target Transid, GroupField, PrimaryField,SQLName:String)</b><br>
+SQLPost is an Axpert function.
+The syntax for this function is given below.
+SQLPost(SQLText, Target Transid, GroupField, PrimaryField,SQLName:String).</li>
+
+</ol>
+
+<h2>General Functions</h2>
+
+<ol>
+
+<li><b>Trim(Value)</b><br>
+Returns a trimmed value of the given string. Example: Trim({ ABC }) returns ABC<br>
+</li>
+
+<li><b>Getinteger(Value :numeric)</b><br>
+Returns a trimmed value of the given string. Example: Trim({ ABC }) returns ABC</li>
+
+<li><b>GetLength(value : string)</b><br>
+Returns the length of the string. Example: GetLength({xyz}) returns 3</li>
+
+<li><b> FindAndReplace(S, FindWhat, ReplaceWith: String)</b><br>
+Finds the string given by FindWhat & replaces it with ReplaceWith in String S & returns the new string. Example: FindAndReplace({xxxyyyzzz}, {xxx}, {aa}) returns aayyyzz.</li>
+
+<li><b>FormatAmount(Value,DecLen:numeric,withComma,MillionRep,NegativeRep,PositiveRep:String)</b><br>
+Formats numeric values.</li>
+
+<li><b>FormatAccAmount(Value,DecLen:numeric, withComma, MillionRep, ALIE, Rep :String)</b><br>
+This will format the number given in the Value parameter.
+
+DecLen is a number of decimals<br>
+
+WithComma – if {T} will insert commas<br>
+MillionRep – if {T} will insert commas as it is in a million system<br>
+NegativeRep – if {br} then shows negative amounts within parenthesis else appends the given string to the negative number<br>
+
+PositiveRep – if {br} then shows negative amounts within parenthesis else appends the given string to the positive number<br>
+
+Example:<br>
+FormatAmount(100000, 2, {F}, {br}, {}) -> 1,00,000.00<br>
+FormatAmount(-100000, 2, {F}, {br}, {}) -> (1,00,000.00)<br>
+FormatAmount(100000, 2, {F}, {Cr}, {}) -> 1,00,000.00 Cr<br>
+FormatAmount(100000, 2, {T}, {}, {Db}) -> 100,000.00 Db</li>
+
+
+<li><b>FormatValue(value, DecLen numeric; ApplyCommas,MillionRep: String) :</b> <br>
+   Format the given numeric
+value & returns a formatted string.
+
+DecLen – specifies the number digits after decimal in the result.
+
+WithComma – if {T} will insert commas.
+
+MillionRep – if {T} will insert commas as it is in a million system.
+
+Example:
+FormatValue(100000, 2, {F}, {F}) -> 100000.00
+FormatValue(100000, 2, {T}, {F}) -> 1,00,000.00
+FormatValue(100000, 2, {T}, {T}) -> 100,000.00
+<li><b>LeftPad(S: String; MaxLength: integer; c: Char)</b> <br>
+Pads the given string S to the left to make the length of the string equal to MaxLength. The character that is padded is given in c.
+
+Example: LeftPad('abc', 5, 'x') -> ‘xxabc’</li>
+<li><b>Pad(S: String; MaxLength: integer; c: Char)</b><br>
+Pads the string S to the right with the character given in C.
+Example: Pad('abc', 5, 'x') -> ‘abcxx’</li>
+
+<li><b>Upper(Str : String)</b> / <b> Lower(Str : String)</b><br>
+Case conversion.</li>
+
+<li><b>DTOC(PDate : TDateTime)</b> / <b>CTOD(PDate : String)</b><br>
+Converts a Datetime to String.</li>
+
+<li><b>CMonthYear(Dt : TDateTime)</b><br>
+Returns the character month on the given date.
+Example: CMonthYear('01/04/2004') -> April</li>
+
+<li><b>Rnd(Amount, RoundTo : Numeric)</b><br>
+Rounds off the given amount to the nearest given RoundTo figure. The RoundTo could be 100 to round off the amount to the nearest 100.
+If RoundTo is 50, the amount will be rounded to the nearest 50. This could be useful to roundoff amounts to the nearest rupee or nearest 50 paise etc.
+<br>
+Example:<br>
+Rnd(100.20, 50) -> 100.00<br>
+Rnd(100.45, 50) -> 100.50<br>
+Rnd(100.65, 50) - > 100.50<br>
+Rnd(100.20, 100) -> 100.00<br>
+Rnd(100.65, 100) -> 101.00</li>
+
+<li><b>Stuff(Str1,Str2 : String; P : Numeric)</b><br>
+Inserts the str2 into str1 at position p.
+<br>
+Example:<br>
+Stuff({abcd}, {x}, 2) -> axbcd<br>
+Stuff({abcd}, {}, 2) -> acd<br>
+Stuff({abcd}, {xyz}, 2) -> axyzbcd</li>
+
+<li><b>Round(Num , Decimals:Numeric)</b><br>
+Rounds the given number to given decimals.
+<br>
+Example:<br>
+Round(100.334,2) -> 100.33<br>
+Round(100.337,2) -> 100.34</li>
+
+<li><b> IIF(Expression, True_Result, False_Result : String)</b><br>
+Evaluate the expression. If the expression returns True, then the True_result is returned else the false_result is returned.
+<br>
+Example:<br>
+iif(10>5, {Greater}, {Lesser}) -> Greater<br>
+iif((10-6)>5, {Greater}, {Lesser}) -> Lesser<br>
+iif(10 < 5, {Lesser 1}, iif(10 < 11, {Greater 2}, {Lesser 2})) -> Greater 2<br>
+iif(10 < 5, {Lesser 1}, iif(10 > 11, {Greater 2}, {Lesser 2})) -> Lesser 2<br>
+iif((10-6) < 5, {Lesser 1}, iif(10 > 11, {Greater 2}, {Lesser 2})) -> Lesser 1</li>
+
+<li><b>AmtWord(Amount : Numeric)</b><br>
+Converts the given amount to words.<br>
+Example: AmtWord(1356.50) -> One thousand three hundred and fifty-six and paise fifty only.</li>
+
+<li><b>CurrAmtWord(Amount : Numeric, Currency, SubCurrency, InMillions: string, Decimals :integer)</b><br>
+Converts the given amount to words as per the specification.
+<br>
+Currency – Name of the currency to convert to.
+<br>
+SubCurrency – Name of the sub currency<br>
+InMillions – {T} if amount should be in millions.<br>
+<br>
+Decimals – number of decimal digits in the amount.<br>
+
+Example:<br>
+CurrAmtword(1200000, {Dollars}, {Cents}, {T}, 2) -> One million two hundred thousand only.<br>
+CurrAmtword(1200000, {Rupees}, {Paise}, {T}, 2) -> Twelve lacs only.</li>
+
+<li><b>Val(Num:String)</b> / <b>Str()</b><br>
+Converts the given string to numeric. Val({123}) will be 123.</li>
+
+<li><b> Str(Num :Numeric)</b><br>
+Converts the given number to a string. Str(123) will be 123.
+<li><b>SubStr(S:string;posn,Num:numeric)</b><br>
+Returns num characters from Posn in the string S. Example: Substr({123Abc}, 4, 3) -> Abc</li>
+
+<li><b>AddToDate(Dt:Date;Num:numeric)</b><br>
+Adds the Num to Dt<br>
+
+Example: AddToDate(Ctod({01/04/2005}, 10) -> 10/04/2005</li>
+
+<li><b>MandY(PDate : Date)</b><br>
+RReturns the month & year on the given date.
+<br>
+Example:<br>
+MandY({01/04/2005}) -> 200504<br>
+MandY({01/10/2006}) -> 200610</li>
+
+<li><b>HashChar(S:String)</b><br>
+Returns the sum of byte values in the string s.</li>
+
+<li><b>DaysElapsed(D1,D2:Date)</b><br>
+Returns the difference in dates between d2 & d1.
+<br>
+Example: DaysElapsed({01/04/2005},{10/04/2005}) -> 10</li>
+
+<li><b>TimeElapsed(T1,T2:String)</b><br>
+Returns the difference in terms of seconds between t1 & t1.
+<br>
+“Example:” TimeElapsed({01/04/2004 12:00:00 PM}, {02/04/2004 12:00:00 PM}) -> 24.00</li>
+
+<li><b>AddToMonth(D:Date; N:numeric)</b><br>
+Adds the number to the month in the date.
+<br>
+Example:
+AddToMonth({01/04/2004}, 10) -> 2
+AddToMonth({01/02/2004}, 5) -> 9</li>
+
+<li><b>LastDayOfMonth(D:Date)</b><br>
+Returns the last day of the month on the given date.
+<br>
+Example:<br>
+LastDayOfMonth({01/01/2004}) -> 31<br>
+LastDayOfMonth({01/02/2000}) -> 29<br>
+LastDayOfMonth({01/02/2001}) -> 28</li>
+
+<li><b>MakeDate(d, m, y)</b><br>
+Converts the given year, month, day to date.
+<br>
+Example: MakeDate(2001, 1, 12) -> 12/01/2001</li>
+
+<li><b>ValidEncodeDate(year, month, day:numeric)</b><br>
+Converts the given year, month, day to date. After converting it to date it validates and adjusts to the last date of the month.
+<br>
+Example:<br>
+ValidEncodeDate(2001, 1, 12) -> 12/01/2001<br>
+ValidEncodeDate(2001, 2, 30) -> 28/02/2000<br>
+ValidEncodeDate(2000, 2, 30) -> 29/02/2000</li>
+
+<li><b>IsEmptyValue(Value, DataType:String)</b><br>
+Returns T if the given value is empty. For a numeric type 0 is not considered as an empty value. Only or ‘null’ is considered as an empty value.</li>
+
+<li><b>Eval(Expr:String)</b><br>
+Evaluates the expression and gives the result.
+<br>
+Example: Eval(s) -> evaluates the expression stored in S.<br>
+If S contains “A+B”. If A is 5 & B is 10 the result of the eval will be 15.</li>
+
+<li><b>Lpad(S: String;Width: integer;padChar: Char)</b><br>
+
+Same as LeftPad.
+
+<li><b> Rpad(S: String;Width: integer;padChar: Char)</b><br>
+
+Same as RightPad.
+
+<li><b> Power(Num, Power:Numeric)</b><br>
+
+Multiplies the Num by itself power times.
+
+Example: Power(2, 5) -> 32.
+
+<li><b> GetMod(Num, Divisor : Numeric)</b><br>
+
+Returns the remainder after dividing num by divisor.
+Example: GetMod(10/3) -> 1
+
+<li><b>ISEmpty(Value)</b><br>
+
+Returns T if the value is empty.
+
+<li><b>Date()</b><br>
+
+Returns the current date of the local machine.
+
+<li><b>Time()</b><br>
+
+Returns the current time of the local machine.
+
+<li><b>Dayofdate(date)</b><br>
+
+Returns the day in the date.
+
+Example: DayOfDate({01/04/2005}) -> 01
+
+<li><b>Monthofdate(date)</b><br>
+
+Returns the month in the date.
+
+Example: MonthOfDate({01/04/2005}) -> 05
+
+<li><b>Yearofdate(date) : numeric [TStruct/IView]</b><br>
+
+Returns the year in the date.
+
+Example: YearOfDate({01/04/2005}) -> 2005
+
+<li><b> Gen_id(S, N) :</b><br>
+Note: Available on Desktop only
+Returns a unique number. The number will be always globally unique if N=0 else it will be unique for that session in that local machine. S is not used. So send {} as a parameter for S.
+
+<li><b> FormatDateTime(FormatString, DateTime)</b><br>
+
+Formats the given date & time using the format string.
+
+The FormatString could be as given below.
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>String</th>
+      <th>Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>c</td>
+      <td>Displays the date using the ShortDateFormat and time using LongTimeFormat. Time is not shown if midnight.</td>
+    </tr>
+    <tr>
+      <td>d</td>
+      <td>Displays day without leading zero (1-31).</td>
+    </tr>
+    <tr>
+      <td>dd</td>
+      <td>Displays day with leading zero (01-31).</td>
+    </tr>
+    <tr>
+      <td>ddd</td>
+      <td>Displays abbreviated day (Sun-Sat).</td>
+    </tr>
+    <tr>
+      <td>dddd</td>
+      <td>Displays full day name (Sunday-Saturday).</td>
+    </tr>
+    <tr>
+      <td>ddddd</td>
+      <td>Displays date using ShortDateFormat.</td>
+    </tr>
+    <tr>
+      <td>dddddd</td>
+      <td>Displays date using LongDateFormat.</td>
+    </tr>
+    <tr>
+      <td>e</td>
+      <td>Displays year in current era without leading zero (specific locales).</td>
+    </tr>
+    <tr>
+      <td>ee</td>
+      <td>Displays year in current era with leading zero (specific locales).</td>
+    </tr>
+    <tr>
+      <td>g</td>
+      <td>Displays era abbreviation (specific locales).</td>
+    </tr>
+    <tr>
+      <td>gg</td>
+      <td>Displays full era name (specific locales).</td>
+    </tr>
+    <tr>
+      <td>m</td>
+      <td>Displays month without leading zero (1-12) or minute if after h/hh.</td>
+    </tr>
+    <tr>
+      <td>mm</td>
+      <td>Displays month with leading zero (01-12) or minute if after h/hh.</td>
+    </tr>
+    <tr>
+      <td>mmm</td>
+      <td>Displays abbreviated month (Jan-Dec).</td>
+    </tr>
+    <tr>
+      <td>mmmm</td>
+      <td>Displays full month (January-December).</td>
+    </tr>
+    <tr>
+      <td>yy</td>
+      <td>Displays 2-digit year (00-99).</td>
+    </tr>
+    <tr>
+      <td>yyyy</td>
+      <td>Displays 4-digit year.</td>
+    </tr>
+    <tr>
+      <td>h</td>
+      <td>Displays hour without leading zero (0-23).</td>
+    </tr>
+    <tr>
+      <td>hh</td>
+      <td>Displays hour with leading zero (00-23).</td>
+    </tr>
+    <tr>
+      <td>n</td>
+      <td>Displays minute without leading zero (0-59).</td>
+    </tr>
+    <tr>
+      <td>nn</td>
+      <td>Displays minute with leading zero (00-59).</td>
+    </tr>
+    <tr>
+      <td>s</td>
+      <td>Displays second without leading zero (0-59).</td>
+    </tr>
+    <tr>
+      <td>ss</td>
+      <td>Displays second with leading zero (00-59).</td>
+    </tr>
+    <tr>
+      <td>z</td>
+      <td>Displays milliseconds without leading zero (0-999).</td>
+    </tr>
+    <tr>
+      <td>zzz</td>
+      <td>Displays milliseconds with leading zero (000-999).</td>
+    </tr>
+    <tr>
+      <td>t</td>
+      <td>Displays time using ShortTimeFormat.</td>
+    </tr>
+    <tr>
+      <td>tt</td>
+      <td>Displays time using LongTimeFormat.</td>
+    </tr>
+    <tr>
+      <td>am/pm</td>
+      <td>Displays AM/PM based on 12-hour clock.</td>
+    </tr>
+    <tr>
+      <td>a/p</td>
+      <td>Displays a or p based on 12-hour clock.</td>
+    </tr>
+    <tr>
+      <td>ampm</td>
+      <td>Displays AM/PM using system variables.</td>
+    </tr>
+    <tr>
+      <td>/</td>
+      <td>Displays date separator.</td>
+    </tr>
+    <tr>
+      <td>:</td>
+      <td>Displays time separator.</td>
+    </tr>
+    <tr>
+      <td>'xx' / "xx"</td>
+      <td>Displays text as-is without formatting.</td>
+    </tr>
+  </tbody>
+</table>
+<li><b>Trim(S:String)</b><br>
+
+Removes the leading & trailing spaces & special characters from S.
+<br>
+Firesql(SqlName, SQLText)<br>
+Fires the SQL given in SQLText. The SQL result can be accessed in FindRecord & SQLGet functions using the SQLName.
+<br>
+Example:<br>
+FireSQL({SQL1},{Select name, basic from Employees}) – Fires SQL & stores result in SQL1.<br>
+FindRecord({SQL1}, {name}, {Emp-1}) – Finds the record that has name = Emp-1 in SQL1.<br>
+B := SQLGet({SQL1}, {basic}) – Returns the value in the basic column in SQL1 from the current record. So the above 3 statements will get all employee details, finds the record with name = emp1 & returns Emp-1’s basic salary.
+
+<li><b> FindRecord(SQLName, SearchColumn, SearchValue))</b><br>
+
+Finds the row in the SQL result identified by SQLName that has the SearchValue in the SearchColumn.
+<br>
+Example:<br>
+FireSQL({SQL1},{Select name, basic from Employees}) – Fires SQL & stores result in SQL1.<br>
+FindRecord({SQL1}, {name}, {Emp-1}) – Finds the record that has name = Emp-1 in SQL1.<br>
+B := SQLGet({SQL1}, {basic}) – Returns the value in the basic column in SQL1 from the current record.<br>
+So the above 3 statements will get all employee details, finds the record with name = emp1 & returns Emp-1’s basic salary.
+
+<li><b> SQLGet(SQLName, ColumnName)</b><br>
+
+Returns the value of the given ColumnName in the current row in the SQL result identified by SQLName.
+<br>
+Example:<br>
+FireSQL({SQL1},{Select name, basic from Employees}) – Fires SQL & stores result in SQL1.<br>
+FindRecord({SQL1}, {name}, {Emp-1}) – Finds the record that has name = Emp-1 in SQL1.<br>
+B := SQLGet({SQL1}, {basic}) – Returns the value in the basic column in SQL1 from the current record. So the above 3 statements will get all employee details, finds the record with name = emp1 & returns Emp-1’s basic salary.
+
+<li><b> DPImport(FileName)</b><br>
+Note: Available on Desktop only<br>
+This function will import data from a data packet that is stored in a file given by the Filename parameter. This will work just as the import program works.
+
+<li><b> DPExport(DefName, FileName, ExpType, SiteNo)</b><br>
+Note: Available on Desktop only<br>
+This function will export the data into an Ascii file.<br>
+
+DefName – Name of the export definition.<br>
+
+FileName – Name of the ASCII file into which the data should be exported. The format of the export file cannot be changed.<br>
+
+ExpType :
+
+Set ExpType to ‘exportall’ to export all the data from the transactions defined in the database.<br>
+
+Set this to ‘export’ to export only the latest data that has been entered or modified after the last export.<br>
+
+To export data that has been entered/modified after a given date & time, set the date & time to the exptype parameter.
+
+<li><b>FixTree(TransId)</b><br>
+Note: Available on Desktop only<br>
+This function will run the fix tree utility that was introduced in 493. Refer to the 493 release document for info on fix tree utility.
+
+<li><b>PostMDMap(Transid)</b><br>
+
+This function will run the Re-Update MD Map utility that was introduced in 493. Refer to the 493 release document for info on this utility.
+
+<li><b> Repost(Transid, Condstr)</b><br>
+
+This function will run the re-save transaction utility that was introduced in 493. Refer to the 493 release document for info on the utility.
+
+<li><b> Regenerate(Transid)</b><br>
+Note: Available on Desktop only<br>
+This function will run the regenerate transaction utility that was introduced in 493. Refer to the 493 release document for info on the utility.
+
+<li><b> PostGenMap(Transid, GenMaps, ConditionString)</b><br>
+
+This function will run the Post Gen Map utility that was introduced in 493. Refer to the 493 release document for info on the utility. GenMaps is a common delimited string of LinkEntryDocId that needs to be posted.
+
+<li><b>Gettransid(TransDesc)</b><br>
+Note: Available on Desktop only<br>
+Returns the transid of the transaction. Transdesc is the caption for the transaction.
+
+<li><b>GetDelimitedStr(SQLResult, FieldName, Delimiter)</b><br>
+
+This function creates a string from the SQL Result. The values in the given field name will be made into one string delimited with the given Delimiter.
+
+Example: If an SQL result is as follows :
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Col1</th>
+      <th>Col2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>20</td>
+    </tr>
+    <td>C</td>
+      <td>30</td>
+    </tr>
+    </tbody>
+    </table>
+GetDelimitedStr({SQLResult1}, {Col2} ,{,}) -> 10,20,30
+</ol>
+
+<h2>Stock Related Functions</h2>
+
+<ol>
+
+<li><b> GetStockValue(ItemId:numeric, DocDate : Date, IssueQty: numeric, VMethod:Char)</b><br>
+
+All stock-related transactions are stored in the StockValue TStruct. This function will return the value of the quantity issued.
+It will apply the valuation method given by VMethod. Valuation methods could be FIFO or Weighted Average.
+<br>
+<li><b> GetClosingStock(ItemId: numeric; DocDate: Date; VMethod: string):</b><br>
+
+This function returns the closing stock of the given item on the given DocDate using the valuation method given by VMethod. The closing stock will be registered in the following variables:
+<ul>
+<li>Op_StockQty</li>
+<li>Op_StockValue</li>
+<li>Rec_StockQty</li>
+<li>Rec_StockValue</li>
+<li>Iss_StockQty</li>
+<li>Iss_StockValue</li>
+</ul>
+</li>
+
+</ol>
+
+<p>These variables can be used in expressions. These will have the appropriate values after the function is called.</p>
+
+<h2>Default Variables</h2>
+<ul>
+<li>UserName</li>
+<li>UserGroup</li>
+</ul>

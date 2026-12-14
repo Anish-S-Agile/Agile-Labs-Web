@@ -1,0 +1,20 @@
+<p>Select a photo or image field. There can be more than one image field in a form. These are stored in database tables by default.
+The name of the table will be transid+fieldname of image field.</p>
+<p>For example if the form name is “studm” and the image field name is “profile”, the table will be studmprofile. Image fields cannot be used only in grid DC.</p>
+<img src="/assets/developer-guide/images/photos-image-fields/image-1.png">
+<p>In the run site an upload field is provisioned.</p>
+<img src="/assets/developer-guide/images/photos-image-fields/image-2.png">
+<p><b>AxpImagePath</b>is application variables in which the  file path where the photos to be stored are provided. 
+    If these variables are defined, then the images will not be stored in DB tables but in the given path in the given server. 
+    The files will be stored under the transid folder under the given file path. 
+    The file will be named as<b>recordid+fieldname+the file extension.</b> </p>
+<h2>Digital signature</h2>
+<p>To add a field that can accept digital signatures, create an image field with “sig_” prefix. For example
+“sig_fieldname”</p>
+<img src="/assets/developer-guide/images/photos-image-fields/dig-1.png">
+<p>In the run site, a field to insert a signature is provided.</p>
+<img src="/assets/developer-guide/images/photos-image-fields/dig-2.png">
+<p>Click on the icon to add the signature manually. Click on the right mark at the bottom to save the signature
+successfully
+</p>
+<img src="/assets/developer-guide/images/photos-image-fields/dig-3.png">

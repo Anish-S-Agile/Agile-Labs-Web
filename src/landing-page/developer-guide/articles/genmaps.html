@@ -1,0 +1,192 @@
+<p>Genmaps are defined as part of tstructs. These are used to post data into another tstruct/form. The tstruct in which the genmap is defined is called the source tstruct. The tstruct to which data is posted is called the target tstruct. When data is entered in the source form and saved, data is automatically posted into the target tstruct/form. When data is edited, deleted, or canceled in the source, the corresponding changes are applied in the target too.</p>
+    <p>A field in the target may be mapped to a field in the source. So, when a transaction is posted from source to target, the mapped field values are copied from source to target. Not all fields in the target may be mapped. The autogenerate fields, fill fields, expression fields & SQL fields in the target will be auto-populated. The validations in the target will be performed. In case of an exception in the target, the source transaction also will not be saved.</p>
+    <p>Example 1:<br>
+Consider a tstruct that captures details about a customer. In the same application, let us create another form in which all contacts are stored. When a customer is created, the contact person names are posted to the contacts form.</p>
+<h2>Customer form</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Cname</td>
+            <td>Customer Name</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>Simple text field with 250 char width</td>
+        </tr>
+        <tr>
+            <td>City</td>
+            <td>Drop down from city master</td>
+        </tr>
+        <tr>
+            <td>URL</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>ContactPerson</td>
+            <td>Name of the contact person</td>
+        </tr>
+        <tr>
+            <td>CPEmail</td>
+            <td>Contact person email address</td>
+        </tr>
+        <tr>
+            <td>CPMobile</td>
+            <td>Contact person mobile</td>
+        </tr>
+        <tr>
+            <td>CPDesignation</td>
+            <td>Drop down from designation master</td>
+        </tr>
+    </tbody>
+</table>
+<h2>Contact form</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>ContId</td>
+            <td>Autogen number</td>
+        </tr>
+        <tr>
+            <td>ContDate</td>
+            <td>Expr – Date(). This fills today’s date in this field.</td>
+        </tr>
+        <tr>
+            <td>ContactName</td>
+            <td>Name of contact person</td>
+        </tr>
+        <tr>
+            <td>ContactEMail</td>
+            <td>Contact person email address</td>
+        </tr>
+        <tr>
+            <td>ContactMobile</td>
+            <td>Contact person mobile</td>
+        </tr>
+        <tr>
+            <td>OrgName</td>
+            <td>Name of organization</td>
+        </tr>
+        <tr>
+            <td>Desig</td>
+            <td>Designation of the person</td>
+        </tr>
+    </tbody>
+</table>
+<p>Whenever a customer is created a record should be added to the contact form. To, achieve this define a Genmap as below:</p>
+<ul>
+    <li>Name – Post to contact</li>
+    <li>Post type = post one transaction in target</li>
+    <li>Post event = default</li>
+    <li>Map (Target=Source)</li>
+    <li>ContactName = ContactPerson</li>
+    <li>ContactEmail = CPEMail</li>
+    <li>ContactMobile = CPMobile</li>
+    <li>Orgname = CName</li>
+    <li>Desig = CPDesignation.</li>
+</ul>
+<p>The contID and ContDate are automatically filled with appropriate values when a record is posted into contact tstruct.<br>
+<b>NOTE:</b> Genmap Nomenclature<br>
+The genmap is named as “Transid(tstruct name)+ Number”. If the transid id 'eform',for the first genmap in the form, 
+the name will be “tstructID1”. We cannot change the genmap name but can change the genmap caption.
+<p>NOTE: If you have multiple genmaps in a form, set the respective gen map as Active.</p>
+</p>
+<h2>Contents</h2>
+<ol><li>Post multiple records into target</li>
+<li>Control field</li>
+<li>Posting from a grid in source to a grid in target
+</li>
+<li>Group field</li>
+<li>Posting to specific rows</li>
+<li>Mapping constant values</li>
+</ol>
+<h2>Post multiple records into target</h2>
+<p>Select Post one transaction for every row in a grid DC option in Post type property. In this case, for every row in the source selected grid DC, a row will be posted in the target.</p>
+<p>Example 2:</p>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Cname</td>
+            <td>Customer Name</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>Simple text field with 250 char width</td>
+        </tr>
+        <tr>
+            <td>City</td>
+            <td>Drop down from city master</td>
+        </tr>
+        <tr>
+            <td>URL</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>ContactPerson</td>
+            <td>Name of the contact person</td>
+        </tr>
+        <tr>
+            <td>CPEmail</td>
+            <td>Contact person email address</td>
+        </tr>
+        <tr>
+            <td>CPMobile</td>
+            <td>Contact person mobile</td>
+        </tr>
+        <tr>
+            <td>CPDesignation</td>
+            <td>Drop down from designation master</td>
+        </tr>
+    </tbody>
+</table>
+<p>To post one record for every contact person in the DC2 of customer form, set the post type as Post one transaction for every row in DC2. The rest of the Genmap definition will be the same as given in Example 1.</p>
+
+<h2>Control field</h2>
+<p>A control field controls the Genmap posting. This is a field in the source tstruct. The Genmap will be posted only if this field value is T.</p>
+<p>Example 3:</p>
+<p>In Example 2, consider a case when only contact persons whose designations are Manager or General manager are to be posted to the contacts form. To do this, add a field in DC2 named, CanPost. This should be an expression field with :</p>
+<ul><li>iif(CPDesignation={Manager} | CPDesignation={General manager}, {T}, {F}) – This expression will return T if designation is Manager or General manager else it will return F.</li></ul>
+<p>Set this field as control field in the Genmap. So, only rows in the DC2 that have the given designations are posted to the target.</p>
+<p>If customer data is edited and saved in customer form, automatically the changes will be posted to the contacts form. In case the designation is changed to a manager or general manager from any other designation while editing customer data, a new record will be posted to the contacts form. In case a designation is changed from manager to executive while editing customer data, the already posted record in the contacts form will be deleted.</p>
+<p>To enable the control field posting of data, create a control field definition with a simple text field type.</p>
+<img src="/assets/developer-guide/images/genmaps/genmap.png">
+<p>On creation, go to the genmap and set the target and source fields along with the control field and save the structure.</p>
+<p>Go to the run site and make an entry specifying the control field.</p>
+<p>Now, go to the target form and check the entries.</p>
+<h2>Posting from a grid in source to a grid in target</h2>
+<p>Consider a tstruct that has a grid and the target transaction also has a grid. Set the post type to Post one transaction in target. Map grid fields in target to grid fields in source. Set the target row as zero for all grid fields. In this case, one transaction is posted in target for every record in the source. Every row in grid DC in the source is added as a row to the grid DC in the target. A grid field in the target may be assigned to a non-grid field in the source too. Grid fields in target cannot be mapped to fields from 2 different grid DCs in the source.</p>
+<h2>Group field</h2>
+<p>This is used when data from a grid DC in the source is posted into grid DC in the target. When a group field is set, the rows are grouped based on the value in the group column. For each group, a row is added to the grid DC in the target. Numeric fields that are mapped from source grid to target grid are cumulated group-wise and posted into the target grid.</p>
+<h2>Posting to specific rows</h2>
+<p>There may be a need when a grid in the target tstruct should be filled with a fixed set of rows, The data may need to be posted from the source into a grid that is expected to have a prefixed number of rows. In this case, for each cell, the target grid can be addressed by selecting the target field and setting a target row. When Genmap posts data into the target the rows are added as defined in the map.</p>
+<h2>Mapping constant values</h2>
+<p>Some fields or cells in the target may need to be filled with static values. The values are hardcoded in Genmap. 
+    This can be done by selecting value in the source field. Enter the static value to be assigned in the Source value in the map.</p>
+<img src="/assets/developer-guide/images/genmaps/mapping-constant-values.png">
+<p>Use %grid value when assigning a value to a grid field in target in the case when rows from a source grid are copied. Use $ID in case a hardcoded recordid value is to be assigned to a normalized drop-down field in the target.<br>
+The mapping of constant values functionality may be better achieved by setting the constant value in a field in the source using an expression and assigning this field to the target.</p>

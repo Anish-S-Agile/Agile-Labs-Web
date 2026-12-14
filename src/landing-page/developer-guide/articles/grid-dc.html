@@ -1,0 +1,32 @@
+<p> Grid DC/ frames are the frames in which data is accepted as a table. Each field that is created in a grid DC is shown as a column 
+    in a table in this frame. A database table is created for a grid DC as in a normal DC. Each row that is entered in the form in this
+     DC is stored as a row in the DC table. That means, there may be many rows in a grid DC table for data entered in a form. 
+     The non-grid DC tables will have only one record for every form of data. Hence, a one-to-many relationship is established between 
+     the primary table and the grid table.<br>
+Example:</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Grid-DC.png">
+<h2>Boolean DC</h2>
+<p>New property named as 'BooleanDC' was introduced for a DC. This property cannot be set for the primary DC. It can be used on the 
+  other DCs in a form</p>
+
+<p>Note: If any dc is set as BooleanDC, those DCs can be expanded/collapsed by using the switch button. For BooleanDC's an additional property named as 'default state' to set the expand/collapse during the form load. For example, while creating use either of the options and save the structure.
+</p>
+<img src="/assets/developer-guide/images/grid-dc/dc-5.png">
+
+<p>In the run site it will be displayed as shown</p>
+<img src="/assets/developer-guide/images/grid-dc/dc-6.png">
+<p>Boolean DC value can be fetched and stored in the DB by using the prenamed field as 'axp_dcstate' in primary DC.
+
+For Ex.: In a form containing 3 dc's and a second DC is collapsed during the save, then the axp_dcstate field value will be stored as 'TFT'
+A new function 'GetDcState({dcname})' is introduced in parse to get the current state of a particular DC. The function will return T/F based on DC Expand/Collapse state.
+Ex.: iif(GetDcState({dc2})<br>AxDcCollapse({dc2})<br>AxDcExpand({dc2}))</p>
+<p>The functions like AxDCExpand, AxDcCollpase will be described in later sections.</p>
+
+    <h2>Display Total    </h2>
+
+<p>A checkbox named "Display Total" is available for numeric fields in a Grid DC. When this option is enabled, 
+    the total of the field values will be displayed in the Grid DC footer during runtime. By default, this checkbox is set to false.</p>
+    <P>For example, to display the total amount payable , select the "Display Total" checkbox.</P>
+<img src="/assets/developer-guide/images/grid-dc/dc-7.png">
+<p>Total of the amount field values at runtime.</p>
+<img src="/assets/developer-guide/images/grid-dc/dc-8.png">

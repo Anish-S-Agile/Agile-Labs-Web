@@ -1,0 +1,152 @@
+<ol>
+  <li>Introduction</li>
+<li>Possibilities with Axpert</li>
+<li>Main components in Axpert</li>
+<li>Understanding the concept behind Axpert</li>
+</ol>
+<h2>Introduction</h2>
+
+<p>
+Axpert is a widely used low code application platform across many countries. 
+Apps are created using Axpert, just by defining the data structures. 
+There is no need to write programs in multiple layers.
+Agile owns the patent for this concept behind Axpert. 
+</p>
+
+<p>
+Axpert is best suited for requirements that are data-centric with complex 
+processes that need to manage large volumes of data and integrate with other applications.
+</p>
+
+<p>Whether you’re an experienced developer or someone with little to no coding background, 
+  Axpert provides a versatile and user-friendly environment to create robust applications with ease.
+</p>
+<p>
+  For developers seeking to streamline their workflows and accelerate the development cycle, Axpert offers a comprehensive set of tools and features. With its low-code capabilities, seasoned developers can leverage pre-built components, templates, and reusable modules to expedite development, 
+  allowing them to focus on more complex and business-critical aspects of their applications.
+</p>
+<p>
+  Novice developers, on the other hand, benefit from Axpert’s no-code approach, eliminating the need for extensive coding knowledge. The platform employs intuitive drag-and-drop interfaces, visual design elements, and simple configuration options, enabling individuals with limited coding experience to participate actively in the development process.
+</p>
+
+<h2>
+  Possibilities with Axpert
+</h2>
+<p>Axpert apps can be used on Windows Desktop, Browsers as web applications, and on mobile devices. Axpert apps can be deployed on remote locations with automatic data synchronization.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/1.jpg" width="800">
+</p>
+
+<h2>Main components in Axpert</h2>
+<p>
+Axpert apps are built by defining forms, reports, lists, widgets, and writing scripts to achieve some complex tasks. The various utilities and tools that are packed with Axpert development environment enable users to create enterprise-class apps on the fly.
+The main components in Axpert developer site are:</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/agile22.png" width="800">
+</p>
+
+<p>You can download Axpert from www.developer.agile-labs.com and install on-premise or on your private cloud. 
+To install Axpert on-premise, follow the instructions provided in the installation & configuration section. 
+This may take several hours.</p>
+
+<p>When Axpert is installed in a server or a cluster of servers, it is called an Axpert Instance (AxIns).</p>
+
+<p>For each application that is to be developed & deployed on Axpert, you should create an AxpertAppschema (AxAS). The data and metadata that are related to the application are stored in the schema.
+</p>
+<p>
+Axpert is already installed & configured on www.AgileCloud.biz. This is a shared Axpert Instance on the cloud. You can build and host applications on this cloud for your customers. You may also choose to build Axpert apps on AgileCloud and deploy it on-premise too.
+</p>
+<h2>Understanding the concept behind Axpert</h2>
+<p>The basic building block of Axpert is called a transaction structure. A transaction structure (tstruct) is a collection of data elements along with business rules. To develop apps on Axpert, the core entities are identified and represented as transaction structures.
+</p>
+
+<p>
+A data element is described by its basic attributes (like type, width, etc..), the rule to populate, and rule to validate. A collection of such data elements become a structure. Data flow from one structure to another is created as maps. The maps are created by connecting data elements in the source structure to the target structure. Special logic that needs to be attached along with data may be attached using Axpert scripts or database procedures and functions. Axpert supports Oracle, MySQL, PostgreSql& MS SQL databases.
+</p>
+
+<p>
+For example, in a CRM application, the core entities are prospects, salesperson, customer master & daily activities. In a procure to pay cycle; supplier master, item master, rate contract, purchase request, purchase order, GRN, supplier bills are some of the major tstructs. In a time-sheet application; employee, project master, timesheet, tasks, project milestones are some major tstructs.
+</p>
+<p>
+The structures are created in Axpert through the developer site. The rest are managed by Axpert run time site. These structures can be accessed as a form in Axpert. In other words, all forms in Axpert are created as tstructs. Once a structure is created, the underlying database tables are automatically created to store the data. Axpert also manages all table relationships and referential integrities.
+</p>
+<p>
+Axpert core layer is a collection of APIs that provide services around a tstruct. It consists of API for saving data into structures, listing data from structures, searching, getting the menu, managing workflow, data flow, data import, data export, script execution, etc.
+</p>
+<p>
+Axpert UI layer provides a standard user interface for accessing tstructs as forms, lists, menus, widgets, wizards, data import & export features, user and access control management, and workflow configuration.
+</p>
+<p>
+Axpert is not a code generator. It has a standard set of APIs that read and execute the logic defined in structures. For example, there is one API called to submit. With this, you will be able to submit data into any structure or form. Therefore, functionalities created in Axpert are available as API that can be consumed by third-party applications. There is no need to write programs or do any additional activity to publish the functionality as web or REST services.
+
+</p>
+<h2>Why this portal</h2>
+
+<p>
+This developer portal serves as the central place for official Axpert documentation,
+learning resources and technical guidance. It is designed to help developers understand
+how to use the platform effectively and build applications using its low-code architecture.
+</p>
+
+<p>
+The portal consolidates important platform information such as development concepts,
+API usage, implementation patterns and best practices so that developers can quickly
+find the information they need while working on Axpert applications.
+</p>
+<h2>What you will find here</h2>
+
+<ul>
+  <li>Overview of the Axpert platform architecture</li>
+  <li>Guides for designing applications using TStruct and IView</li>
+  <li>Axpert API references and integration examples</li>
+  <li>HTML plugin development and UI customization</li>
+  <li>Release notes and version updates</li>
+  <li>Implementation guidance and best practices</li>
+</ul>
+
+<h2>Recommended learning path</h2>
+
+<p>
+If you are new to Axpert development, we recommend following the learning path below.
+This will help you understand the platform gradually before moving to advanced
+customization and integration topics.
+</p>
+
+<ol>
+  <li>
+    <strong>Platform Basics</strong>  
+    Understand how the Axpert platform works and how applications are structured.
+  </li>
+
+  <li>
+    <strong>TStruct Design</strong>  
+    Learn how to define data structures and business logic using TStruct.
+  </li>
+
+  <li>
+    <strong>IView Configuration</strong>  
+    Understand how to design reports, dashboards and data views.
+  </li>
+
+  <li>
+    <strong>Axpert APIs</strong>  
+    Learn how to interact with the platform programmatically using APIs.
+  </li>
+
+  <li>
+    <strong>HTML Plugin Development</strong>  
+    Extend the user interface using custom HTML, CSS and JavaScript plugins.
+  </li>
+</ol>
+
+<h2>Who should use this guide</h2>
+
+<p>
+This documentation is intended for developers, system architects and technical consultants
+who are building applications on the Axpert platform. It can also help solution designers
+and business analysts understand how applications are structured within the platform.
+</p>
+
+<p>
+Whether you are creating a new application or extending an existing implementation,
+this guide will help you understand the platform concepts, development workflow and
+recommended implementation practices.
+</p>

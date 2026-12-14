@@ -1,0 +1,102 @@
+<p>Drop-down fields show a list of choices for users to select. The drop-down values can have 3 different sources:
+It may be from a list of values, from a field in another form or an SQL result, OR the data source can be chosen in the Data panel 
+in the properties section.</p>
+<p>Here is the video tutorial on Drop Down Fields</p><br>
+  <div class="videoid">
+<iframe width="500"
+    height="250"
+    src="https://www.youtube.com/embed/izYUs5BK1n0"
+    title="Axpert Tutorial"
+    frameborder="0"
+    allowfullscreen>
+</iframe>
+</div>
+
+<h2>Contents</h2>
+<ol>
+    <li>Select from List</li>
+    <li>Select from Form
+        <ul>
+        <li>Save normalized</li>
+        </ul>
+    </li>
+    <li>Select from API</li>
+    <li>Select from SQL</li>
+    <li>Drop down fields with the capability to add</li>
+    <li>Auto select in drop-down</li>
+    <li>Refresh on Save</li>
+    <li>Fill fields</li>
+    <li>Multiselect fields</li>
+    <li>Try Out
+ 
+</li>
+</ol>
+<h2>Select from List</h2>
+<p>Choose the “Select from Form” option to create a drop-down field that will list data from a field in another form, as drop-down values</p>
+<img src="https://developer.agile-labs.com/guide/images/4/48/Select_from_list.PNG">
+<h2>Select from Form</h2>
+<p>Choose the “Select from Form” option to create a drop-down field that will list data from a field in another form, as drop-down values</p>
+<img src="https://developer.agile-labs.com/guide/images/e/e8/Select_from_form.PNG">
+<p>Example: Consider a user login form with a drop-down field to select the user to whom the login is to be assigned. The drop-down should list the names of users from User Master. Add a drop-down field; choose the “Select from Form” option. Choose the User Login in the “Data source form” field. The fields in the User Login form will be listed in the “Data source field”. Choose the “axusername” in this field. Axpert automatically frames an SQL & displays it in the SQL text.</p>
+<h2>Save normalized</h2>
+<p>Notice that the SQL framed by Axpert in a “Select from Form” case has 2 columns. The first column is the recordid of the source table and the second is the data source column. The drop-down values are listed in run time from the data source column in the SQL statement. If Save Normalized is enabled while saving, the recordid is stored instead of the value.</p>
+<h2>Select from API</h2>
+<p>Choose the “Select from API” option to create a drop-down field that fetches data from an API.</p>
+<img src="https://developer.agile-labs.com/guide/images/a/ac/Select_API.PNG">
+<p>Consider you want data from another application that needs to be linked to a particular field. Create an API definition for the field by
+inserting the URL and response string. If you do not have the URL, generate it using the Get Axpert API option. Once an API definition is
+created, it will be available in the API Name dropdown. Select the API and proceed with the execution.</p>
+<h2>Select from SQL</h2>
+<p>This is a critical feature to implement many business rules. This may also be used to write complex logic as SQL functions and get the result into this field.</p>
+<img src="https://developer.agile-labs.com/guide/images/a/a2/Select_from_SQL.PNG">
+<p>Choose the “Select from SQL” option to create a drop-down field that will list the values returned by an SQL statement as drop-down values. Enter the SQL statement in the “SQL text” field. The first column in the SQL result will be listed as drop-down values.
+The pop-out button at the right top corner of this field will open a full Database console. This can be used to inspect all the DB objects, create SQL functions, procedures, triggers, indexes, etc. The SQL result can be executed to check out the result of the SQL statement.
+In case, instead of storing the drop-down value in this field in run time, the recordid of the source table has to be stored (save normalized), the first column in the SQL should be the recordid and the second field should be the data source field. The Save Normalized check box should be ticked.</p>
+
+<h2>Drop down fields with the capability to add</h2>
+<p>Dropdowns may be listing data from other forms. If the required value is not found in the drop-down at run time, users may need an option to add. That means, data should be added to a master form. Select the form name in the master “property”. At run time, the drop-down will have a link to add a new value. With the click of this option, the form (that is set in the master property) will be opened in a new mode. On submission of the data, the drop-down list will be refreshed and the new value will be listed in the drop-down.</p>
+<h2>Auto select in drop-down</h2>
+<p>Consider a requirement in an application that has a drop-down field. The value in the drop-down field should be auto-selected if there is only one drop-down value. If there is more than one drop-down value, the user will choose from the drop-down.</p>
+<img src="https://developer.agile-labs.com/guide/images/1/13/Autoselect.PNG">
+<p>Tick Auto select in the developer mode, to enable this functionality. Enabling this without proper need will reduce the performance of the end application. So, this feature should be used only if this functionality is an absolute necessity.</p>
+<h2>Refresh on Save</h2>
+<p>The drop-down values may change after saving data in the form. Set this option for such needs. On saving the data in the form the drop-down values of such a field will be fetched from the database. Enabling this without proper need will reduce the performance of the end application. So, this feature should be used only if this functionality is an absolute necessity.
+</p>
+<img src="https://developer.agile-labs.com/guide/images/d/d2/Refresh_on_save.PNG">
+<p>Example: Consider a task allocation form with fields:</p>
+<ul><li>Task Name – Dropdown from Tasks Form. The drop-down field SQL has a where TaskForms.Status=’New’.</li>
+<li>Assign to – Dropdown from employee master.</li></ul>
+<p>On saving data to this form, the status field in the task form is updated with Assigned. So, when new data is entered after saving, the task name drop-down values should be refreshed.</p>
+<h2>Fill fields</h2>
+<p>Fill fields are associated with drop-down fields. The SQL in a drop-down field may have many columns. The columns in the SQL, other than the recordid column and the data source column, may be mapped to a fill-field in this tstruct. The column in the SQL that is mapped to a fill-field is called the source column. At run time, when the user selects a value in a drop-down, the value from the source column of the selected row is populated into the fill-field.</p>
+<p><b>To define a fill-field:</b></p>
+<p>1. Add a text or numeric or date field.</p>
+<img src="https://developer.agile-labs.com/guide/images/6/6e/Add_a_text_field.PNG">
+<p>2. Select Mode of entry as “Fill”.</p>
+<img src="https://developer.agile-labs.com/guide/images/4/43/Mode_of_entry_as_fill.PNG">
+<p>3. Select the associated drop-down field name in the “master” property.</p>
+<img src=" https://developer.agile-labs.com/guide/images/0/09/Master_and_source_preperty.PNG">
+<p>4. Select the source column from SQL in the “Source” property.</p>
+<p>For example, consider a form that contains 2 fields viz. EmployeeName & EmpGender. The employee name is a drop-down field in which the user may choose an employee name from the master. The SQL in the employee name field should contain the gender column from the Employee Master. Add a short text field for EmpGender. Select the mode of entry as “Fill”. Select “EmployeeName” in the master property & ‘Gender’ in the source property.</p>
+<h2>Multiselect fields</h2>
+<p>A multi-select field is the same as a drop-down field from a source SQL. The only difference is that a user can select one or more values. The selected values will be stored comma-separated in the field.</p>
+<p>Consider a case where the user has to select one element from across multiple groups. That is, first a set of choices are listed for selection. On selection, the next set of choices is listed. Then the next set of choices and so on.</p>
+<img src="https://developer.agile-labs.com/guide/images/6/62/Multiselect_fields.PNG">
+<p>Consider a drop-down in which the user has to select a color, a style, and a size. The SQL should result as below. The GroupBy, GroupOrder, Selected & Rule should be columns in the SQL. In this sample result given below, first, the dropdown will show all the colors. Then the styles will be listed, then the sizes will be listed.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/multiselect-8.png">
+<p>Users can choose one after another in the same field. The group order column specifies the order in which the choices have to be listed. ‘T’ in the Selected column, auto-select the value into the field by default. The Rule string has one position for each set of choices. M in this string stands for Mandatory. If a particular group is set as mandatory, then the user will have to choose at least one value in this group.</p>
+<p>For example, create a multiselect form to manage the details of an employee.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/multiselect-2.png">
+<p>create another form to select the employee details and use SQL to map the previously created form</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/multiselect-3-1024x419.png">
+<p>Go to run site and insert values in the fields created.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/multiselect-4.png">
+<p>
+The list view of the values inserted</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/multiselect-5-1024x343.png">
+<p>Find the employee multiselect form and choose the input from the drop down</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Multiselect-7-768x314.png">
+<h2>Try Out</h2>
+<p>In the employee form, try choosing the department of the individual from the dropdown list. The list should have all the departments in the company as options. Next, try selecting the employee’s department from the department master form. Enter appropriate data source and filed names while selecting from the form. Get the name of the manager the employee is reporting to by using SQL query. An employee can have more than one Qualification, enter the qualification of the employee using the multi-select option.</p>
+<p>Please save the form after completion!</p>
+<p>Note:The Department master has fields like dept code, Department name, role, etc.</p>

@@ -1,0 +1,94 @@
+<p>This is a map in a tstruct/form that is used to populate an SQL result into a grid DC. Every row in the SQL result will be added as 
+        a row in the grid DC. The column values will be from the SQL named as the source column will be mapped to the fields in the grid 
+        DC.  Use the Fill Gird option under “Add” section of form in the left menu drill down to create a fill-grid map.
+        The fill-grid caption is shown as an option in run-time for users to choose to execute the fill-grid. 
+        The fill grid option will be available as an option at the top of the grid DC.</p>
+    <p>Select the DC into which the SQL result should be populated in the “Target DC” property. Enter the source SQL in that property. 
+        The SQL may use any field before the Target DC as parameters. Map the columns in the SQL to the fields in the target DC in the 
+        Map Details DC.</p>
+    <h2>Contents</h2>
+    <ol>
+        <li>Multiselect property
+        </li>
+        <li>Auto show & Add Rows property
+            <ul><li>2.1 Validate property</li>
+            <li>2.2 Execute on save property</li>
+        <li>2.1 Firm Bind</li>
+    <li>2.3 Fill a grid DC from another grid DC</li></ul>
+        </li>
+        <li>Grouping field</li>
+        <li>Try Out</li>
+    </ol>
+    <h2>Multiselect property</h2>
+    <P>User may need only selected rows from the SQL result to be populated in the grid. Set this property to true for this use case. At run time a popup window will be shown that lists all the rows from the SQL result.</P>
+    <img src="/assets/developer-guide/images/fill-grid/fill-grid-1.png">
+    <p>Users may choose rows and selected rows will be populated into the target grid DC. Users may choose rows in the popup window by either clicking or double-clicking. This option can be selected in the Select On property.</p>
+    <p>The footer string property may be used to provide a string that has field names from the tstruct embedded in it. 
+        The fields should be prefixed with a colon.<img src="/assets/developer-guide/images/fill-grid/fill-grid-14-2.png">
+         At run time, this string will be displayed after replacing the fields with actual values.
+          This will be displayed at the bottom of the selection window.<img src="/assets/developer-guide/images/fill-grid/fill-grid-14-1.png">
+        </p>
+    <h2>Auto show & Add Rows property</h2>
+    <p>The fill grid will be auto executed without the user having to click on the fill grid option, if auto show is checked.<br>
+<b>Add Rows Options in Grid</b><br>
+When configuring Add Rows in a grid, the following options determine how data is inserted into the grid:
+<br>
+1. Add only when grid is empty<br>
+
+This option adds rows to the grid only if the grid does not contain any data.<br>
+
+2. Initialize grid and add<br>
+
+This option clears all existing rows in the grid and then adds new rows.
+
+<br>
+3. Append rows to grid<br>
+
+This option adds new rows to the existing data in the grid without removing the current rows.<br>
+         Fill grid will auto execute based on the selection in the Add rows property.<img src="/assets/developer-guide/images/fill-grid/fill-grid-a1.png">
+</p>
+
+<h2>Validate property</h2>
+<p>Check the Validate property to validate the values that are populated in each field in the target DC when the fill grid is executed at run time.</p>
+<p>Define a validation expression in the respective field.</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-3.png">
+<p>
+Select the validate option in the fill grid definition and save the structure</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-4.png">
+<p>In the run site, enter data in the form which will be validated based on the user-defined expression.<br>
+For example, for the above-defined expression, an error message is displayed if the year is not 2022</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-5.png">
+<p>On successful validation a message is displayed as shown</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-6.png">
+<h2>Execute on save property</h2>
+<p>A fill grid executes only when user focuses on the target DC or clicks on the fill grid option. In case the form data is saved without focusing on target DC or clicking on the option, then the fill grid can be executed while saving. Check this property to enable this functionality.</p>
+<p>Select the Execute on Save option in fill grid definition and save the structure.</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-7.png">
+<p>Go to the run site and insert a form entry and submit the data.</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-8.png">
+<p>
+On data submission, view the data entry from the list view. The new entry will be recorded in the fillgrid.</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-9.png">
+<h2>Firm Bind</h2>
+<p>This option in the fill grid will allow you to refresh data and display the selection of new entries in the run time.</p>
+<p>Check the Firm Bind property to auto-execute the filled grid in case the SQL parameter field values are changed. For example, consider a form that fills the pending tasks of a selected employee. The pending tasks are brought by an SQL to which the employee name is passed as a parameter. The employee name could be a drop-down field in the form. When the employee name is changed in the form, 
+    the grid will be auto refreshed with tasks of a selected employee when Firm Bind property is checked.</p>
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-10.png">
+<p>For example, On the run site, when an employee name is selected corresponding pending tasks should be displayed.<br>
+First selecting an employee with empname Abhishek will display the tasks pending in his list.
+</p>  
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-11.png">
+<p>Next, on the same page select another employee named Arun to find out the pending tasks.</p>  
+<img src="/assets/developer-guide/images/fill-grid/fill-grid-12.png">
+<p>The data is refreshed on each selection when the firm bind option is selected.</p>
+<h2>Fill a grid DC from another grid DC</h2>
+<p>Instead of filling a grid from an SQL result, it can be filled from another grid DC. Select the Source DC. In this case, the SQL should be empty. Every row in the source grid will be added as a row in this grid DC. The column values will be from the source grid named as the source-column will be mapped to the fields in the target grid DC.</p>
+<h2>Grouping field</h2>
+<p>A column in the source grid may be set as a grouping field. The rows in the source grid will be grouped based on the value in the grouping column. For each grouped row, a row will be added to the target grid.
+</p>
+<img src="https://developer.agile-labs.com/guide/images/9/98/Grouping_field-1.PNG">
+<p>Example:<br>
+Consider a Source grid as below. Set the GL Code as the grouping field to group and post to the target grid.</p>
+<img src="https://developer.agile-labs.com/guide/images/8/8b/Grouping_field-2.PNG">
+<p>Consider filling a target grid as below:</p>
+<img src="https://developer.agile-labs.com/guide/images/c/ca/Grouping_field-3.PNG">

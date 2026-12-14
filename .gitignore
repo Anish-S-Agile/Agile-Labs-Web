@@ -1,0 +1,11 @@
+node_modules/
+.wasp/
+
+# secrets - never commit
+.env
+.env.client
+.env.server
+
+# editor/OS
+.DS_Store
+dist

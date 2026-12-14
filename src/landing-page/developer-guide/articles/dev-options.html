@@ -1,0 +1,817 @@
+<p>In this feature, you can control the display of forms/reports available in the application using Developer option. Developer Option provides you the access of managing the UI and functionality of forms and reports. Using this feature, you can control the functionality based on user roles, Forms/Reports and apply on all Forms/Reports.</p>
+ 
+<p>To access the developer option window, navigate to the Settings icon on the right corner of the client area and click Developer option.</p>
+ 
+<img src="/assets/developer-guide/images/dev-options/developer-option-page.png">
+ 
+<h2>Contents</h2>
+<ul>
+  <li>Align Text</li>
+  <li>ApplicationCompressedMode</li>
+  <li>ApplicationTemplate</li>
+  <li>Auto Save Draft</li>
+  <li>Autocomplete Search Pattern</li>
+  <li>Change Password</li>
+  <li>Date Format</li>
+  <li>Disable Split</li>
+  <li>Excel Export</li>
+  <li>Export Vertical Align</li>
+  <li>Fetch Size</li>
+  <li>Upload File Type</li>
+  <li>File upload limit</li>
+  <li>FormLoad Cache</li>
+  <li>Hide Camera Option</li>
+  <li>Landing Structure</li>
+  <li>Load forms along with list</li>
+  <li>Load reports/lists along with form</li>
+  <li>Main Page Reload</li>
+  <li>Multi Select Field</li>
+  <li>Open Window mode</li>
+  <li>Resolve Attachment Path</li>
+  <li>Save Image in DB</li>
+  <li>Trim IView Data</li>
+  <li>Tstruct Grid edit option</li>
+  <li>Fixed header for Grid</li>
+  <li>Tstruct Button Style</li>
+  <li>WebService Timeout</li>
+  <li>Grid Scrollbar</li>
+  <li>Show keyboard in Hybrid App</li>
+  <li>Enforced Strong Password Policy</li>
+  <li>Mobile Reports as Table</li>
+  <li>Column Separator for Reports</li>
+  <li>Custom JavaScript</li>
+  <li>Custom CSS</li>
+  <li>Google Map API Key</li>
+  <li>Show Application Menu on Login</li>
+  <li>Iview Button Style</li>
+  <li>Iview Session Caching</li>
+  <li>Load Old Model Views</li>
+  <li>Notification time interval</li>
+  <li>User Manual</li>
+  <li>Open Fast Report In New Window</li>
+  <li>Popup fill grid data show all</li>
+  <li>Popup fillgrid data based on query order</li>
+  <li>Option to configure default listview on click of a form</li>
+  <li>Google Map has to be zoomed in when located</li>
+  <li>Apply Mobile UI</li>
+  <li>Fill Dependent Fields</li>
+  <li>Global Parameter Form</li>
+  <li>Iview Responsive Column Width</li>
+  <li>Iview Retain Parameters On Next Load</li>
+  <li>Local Dataset</li>
+  <li>Not Fill Dependent Fields</li>
+  <li>Show Application Menu On Login</li>
+  <li>Show Image Widget Action Button</li>
+  <li>Split Ratio</li>
+</ul>
+ 
+<h2>Align Text</h2>
+<p>This property will allow you to align the text of the field of any forms left/right.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Align Text in Property Field.</li>
+  <li>Select Left or Right in Property Value Field.</li>
+  <li>Select Form name in Form/Report field.</li>
+  <li>Select Field name in Elements field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Application Compressed Mode</h2>
+<p>This property will allow you to fit the page on screen, it will disable the card layout of the application.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select ApplicationCompressedMode in Property Field.</li>
+  <li>Select TRUE in Property Value Field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Application Template</h2>
+<p>Using this property you can change the application layout template. For more details refer Main Page Customization.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select ApplicationTemplate in Property Field.</li>
+  <li>Select HTML file in Property Value Field, by default file name is mainpagetemplate.html.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Auto Save Draft</h2>
+<p>If tstruct fields are changing after a particular time, it will save the data in redis at regular intervals which can be set from developer options.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Auto Save Draft in Property Field.</li>
+  <li>Set Property Value to TRUE and time in millisecond (for ex for 60 secs give 60000).</li>
+  <li>Default time will be 120 seconds/2 minutes.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Autocomplete Search Pattern</h2>
+<p>This property will allow you to search the values from picklist based on the given configuration. You can search the values using StartWith and Contains.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Autocomplete Search Pattern in Property Field.</li>
+  <li>Select StartWith or Contains in Property Value field.</li>
+  <li>In Forms/Report, select the target form.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Change Password</h2>
+<p>Select this property to decide whether the change password option must be available or not in the application. NOTE: This property is mainly used for Agilecloud.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Change Password in Property Field.</li>
+  <li>Select Enable in Property Value field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Date Format</h2>
+<p>Using this property you can change the date format to EN-US format, this is applicable for any forms as well as reports parameters.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Date Format in Property Field.</li>
+  <li>Select en-us in Property Value field.</li>
+  <li>Select the form/report.</li>
+  <li>Select the field name in Element Field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Disable Split</h2>
+<p>Select this option if you wish to disable split for specific forms and reports or for the entire forms and reports in the application.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Disablesplit in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the form/report.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Excel Export</h2>
+<p>This option will allow you to enable Excel button in reports to download the report data into excel format.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Excel Export in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Export Vertical Align</h2>
+<p>This property in developer option allows you to set excel row data vertical aligned. This property is applicable only for reports, it provides you option to align the excel row data in Middle (default), Top and Bottom.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select ExportVerticalAlign in Property Field.</li>
+  <li>Select Middle or Top or Bottom in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Fetch Size</h2>
+<p>Select this option to decide the no. of records that has to appear in a report. Navigate to the property value and select the no. of records to appear.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select FetchSize in Property Field.</li>
+  <li>Select number of rows in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Upload File Type</h2>
+<p>This requirement can be achieved by adding a developer option as below. Provided structures need to be applied along with this.</p>
+<p>Developer Option:</p>
+<ul>
+  <li>Configuration: "Upload file types"</li>
+  <li>Key: "Upload file types"</li>
+  <li>Property Code: "Upload file types"</li>
+  <li>Value: true/false</li>
+  <li>Property info: Checklist with file extensions</li>
+  <li>Form/Report: All Forms/Single form</li>
+  <li>Description: Use this key to allow particular file extensions as per forms.</li>
+</ul>
+ 
+<h2>File Upload Limit</h2>
+<p>Select this option to limit the file uploads in forms. This will be applicable for a form or multiple forms.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select File upload limit in Property Field.</li>
+  <li>Select number of files in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>FormLoad Cache</h2>
+<p>Select this property to cache the form load data based on global parameters. Based on the selected time, cache data gets updated.</p>
+<p>For e.g., if you select the time as 30min, for every 30 min, the cache gets updated by fetching the latest data from the database.</p>
+<p>If you select the property value as None, caching will never happen.</p>
+<p>If you do not select any time limit, caching gets updated after 24 hours. It means whenever user logs into the application for the 1st time on that particular date, data gets fetched from the database and gets stored in the cache and remains same until next day 12AM.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select FormLoad Cache in Property Field.</li>
+  <li>Select the time in mins in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Fixed Header for Grid</h2>
+<p>Select this option if you wish to fix the header of the grid dc for specific forms and reports or for the entire forms and reports in the application.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select fixed header for option in Property Field.</li>
+  <li>Select TRUE in the Property Value field.</li>
+  <li>Select the form/report.</li>
+  <li>Click on the Save button, log out, and log in to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Hide Camera Option</h2>
+<p>While uploading files it will show you camera option as well (it will support only with https), if this option is not required then you can hide this option using this property.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Hide Camera Option in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Iview Retain Parameters on Next Load</h2>
+<p>Select this option if you wish to retain the previous parameter selected on the next load for specific reports or for the entire reports in the application.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Iview Retain Parameters on Next Load in Property Field.</li>
+  <li>Select TRUE in the Property Value field.</li>
+  <li>Select the form/report.</li>
+  <li>Click on the Save button, log out and log in to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Iview Responsive Column Width</h2>
+<p>Select this option if you wish to extend the column width in iviews up to the viewport for specific reports or for the entire reports in the application.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Iview Responsive column width in Property Field.</li>
+  <li>Select TRUE in the Property Value field.</li>
+  <li>Select the form/report.</li>
+  <li>Click on the Save button, log out, and log in to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Landing Structure</h2>
+<p>Select this property to decide the landing page once you login any Axpert application. NOTE: This property is mainly used for Agilecloud.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Landing Structure in Property Field.</li>
+  <li>Select Form, iview or general in Property Value field.</li>
+  <li>If General is selected in property then enter the HTML path in the next field OR Select the form/report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Load Forms Along With List</h2>
+<p>Select this option to split the form automatically. You can open a form along with list by using any action or without actions.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Load forms along with list in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Select the action name in Element Field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Load Reports/Lists Along With Form</h2>
+<p>Select this option to split a report automatically. If iview is having hyperlink, you can open a report along with the form. And you can open a report along with form by using any action or without actions.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Load reports/lists along with form in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Select the action name in Element Field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Main Page Reload</h2>
+<p>This option is dependent on the landing structure property. This property is mainly used to end the actions performed on a form. NOTE: This option is applicable for AgileCloud.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Main Page Reload in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Multi Select Field</h2>
+<p>This property will give a better user interface for selecting values from dropdown.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Multi Select Field in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Give the delimiter (like comma, semi-colon, etc).</li>
+  <li>Select the form name.</li>
+  <li>Select the field name in Element Field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Open Window Mode</h2>
+<p>Select this option to open hyperlinks in reports as a new page/popup and so on. If you select this option, system first checks if any forms are associated with the report to open else opens the hyperlink content of the first record on the right frame.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Open Window mode in Property Field.</li>
+  <li>Select default, newpage, pop-up or split in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Resolve Attachment Path</h2>
+<p>This property is used for reports template in case of resolving image path to show visible image in iview templates.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Resolve Attachment Path in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Save Image in DB</h2>
+<p>If application is storing all the files and images in different file server and you want to store the image in DB for particular form, then this property need to be enabled for that form.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Save Image in DB in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the Form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Trim IView Data</h2>
+<p>If iview data is having space then this property will help you to trim iview extra spaces.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Trim IView Data in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Select the report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Tstruct Grid Edit Option</h2>
+<p>Select this option to select the type of grid that has to appear while editing the grid.</p>
+<p>The following values are available if you select the property as TStruct Grid edit option.</p>
+<ul>
+  <li>Inline - Select this option to open the grid in inline mode.</li>
+  <li>Popup - Select this option to open the grid in pop up mode.</li>
+  <li>Forms - Select this option to open the grid in Form mode.</li>
+</ul>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Tstruct Grid edit option in Property Field.</li>
+  <li>Select grid type in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Fixed Header for Grid</h2>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Fixed header for grid in Property Field.</li>
+  <li>Select True or False in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/fixed-header-for-grid.png">
+ 
+<h2>Tstruct Button Style</h2>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Tstruct Button Style in Property Field.</li>
+  <li>Select Old, Modern, Classic in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/tstruct-button-style.png">
+ 
+<h2>WebService Timeout</h2>
+<p>Set Webservice Timeout property, if you have to deal with large data which takes more time. By default value will be 100000 (in millisecond), you can add more time if required.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select WebService Timeout in Property Field.</li>
+  <li>Select Time in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Grid Scrollbar</h2>
+<p>In a form, when number of grid columns are more then horizontal scrollbar will show within the page for better accessibility.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Grid Scrollbar in Property Field.</li>
+  <li>Select TRUE/FALSE in Property Value field.</li>
+  <li>Select the form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Show Keyboard in Hybrid App</h2>
+<p>This property will help you to hide/unhide the keyboard option for auto-complete field in hybrid mobile app.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Show keyboard in Hybrid App in Property Field.</li>
+  <li>Select true/false in Property Value field.</li>
+  <li>Select the form name/All Form.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Enforced Strong Password Policy</h2>
+<p>This property will allow you to enforce user to set strong password. Password should be alphanumeric, contains one Uppercase Character, one Lowercase Character with at least one special character.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Enforced Strong Password Policy in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Mobile Reports as Table</h2>
+<p>Using this property you can enable tabular view for Reports in hybrid mobile application.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Mobile Reports as Table in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Column Separator for Reports</h2>
+<p>Using this property you can provide column separator in reports (column separator line will show within the report).</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Column Separator for Reports in Property Field.</li>
+  <li>Select TRUE/FALSE in Property Value field.</li>
+  <li>Select the Report name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Custom JavaScript</h2>
+<p>Use this property to attach custom javascript to Forms and Reports. Set this property value to "True" for a selected form or report. If this property is set to true, the custom javascript file should be saved into the web root\&lt;ProjectName&gt;\tstructs\js folder (for forms) and root\&lt;ProjectName&gt;\tstructs\js folder (for reports). The file name should be &lt;tstructname&gt;.js or &lt;reportname&gt;.js. In case this property is set to true for all forms or reports instead of a selected form or reports, the file name should be custom.js.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Custom JavaScript in Property Field.</li>
+  <li>Select TRUE/FALSE in Property Value field.</li>
+  <li>Select the Form name/All Forms or Report name/All Reports.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Custom CSS</h2>
+<p>Use this property to attach custom CSS to forms and reports. Set this property value to "True" for a selected forms or reports. If this property is set to true, the custom CSS file should be saved into the web root\&lt;ProjectName&gt;\tstructs\js folder (for forms) and root\&lt;ProjectName&gt;\report\js folder (for reports). The file name should be &lt;reportName&gt;.CSS. In case this property is set to true for all forms or reports instead of a selected form or report, the file name should be custom.CSS.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Custom CSS in Property Field.</li>
+  <li>Select TRUE/FALSE in Property Value field.</li>
+  <li>Select the Form name/All Forms or Report name/All Reports.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Google Map API Key</h2>
+<p>To display the location on a map, introduce a field named 'LatLongMap'. The field type should be text area. This will work only in non grid DC. The map will be displayed in this field with the lat and long pinned on the map. This needs to be integrated with google maps to work by providing the google map API key. Select the property name as 'Google Map API Key' for this form.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Google Map API Key in Property Field.</li>
+  <li>Select googleAPIKey in Property Value field.</li>
+  <li>Select the Form name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>All the changes will reflect in that form.</li>
+</ol>
+ 
+<h2>Show Application Menu on Login</h2>
+<p>Using this property you can show/hide the menu of the application. If it is set as FALSE then after login menu will be hidden automatically.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Show Application Menu on Login in Property Field.</li>
+  <li>Select False in Property Value field (default value is true).</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>Change will reflect after login.</li>
+</ol>
+ 
+<h2>Iview Button Style</h2>
+<p>SmartViews provide two types of button UI i.e. Modern and Classic Buttons. Using this property you can switch UI of buttons.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Iview Button Style in Property Field.</li>
+  <li>Select Modern/Classic in Property Value field.</li>
+  <img src="/assets/developer-guide/images/dev-options/iview-button-style.png">
+  <li>Select the ReportName/All Report.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>Change will reflect after login.</li>
+</ol>
+<p>Classic style UI button</p>
+<img src="/assets/developer-guide/images/dev-options/classic-style.png">
+<p>Modern style UI button</p>
+<img src="/assets/developer-guide/images/dev-options/modern-style.png">
+ 
+<h2>Iview Session Caching</h2>
+<p>Smart Iview Intelligent Data Caching can be enabled by using this developer option.</p>
+<ul>
+  <li>Configuration: "Iview Session Caching"</li>
+  <li>Property Code: "Iview Session Caching"</li>
+  <li>Values: "true" (default) / "false"</li>
+</ul>
+ 
+<h2>Load Old Model Views</h2>
+<p>The administrator can altogether disable the Modern SmartViews feature and switch back to old smartviews UI by adding using "Load Old Model Views" property.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Load Old Model Views in Property Field.</li>
+  <li>Select TRUE/FALSE in Property Value field.</li>
+  <li>Select the ReportName/All Report.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>Change will reflect after login.</li>
+</ol>
+ 
+<h2>Notification Time Interval</h2>
+<p>Once this key is added, long running web services/backend scheduled jobs completion can be notified to the user with given time intervals, so that user would be able to do other operations during long running web services/backend jobs.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select notification time interval in Property Field.</li>
+  <li>Select time in mins (1, 10, 30, etc) in Property Value field.</li>
+  <li>Select the Form or Report Name.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>Change will reflect after login.</li>
+</ol>
+ 
+<h2>User Manual</h2>
+<p>User can access the files through web application which are saved in local folder through User Manual option (located in right sidebar menu).</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select User Manual in Property Field.</li>
+  <li>Select TRUE in Property Value field.</li>
+  <li>Give the path of the folder where files are available. If the path has not been given in Property Info field, then it will access the files from default folder i.e "\\WebCode\CustomPages\userManual".</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>Change will reflect after login.</li>
+</ol>
+ 
+<h2>Open Fast Report In New Window</h2>
+<p>This was introduced to open password protected fast report/pdf files after an action call.</p>
+<p>To enable this option</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Open Fast Report in New Window in Property Field.</li>
+  <li>Click on Save button, logout and login to the application.</li>
+  <li>Change will reflect after login.</li>
+</ol>
+<p>This is applicable for:</p>
+<ul>
+  <li>Form/Report types: All Forms / All Reports / Single Form / Single Report</li>
+  <li>User Role: All / Single role</li>
+</ul>
+ 
+<h2>Popup Fill Grid Data Show All</h2>
+<p>In multiselect pop-up fillgrid, all data can be displayed at once if this option is enabled.</p>
+<p>To enable this option</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Popup fill grid data show all in Property Field.</li>
+  <li>Set Property Value to TRUE, if you want to load all data.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on the Save button, log out and log in to the application.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/popup-fill-grid.png">
+ 
+<h2>Popup Fill Grid Data Based on Query Order</h2>
+<p>To display data in returning order, use the above developer option.</p>
+<p>To enable this feature</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select popup fill grid data should show query order in Property Field.</li>
+  <li>Set Property Value to TRUE, if you want ordered query list.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/popup-grid-data-based.png">
+ 
+<h2>Option to Configure Default Listview on Click of a Form</h2>
+<ol>
+  <li>Go to settings and click on developer options.</li>
+  <li>Create a property and select the desired tstruct from the drop down.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/list-view.png">
+<ol start="3">
+  <li>Click on submit.</li>
+  <li>Go to the run site and search for the form name, select the form and find the list view of the data entries on the page.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/data-example.png">
+ 
+<h2>Google Map Has to be Zoomed In When Located</h2>
+<ul>
+  <li>Configuration: "Google Maps Zoom"</li>
+  <li>Key: "Google Maps Zoom"</li>
+  <li>Property Code: "Google Maps Zoom"</li>
+  <li>Value: 1 - 22
+    <ul>
+      <li>1: World</li>
+      <li>5: Landmass/continent</li>
+      <li>10: City</li>
+      <li>11: Default</li>
+      <li>15: Streets</li>
+      <li>20: Buildings</li>
+    </ul>
+  </li>
+  <li>Description: Use this key to set the zoom level in google maps for particular / all tstruct</li>
+</ul>
+<p>Google map has to be zoomed in when located. It should show nearby areas. In Advanced settings create a google maps zoom key.</p>
+<img src="/assets/developer-guide/images/dev-options/googe-map-zoom.png">
+<p>Configure it with appropriate values.</p>
+<img src="/assets/developer-guide/images/dev-options/google-map-configuration-property.png">
+<p>In the form define a field named latlongmap that will display the map on the run time. Set the field width to 4000.</p>
+<img src="/assets/developer-guide/images/dev-options/attendence-entry.png">
+<p>In the run time, the map is displayed as shown.</p>
+<img src="/assets/developer-guide/images/dev-options/example1.png">
+ 
+<h2>Apply Mobile UI</h2>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Apply Mobile UI in Property Field.</li>
+  <li>Set Property Value to all, mobile or none from the drop down.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+  <li>The changes will reflect after you log out and log in to the application.</li>
+</ol>
+ 
+<h2>Fill Dependent Fields</h2>
+<p>The configuration property of fill-dependent fields is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/fill-dependent-congiguration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Fill Dependent Fields in Property Field.</li>
+  <li>Set Property Value to True or False.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/fill-dependent.png">
+ 
+<h2>Global Parameter Form</h2>
+<p>The configuration property of the global parameter form is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/global-parameter-configiration-prperty.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select global parameter forms in Property Field.</li>
+  <li>Set Property Value to hide or show.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/global-parameter.png">
+ 
+<h2>Iview Responsive Column Width</h2>
+<p>The configuration property of iview responsive column width is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/iview-responsive-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Iview responsive column width in Property Field.</li>
+  <li>Set Property Value to true or false.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/iview-responsive.png">
+ 
+<h2>Iview Retain Parameters On Next Load</h2>
+<p>The configuration property of iview retains parameters on the next load is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/iview-retain-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Iview retain parameters on next load in Property Field.</li>
+  <li>Set Property Value to true or false.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/iview-retain.png">
+ 
+<h2>Local Dataset</h2>
+<p>The configuration property of the local dataset is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/local-data-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select local dataset in Property Field.</li>
+  <li>Set Property Value to false.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/local-data.png">
+ 
+<h2>Not Fill Dependent Fields</h2>
+<p>The configuration property of the Not Fill Dependent Fields is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/not-fill-dependent-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Not fill dependent fields in Property Field.</li>
+  <li>Set Property Value to true.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/not-fill-dependent.png">
+ 
+<h2>Show Application Menu On Login</h2>
+<p>The configuration property of the show application menu on login is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/show-application-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Show application menu on login in Property Field.</li>
+  <li>Set Property Value to True.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/show-application.png">
+ 
+<h2>Show Image Widget Action Button</h2>
+<p>The configuration property of the show image widget action button is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/show-image-widget-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Show Image Widget Action Button in Property Field.</li>
+  <li>Set Property Value to True.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/show-image-widget.png">
+<h2>Split Ratio</h2>
+<p>The configuration property of the split ratio is shown below.</p>
+<img src="/assets/developer-guide/images/dev-options/split-ratio-configuration-property.png">
+<p>To enable this feature on your schema</p>
+<ol>
+  <li>Goto Setting &ndash;&gt; Developer Options.</li>
+  <li>Select Split ratio in Property Field.</li>
+  <li>Set Property Value to 1:1 or other.</li>
+  <li>In Form/Report you can select the form for which you want to enable this option.</li>
+  <li>Click on submit.</li>
+</ol>
+<img src="/assets/developer-guide/images/dev-options/split-ratio.png">

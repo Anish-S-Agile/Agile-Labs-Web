@@ -1,0 +1,16 @@
+<p>
+A data container is a frame in the form.When the structure is created, the table is also created in the backend database. One or more fields can be created under a DC. 
+A DC table that is created by Axpert will contain the TableName+Id as a field. This is the primary field for this table & Axpert 
+populates this field with a unique number. This field is referred to as recordid in Axpert.
+<br><br>Once the form is submitted a default data container will be added by axpert which is always a non grid data container. There can be more than one DC in a tstruct. The first DC in tstruct is called a primary DC. 
+Further a user can add the DC’s manually into the form according to their business requirement.
+</p>
+<img src="/assets/developer-guide/images/create-a-dc/dc1.png">
+
+For example, consider a tstruct that has 2 DCs. The Primary DC table is the header and the second DC table in detail.</p>
+<img src="/assets/developer-guide/images/create-a-dc/dc-2.png">
+<p>The header table will be created with HeaderId as its primary field. The detail table will be created with DetailId as its primary field. 
+For example, in the table axusers, axusersid is the HearderId and second dc table is axuserlevelgroups</p>
+<p>The headerId also will be created as a field in the Detail table with a foreign key relationship with headerid in the header table.</p>
+<img src="/assets/developer-guide/images/create-a-dc/dc-3.png">
+<p>So, when data is stored in these tables at run time, the referential integrities are automatically established.</p>

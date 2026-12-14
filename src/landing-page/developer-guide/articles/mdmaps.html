@@ -1,0 +1,154 @@
+<p>Numeric data entered in a field in a form may need to be aggregated into a field in a master table. Similarly, a string or date field may need to be replaced into a field in a master table. Some use cases for this may be to aggregate total sales in customer table from invoice form, replace the last sale date in customer form with invoice date, etc. The form from which data is to be updated is called the detail form. The form to which the data is to be updated is called the Master form. This update is defined using a Master-Detail Map (MD Map).</p>
+   <p>The field to be updated is defined by selecting the master form and master field. The detail field is the field from which data entered in the details form is updated to the master field.</p>
+   <p>The relationship between the master table and detail table is selected in the Master Search Field and Detail Search Field.</p>
+   <p>An MD Map definition is converted into an “Update” SQL statement and posted to database. A typical update statement looks like :</p>
+   <p>Update TableName set MasterFieldName=MasterFieldName+DetailFieldName where <br>MasterSearchField=DetailSearchField</p>
+<h2>Illustration 1: Stock Updation in Stores (Issue Scenario)</h2>
+
+<p>Consider <b>Inventory Master</b> form as below:</p>
+
+<table border="1" cellspacing="0" cellpadding="6">
+<tr>
+<th>Name</th>
+<th>Details</th>
+</tr>
+<tr><td>ItemCode</td><td>Unique item identifier</td></tr>
+<tr><td>ItemName</td><td>Name of the item</td></tr>
+<tr><td>OpeningQty</td><td>Available stock quantity</td></tr>
+<tr><td>IssueQty</td><td>Quantity issued (for reference)</td></tr>
+<tr><td>Rate</td><td>Item rate</td></tr>
+</table>
+
+<br>
+
+<p>Consider <b>Item Issues</b> form as below:</p>
+
+<table border="1" cellspacing="0" cellpadding="6">
+<tr>
+<th>Name</th>
+<th>Details</th>
+</tr>
+<tr><td>ItemCode</td><td>Drop down from Inventory Master</td></tr>
+<tr><td>ItemName</td><td>Auto fill based on ItemCode</td></tr>
+<tr><td>IssueQty</td><td>Quantity to be issued</td></tr>
+</table>
+
+<br>
+
+<p><b>Requirement:</b><br>
+When an item is issued, the OpeningQty in Inventory Master should be reduced.</p>
+
+<p><b>MD Map Configuration:</b></p>
+<ul>
+<li>Master form – Inventory Master</li>
+<li>Master field – OpeningQty</li>
+<li>Detail field – IssueQty</li>
+<li>Master search field – Default</li>
+<li>Detail search field – ItemCode</li>
+<li>Update type – Less</li>
+</ul>
+
+<p><b>Working:</b><br>
+If OpeningQty = 2000 and IssueQty = 1000, then updated OpeningQty = 1000.</p>
+
+<hr>
+
+<h2>Illustration 2: Conditional Stock Updation (Receipt Scenario)</h2>
+
+<p>Consider <b>Inventory Master</b> form as below:</p>
+
+<table border="1" cellspacing="0" cellpadding="6">
+<tr>
+<th>Name</th>
+<th>Details</th>
+</tr>
+<tr><td>ItemCode</td><td>Unique item identifier</td></tr>
+<tr><td>ItemName</td><td>Name of the item</td></tr>
+<tr><td>OpeningQty</td><td>Available stock quantity</td></tr>
+<tr><td>Rate</td><td>Item rate</td></tr>
+</table>
+
+<br>
+
+<p>Consider <b>Item Receipt</b> form as below:</p>
+
+<table border="1" cellspacing="0" cellpadding="6">
+<tr>
+<th>Name</th>
+<th>Details</th>
+</tr>
+<tr><td>ItemCode</td><td>Drop down from Inventory Master</td></tr>
+<tr><td>ItemName</td><td>Auto fill based on ItemCode</td></tr>
+<tr><td>ReceiptQty</td><td>Quantity received</td></tr>
+<tr><td>StockUpdate</td><td>Select (Yes / No)</td></tr>
+<tr><td>UPField</td><td>Calculated control field</td></tr>
+</table>
+
+<br>
+
+<p><b>Control Field Expression:</b></p>
+
+<pre>
+IIF (StockUpdate = {YES}, {T}, {F})
+</pre>
+
+<p><b>Requirement:</b><br>
+Stock should be updated only when user selects YES.</p>
+
+<p><b>MD Map Configuration:</b></p>
+<ul>
+<li>Master form – Inventory Master</li>
+<li>Master field – OpeningQty</li>
+<li>Detail field – ReceiptQty</li>
+<li>Master search field – Default</li>
+<li>Detail search field – ItemCode</li>
+<li>Update type – Add</li>
+<li>Control field – UPField (Hidden)</li>
+</ul>
+
+<p><b>Working:</b></p>
+
+<p><b>Case 1: StockUpdate = YES</b><br>
+OpeningQty = 1000<br>
+ReceiptQty = 3000<br>
+Updated OpeningQty = 4000</p>
+
+<p><b>Case 2: StockUpdate = NO</b><br>
+OpeningQty remains unchanged (1000)</p>
+
+<hr>
+
+<h2>Control Field</h2>
+
+<p>
+A control field controls the MD Map execution. The MD Map will be executed only if the control field value is <b>T</b>.
+</p>
+
+<ul>
+<li>If value changes from <b>T → F</b>, previous update is reversed</li>
+<li>If value changes from <b>F → T</b>, update is applied</li>
+</ul>
+<h2>Append MD Maps (AMD Maps)</h2>
+<p>MD Maps will search the master table using the master search field and detail search field. Matching records in the master are updated. If matching records are not found, a new record can be added to the master table. This can be achieved by ticking the Append option in MD Map definition.</p>
+<h2>MD Map definition as script</h2>
+<p>An MD Map can be defined as a script like below:</p>
+<ul><li>tablename = Give the name of the table to be updated</li>
+<li>transid =transid of the form in which this MD Map is defined</li>
+<li>sourceframe = if all rows from a grid DC should be updated, give gird DC number here else give 1</li>
+<li>@mastersearchfield = detailsearchfield</li>
+<li>+masterfield1= detailfield1</li>
+<li>*masterfield2= detailfield2</li>
+<li>append = true</li></ul>
+<p>Create a Tstruct with an MDMap. Open the Maptext with ellipsis on the side.</p>
+<img src="/assets/developer-guide/images/mdmaps/amd.png">
+<p>Insert the script in the pop-up editor as shown below</p>
+<img src="/assets/developer-guide/images/mdmaps/amd-2.png">
+<p>The script is a collection of name-value pairs. Name-value pairs prefixed with the@ symbol is considered as a master search field and detail search field. Name-value pairs prefixed with the * symbol are considered as master field and detail field with update type replace. Name-value pairs prefixed with + symbol is considered as master field and detail field with update type add. The @ symbol in the script helps find the keyword. The other special characters that can be used in the script are as follows:</p>
+<ul><li>@ find</li>
+<li>+ Add</li>
+<li>– Less</li>
+<li>= Replace</li>
+<li> > Highest</li>
+<li> < Lowest</li>
+<li> ^ Increment</li>
+<li>! Decrement</li></ul>

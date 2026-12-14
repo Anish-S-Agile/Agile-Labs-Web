@@ -1,0 +1,245 @@
+<h2>Smartviews</h2>
+    <p>Additional features introduced in List views and IViews with the same user experience are called Smartviews.
+
+<h2>ListView Options (Utilities Section)</h2>
+The ListView provides various options under the Utilities section that help users customize the data listing page and enhance usability. 
+The key options are described below:<br>
+
+1) <b>View Data (List/Table Format)</b><br>
+Users can view the data entered in the form in either table format or list format.
+The Edit icon allows users to modify the selected record.
+Clicking on the hyperlink available for each transaction navigates the user to the Data Page for detailed view or editing.<br>
+2)<b>Field Captions</b><br>
+This option is used to control the visibility of field captions on the data listing page.
+Users can choose to show or hide captions based on their requirement.<br>
+3)<b>Select Fields</b><br>
+This option allows users to define which fields should be displayed in the data listing page.
+Only the selected fields will be visible to the user.<br>
+4)<b>Hyperlink</b><br>
+The Hyperlink option enables navigation from the ListView.
+Users can configure links to navigate to other forms, pages, or specific records.<br>
+5)<b>Export Options</b><br>
+Users can export the ListView data into different formats such as:
+Excel
+PDF
+Other supported formats
+This helps in reporting and sharing data externally.<br>
+6)<b>Themes</b><br>
+The Themes option allows users to customize the appearance of the listing page.
+Available themes include Light, Dark, and Gradient modes.</p>
+
+<h2>Hyperlink Configuration in ListView</h2>
+
+<p>
+In <b>ListView</b>, hyperlinks can be configured to enable navigation to different components within the application.
+These hyperlinks are defined using specific syntax and prefixes based on the target type.
+</p>
+
+<p>To define a hyperlink provide the hyperlink name and Links.Multiple hyperlinks can be created in a form</p>
+<img src="/assets/developer-guide/images/smartviews/sm2.png">
+<p>Different type of hyperlinks are defined as below</p>
+<ul>
+    <li>
+        <b>Data Page</b><br>
+        Used to navigate to a specific data record.<br>
+        Syntax: daxput(recordid=1972440000000)
+    </li>
+
+    <li>
+        <b>HTML Page</b><br>
+        Used to open a configured HTML page.<br>
+        Syntax: HP1765453522549() or htesthtml13()
+    </li>
+
+    <li>
+        <b>Open TStruct (Form)</b><br>
+        Used to open a form (TStruct) in new mode.<br>
+        Syntax: taxput()
+    </li>
+
+    <li>
+        <b>Open IView (Report)</b><br>
+        Used to navigate to an IView.<br>
+        Syntax: iencrypti()
+    </li>
+
+    <li>
+        <b>Listing Page</b><br>
+        Used to open the listing page of a TStruct.<br>
+        Syntax: laxput()
+    </li>
+
+    <li>
+        <b>Load Record in TStruct</b><br>
+        Used to open a specific record in a form.<br>
+        Syntax: taxput(autogen=AUTO-0027)
+    </li>
+
+    <li>
+        <b>IView with Parameters</b><br>
+        Used to open an IView by passing parameters.<br>
+        Syntax: iIviewtol(brn=HSR)
+    </li>
+</ul>
+
+<p><b>Prefix Convention</b><br>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Prefix</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>d</td>
+        <td>Data Page</td>
+    </tr>
+    <tr>
+        <td>h</td>
+        <td>HTML Page</td>
+    </tr>
+    <tr>
+        <td>i</td>
+        <td>IView</td>
+    </tr>
+    <tr>
+        <td>t</td>
+        <td>TStruct (Form)</td>
+    </tr>
+    <tr>
+        <td>l</td>
+        <td>Listing Page</td>
+    </tr>
+</table>
+
+<p><b>Display in ListView</b><br>
+All configured hyperlinks will be displayed in the <b>ListView</b> under the <b>“View Charts”</b> option.
+These links will appear with the caption <b>“Links”</b>, allowing users to easily navigate to the respective pages.
+<img src="/assets/developer-guide/images/smartviews/sm1.png">
+</p>
+
+<h2>View Options in IView</h2>
+
+<p>
+The <b>View</b> option in an IView allows users to customize how data is displayed and analyzed at runtime.Using the Data option in an Iview,multiple views can be added.
+It provides multiple functionalities such as filtering, sorting, grouping, column selection, and highlighting.
+These options enhance the user experience by enabling dynamic data manipulation without modifying the underlying report.
+</p>
+<p>Available View Functions
+<img src="/assets/developer-guide/images/smartviews/sm3.png">
+<ul>
+    <li>
+        <b>Filters</b><br>
+        Allows users to filter data based on specific conditions.
+        Users can apply one or more filters to display only the required records.
+    </li>
+
+    <li>
+        <b>Sort</b><br>
+        Enables sorting of data in ascending or descending order based on selected columns.
+        This helps in organizing the data for better readability.
+    </li>
+
+    <li>
+        <b>Row Grouping</b><br>
+        Allows grouping of rows based on a selected column.
+        Records with the same values are grouped together, making it easier to analyze categorized data.
+    </li>
+
+    <li>
+        <b>Columns</b><br>
+        Provides the option to choose which columns should be visible in the IView.
+        Users can show or hide columns as per their requirement.
+    </li>
+
+    <li>
+        <b>Highlight</b><br>
+        Enables highlighting of specific cells, rows, or columns based on conditions.
+        This can be used for <b>conditional formatting</b> to visually emphasize important data.
+    </li>
+</ul>
+</p>
+
+<p><b>Additional Features </b><br>
+Users can also apply <b>conditional formatting</b> to highlight values dynamically based on defined conditions.
+This helps in identifying trends, exceptions, or critical data points quickly.
+</p>
+<h2>Charts in IView and Forms</h2>
+
+<p>
+Charts provide a visual representation of data, making it easier to analyze trends and patterns.
+In Axpert, charts can be configured both in <b>IView</b> and within a <b>Form (Data Listing Page)</b>.
+</p>
+
+<p><b>Adding Charts in IView</b><br>
+Charts can be added directly in an IView to visualize report data. 
+Users can choose from different chart types such as <b>Pie, Column, Donut, and Bar</b>.
+<Img src="/assets/developer-guide/images/smartviews/ch1.png">
+
+</p>
+
+<ul>
+    <li>Select the required <b>Chart Type</b></li>
+    <li>Provide a <b>Name</b> for the chart</li>
+    <li>Select the <b>Column</b> (category field)</li>
+    <li>Select the <b>Value</b> (numeric field)</li>
+</ul>
+
+<p>
+Once configured, the chart will be available under the <b>View Charts</b> option in the IView.
+</p>
+
+<p>Adding Charts in Forms (Data Listing Page)<br>
+Charts can also be added from the <b>Data Listing Page</b> of a form using the <b>“Add Charts”</b> option.
+This allows users to create visual representations of the data entered in the form.
+</p>
+
+<ul>
+    <li>Navigate to the <b>Data Listing Page</b></li>
+    <li>Click on <b>Add Charts</b></li>
+    <li>Select the required chart type and configure the properties</li>
+</ul>
+<Img src="/assets/developer-guide/images/smartviews/ch2.png">
+<h3>Chart Configuration Properties</h3>
+
+<table border="1" cellpadding="6" cellspacing="0">
+    <tr>
+        <th>Property</th>
+        <th>Description</th>
+    </tr>
+
+    <tr>
+        <td><b>Show Data From</b></td>
+        <td>
+            Specifies the source of data for the chart. 
+            By default, the system auto-selects the current <b>Form (TStruct)</b> name.
+        </td>
+    </tr>
+
+    <tr>
+        <td><b>Select Field to Show</b></td>
+        <td>
+            Used to select the field whose values will be displayed in the chart 
+            (typically used as categories or labels).
+        </td>
+    </tr>
+
+    <tr>
+        <td><b>Display Function</b></td>
+        <td>
+            Defines how the selected field values should be aggregated. 
+            Common functions include <b>Sum, Count, Average</b>, etc.
+        </td>
+    </tr>
+
+    <tr>
+        <td><b>Group By</b></td>
+        <td>
+            Used to group the data based on a selected field. 
+            This helps in categorizing the data for better visualization in charts.
+        </td>
+    </tr>
+</table>
+
+<p>
+Except for <b>Show Data From</b> (which is auto-selected), all other properties are available as dropdowns for user selection.
+</p>

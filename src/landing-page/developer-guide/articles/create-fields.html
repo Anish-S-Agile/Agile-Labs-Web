@@ -1,0 +1,166 @@
+<p>Once a DC is created, you can begin adding fields. Most field types are self-explanatory. The advanced fields like table fields & the form elements will be described in later sections.<br>Each field created within the DC will appear as a component in the form and will also be created as a column in the corresponding database table.
+You can add fields using the Add Field option (available as a drill-down option at the DC level) to select the required field type. Alternatively, you can drag and drop the required field using the TStruct Visualizer (available as a drill-down option at the form level).
+</p>
+<h2>Field Properties</h2>
+
+<p>
+While creating fields, certain properties must be specified to define how the field behaves and how data will be stored.
+Important properties include <b>Field Name</b>, <b>Field Caption</b>, <b>Data Type</b>, and <b>Region/DC Frame</b>.
+</p>
+
+<ul>
+<li><b>Field Name</b> – Represents the <b>column name in the database table</b> and must be unique.</li>
+<li><b>Field Caption</b> – The label displayed for the field in the form.</li>
+<li><b>Region/DC Frame</b> – Specifies the DC or region where the field will be placed in the form.</li>
+</ul>
+
+<h3>DataType</h3>
+<p>This property defines the type of data that can be entered into the field. Axpert supports the following data types:</p>
+
+<ol>
+<li>Characters (Alphanumeric)</li>
+<li>Numeric</li>
+<li>Date/Time</li>
+<li>Image</li>
+<li>Text</li>
+</ol>
+
+<h3>DataWidth</h3>
+<p>
+Specifies the maximum width of the field based on the selected data type. 
+Once the DataWidth is set, the data entry will be restricted to the specified length.
+</p>
+
+<h3>SaveValue</h3>
+<p>
+The SaveValue property determines whether the InputField should be created in the physical database table.
+</p>
+
+<ul>
+<li><b>True (Default)</b> – The field will be created in the physical table.</li>
+<li><b>False</b> – The field will not be stored in the database.</li>
+</ul>
+
+<h3>Mode Of Entry (MOE)</h3>
+<p>
+Mode Of Entry (MOE) defines the manner in which data will be entered or derived for the InputField during runtime.
+</p>
+
+<ul>
+<li><b>Accept</b> – Allows the user to manually enter data into the field at runtime.</li>
+<li><b>Calculate</b> – The field value will be calculated automatically using an expression.</li>
+<li><b>AutoGenerate</b> – The field value will be automatically generated as a sequence.</li>
+<li><b>Select</b> – Retrieves data from another structure or query.</li>
+<li><b>Fill</b> – Populates the InputField based on the value of another field above it.</li>
+</ul>
+
+<h3>Expression</h3>
+<p>
+This property is used to perform calculations, evaluations, or prefix values for the field automatically.
+</p>
+
+<h3>Validate Expression</h3>
+<p>
+Used to define an expression that validates the value entered in the field. If the validation fails,
+an error message will be displayed.
+</p>
+
+<h3>Hidden</h3>
+<p>
+Controls whether the field is visible in the transaction form.
+</p>
+
+<ul>
+<li><b>True</b> – The field will be hidden.</li>
+<li><b>False (Default)</b> – The field will be visible.</li>
+</ul>
+
+<h3>AllowEmpty</h3>
+<p>
+Specifies whether data entry for the field is mandatory.
+</p>
+
+<ul>
+<li><b>True (Default)</b> – The field can be left empty.</li>
+<li><b>False</b> – The field becomes mandatory. If left empty, the message <i>"Field cannot be left empty"</i> will be displayed.</li>
+</ul>
+
+<h3>ReadOnly</h3>
+<p>
+Set this property to <b>True</b> to make the InputField read-only. When enabled, users cannot modify the value during runtime.
+</p>
+
+<h3>AllowDuplicate</h3>
+<p>
+Controls whether duplicate values are allowed for the InputField.
+</p>
+
+<ul>
+<li><b>True</b> – Allows duplicate values.</li>
+<li><b>False</b> – Displays an error message if a duplicate value is entered.</li>
+</ul>
+
+<h3>OnlyPositive</h3>
+<p>
+Applicable mainly for numeric fields.
+</p>
+
+<ul>
+<li><b>True</b> – Allows only positive values.</li>
+<li><b>False</b> – Allows both positive and negative values.</li>
+</ul>
+
+<h3>ApplyComma</h3>
+<p>
+Applies only to numeric fields. When set to <b>True</b>, numbers will be displayed with comma separators.
+</p>
+
+<p>
+Example: <b>100000</b> will be displayed as <b>1,00,000</b>.
+</p>
+
+<p>
+Note: The comma formatting is only for display purposes and will not be stored in the database.
+</p>
+
+<h3>Mask</h3>
+<p>
+The Mask property is used to define the input format for the field during runtime.
+</p>
+
+<h3>Display Details</h3>
+<p>
+Defines the tooltip text that will be displayed when the mouse pointer hovers over the InputField during runtime.
+</p>
+<!----
+<h2>Create Field in run time (11.2 & above)</h2>
+<p>On the developer site, create a button in the toolbar “Add New Field” and save the structure.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/11.2-1.png">
+<p>Visit the Run site and go to the created tstruct. Click on options and click on add new field button.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Add-new-field-11.2-2.png">
+<p>An axpert developer screen to add new field appears.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Add-new-field-11.2-3.png">
+<p>Insert the necessary details and submit. Go to the run site and refresh the form.</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Axbox-add-new-field-output.png">
+
+<h2>Remove Field in run time (11.2 & above)</h2>
+<p>Go to the axpert developer page where the field was created and click on the remove button.</p>
+
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/remove-field-1.png">
+<p>Visit the run site and reload the tstruct</p>
+<img src="https://developer.agile-labs.com/wp-content/uploads/2021/11/Axbox-remove-field-2.png">
+-->
+<h2>Mask and Unmask field data</h2>
+<p>To mask the characters in the field, use the mask option available in the display property section of the selected field.
+For example, select Mask as “Mask all characters” 
+<img src="/assets/developer-guide/images/create-fields/mask-1.png"><br>
+As displayed all the characters are masked.</p>
+<img src="/assets/developer-guide/images/create-fields/mask-3.png">
+<p>
+Now, to mask few characters use the “Show few characters” option from the dropdown and enter the No of last and first few 
+characters to be displayed</p>
+<img src="/assets/developer-guide/images/create-fields/mask-2.png"><br>
+<p>The result will be<br>
+    <img src="/assets/developer-guide/images/create-fields/mask-4.png">
+</p>
+<p>To unmask all the characters in the field, use “No mask” option from the drop down</p>
